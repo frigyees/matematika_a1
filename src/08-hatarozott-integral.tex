@@ -1,0 +1,1099 @@
+% =====================================================================
+%  Határozott integrál
+%
+%  A szkennelt PDF fordított sorrendű: a PDF k-adik oldala a forrás
+%  (17-k)-adik, bekarikázott sorszámú oldala. Az oldalcímkék [pN] a
+%  bekarikázott sorszámokat követik; a szedés sorrendje [p1] -> [p16].
+%
+%  JAVÍTOTT FORRÁSHIBÁK
+%   [p7] területszámítás, Pl. 1.: a metszéspontok -1 és 3, az integrál
+%        felső határa mégis 2  ->  3; a kiértékelés
+%        4 + 6 - 8/3 - (1 - 3 - (-1/3)) = 9  ->
+%        9 + 9 - 27/3 - (1 - 3 - (-1/3)) = 32/3; az ábra x tengelyén a
+%        jobb oldali metszéspont jelölése 2  ->  3.
+%        A VÉGEREDMÉNY MEGVÁLTOZOTT.
+%   [p7] y szerinti Pl.: ( y^(3/2) / (3/2) )_0^4  ->  [ ... ]_0^4
+%   [p8] ellipszis: ter_(egész) = ter_(negyed) = 4(...)  ->
+%        ter_(egész) = 4 ter_(negyed) = 4(...)
+%   [p8] ellipszis, utolsó sor: 1/4 sin 0 (a pi/2-nél vett érték)  ->
+%        1/4 sin pi (az érték mindkét alakban 0)
+%   [p13] tórusz felszíne: a második integrandus nyitó zárójele
+%        (R - sqrt(r^2-x^2) nem volt lezárva
+%   [p15] az s = ... első tagjában a számláló összegének felső határa m  ->  n
+%   [p16] Pl. 1. ábrája: az origónál álló "pi" osztásjelölés  ->  0
+%   [p16] Pl. 2.: az m_x lánc harmadik integráljáról hiányzott a felső
+%        határ (1)
+%
+%  KIEGÉSZÍTÉS
+%   [p1] szakaszcím: A határozott integrál fogalma (a forrás címe,
+%        "Határozott integrál", a dokumentum címe lett)
+%   [p3-p16] a "Pl." bekezdések feladatmondattal kezdődő példadobozba
+%        kerültek ("Számítsuk ki ...", "Határozzuk meg ..."); a [p3]
+%        lépcsős függvény példája a forrásban "Pl." jelölés nélkül áll,
+%        szintén feladatmondatot kapott. Matematikai tartalom nem
+%        változott.
+%
+%  FORMAI ELTÉRÉS
+%   Az alkalmazások I.-IV. római sorszáma elhagyva, alszakaszcímként
+%   állnak; a területszámítás 1.)-4. esete megmaradt. [p15] "bontja"
+%   (alany nélkül)  ->  "bontjuk"; [p3] "veni figyelembe"  ->  "veszi
+%   figyelembe". [p4] "Legyen Delta x > 0. T(x+Delta x) - T(x):"  ->  "Legyen
+%   Delta x > 0, és tekintsük a T(x+Delta x) - T(x) különbséget: ez a
+%   besatírozott sáv előjeles területe" (a mondat vége az ábrafeliratból).
+%   [p14] a "-"-" ismétlőjelek kiírva ("az r_2 = ... pontban m_2 tömegű").
+%   A [p4] áthúzott szava figyelmen kívül hagyva, a [p5] elején megismételt
+%   sávos ábra elhagyva. A parciális integrálás u, v', u', v mellékszámításai a számolás alól a megoldás elejére kerültek.
+%
+%  BIZONYTALAN OLVASAT (a számolás alapján eldöntve)
+%   [p7] f_1(x) = 2x + 2 (az első együttható átírva; a 2x+2 = x^2-1
+%        egyenlet megerősíti)
+%   [p12] ter = int sqrt(r^2 - x^2) dx (a kitevő elmosódott)
+%   [p13] a csonkakúp harmadik sorában (R-r)/m * m, valamint f_1', f_2'
+%        nevezőjében r (átírások)
+%   [p15] "Feltételezés:" (olvasható "Feltételező"-nek is); az ábra jobb
+%        végpontja b = x_n (olvasható x_1-nek is)
+%
+%  JELZETT, DE NEM MÓDOSÍTOTT HIÁNYOK
+%   [p1] a 2. tulajdonság S_1 metszet S_2 = üres halmazt kíván, az ábra
+%        részei viszont közös határgörbén osztoznak
+%   [p2] M_i és m_i létezése folytonos f esetén biztosított, a
+%        folytonosság csak utána szerepel; az "m_i ~ M_i, ha Delta x_i ~ 0"
+%        lépés az egyenletes folytonosság, ez nincs kimondva
+%   [p3] az 1. tulajdonság nem köti ki int_a^b f(x) dx létezését
+%   [p4] a létezési tétel bizonyítás nélkül áll, és a forrás ezt nem jelzi
+%   [p4-p5] csak a Delta x > 0 esetet tárgyalja; a határérték-állítás a
+%        "~" közelítésből indoklás nélkül következik
+%   [p8] a paraméteres területképlet levezetés nélkül áll, és csak monoton
+%        x(t)-re vonatkozik
+%   [p9] az ívhosszképlet levezetés nélkül áll; f' folytonosságát igényli
+%   [p11, p13] a csonkakúp számolásai R - r-rel osztanak, R != r kell
+%        (R = r a henger esete)
+%   [p12] a palástfelszín képlete levezetés nélkül áll
+%   [p13] a tórusz felszínének integrandusa +-r-ben nem korlátos; a forrás
+%        maga utal az improprius integrálra
+%   [p15] az s = ... első tagjában v_i a sávok s_i súlypontját jelöli, ez
+%        nincs kimondva; a sávok súlypontját (xi_i, f(xi_i)/2)-vel közelíti; az
+%        integrálokra való áttérés indoklás nélkül áll
+%   [p16] Pl. 2.-ben m = pi/4 a negyedkör területéből, számolás nélkül
+% =====================================================================
+
+\documentclass[11pt]{article}
+\input{preamble}
+\input{macros}
+
+\pgfplotsset{
+  sfig/.style={sketch, width=5.6cm, height=4.2cm},
+}
+% A forrás tetszőleges görbéje: [0,6; 3,4]-en pozitív, egy púppal és egy völggyel.
+\pgfmathdeclarefunction{fc}{1}{\pgfmathparse{1.55+0.75*sin(deg(1.9*#1-1.2))+0.22*#1}}
+% Előjeles területhez: két gyök, a két végén pozitív.
+\pgfmathdeclarefunction{fs}{1}{\pgfmathparse{0.6*(#1-1.2)*(#1-3.2)}}
+% Az [p8] egész és negyed ellipszis szövegközi jelként.
+\newcommand{\wholeellipse}{\tikz[baseline=-2.5pt]{%
+  \fill[pattern=north east lines, pattern color=accent!65] (0,0) ellipse[x radius=0.3, y radius=0.17];
+  \draw[thin] (0,0) ellipse[x radius=0.3, y radius=0.17];}}
+% Forgástest vázlata az fc görbéből: a és b ellipszisei, forgatás jele.
+\newcommand{\solidaxis}[1][]{%
+\begin{axis}[sketch, width=6.2cm, height=5.2cm, xmin=-0.5, xmax=4.3, ymin=-3.2, ymax=3.4, clip=false, #1]
+\addplot[thick, domain=0.6:3.4, samples=80] {fc(x)};
+\addplot[thick, domain=0.6:3.4, samples=80] {-fc(x)};
+\draw[thin] (axis cs:0.6,0) ellipse[x radius=0.14, y radius={fc(0.6)}];
+\draw[thin] (axis cs:3.4,0) ellipse[x radius=0.14, y radius={fc(3.4)}];
+\node[font=\footnotesize, anchor=north east, inner sep=1pt] at (axis cs:0.58,0) {$a$};
+\node[font=\footnotesize, anchor=north west, inner sep=1pt] at (axis cs:3.42,0) {$b$};}
+% Ferde nézetű csonkakúp: alsó sugár 1,2, felső 0,7, magasság 1,8.
+\newcommand{\frustum}{%
+  \draw[thick] (0,0) ellipse[x radius=1.2, y radius=0.3];
+  \draw[thick] (0,1.8) ellipse[x radius=0.7, y radius=0.18];
+  \draw[thick] (-1.2,0) -- (-0.7,1.8);
+  \draw[thick] (1.2,0) -- (0.7,1.8);
+  \draw (0,0) -- (0,1.8);
+  \draw (0,0) -- (1.2,0);
+  \draw (0,1.8) -- (0.7,1.8);
+  \node[font=\footnotesize, below] at (0.6,0) {$R$};
+  \node[font=\footnotesize, above] at (0.35,1.8) {$r$};
+  \node[font=\footnotesize, left] at (0,0.9) {$m$};}
+
+\begin{document}
+\titleblock{Határozott integrál}
+
+% ===================================================================
+\section{A határozott integrál fogalma}
+
+% [p1]
+\noindent Kérdés: hogyan értelmezzük az $f(x)>0$, $a\le x\le b$ függvény grafikonja alatti területet?
+
+\medskip
+\noindent A terület tulajdonságai:
+\begin{enumerate}[label=\arabic*.), itemsep=4pt]
+\item Az $a$ és $b$ oldalú téglalap területe: $\ter=a\cdot b$.
+\item Ha $S=S_{1}\cup S_{2}$, $S_{1}\cap S_{2}=\emptyset$, akkor $\ter(S)=\ter(S_{1})+\ter(S_{2})$.
+\item Ha $S_{1}\subset S\subset S_{2}$, akkor $\ter(S_{1})\le\ter(S)\le\ter(S_{2})$.
+\end{enumerate}
+
+\begin{notefig}{A terület tulajdonságai: téglalap, két részre bontott $S$, egymásba ágyazott $S_{1}\subset S\subset S_{2}$.}
+\begin{tikzpicture}
+\draw[thick] (0,0) rectangle (2,1.1);
+\node[font=\footnotesize, below] at (1,0) {$a$};
+\node[font=\footnotesize, right] at (2,0.55) {$b$};
+\begin{scope}[xshift=4.2cm, yshift=0.55cm]
+\draw[thick] (0,0) ellipse[x radius=1.2, y radius=0.8];
+\draw[thick] (0.1,0.79) .. controls (-0.25,0.2) and (0.3,-0.3) .. (-0.05,-0.8);
+\node[font=\footnotesize] at (-0.6,0) {$S_{1}$};
+\node[font=\footnotesize] at (0.6,0) {$S_{2}$};
+\node[font=\footnotesize, anchor=south west] at (0.85,0.55) {$S$};
+\end{scope}
+\begin{scope}[xshift=8.0cm, yshift=0.55cm]
+\draw[thick] (0,0) ellipse[x radius=1.3, y radius=0.85];
+\draw[thick] (-0.05,0) ellipse[x radius=0.75, y radius=0.55];
+\draw[thick] (-0.1,0) ellipse[x radius=0.35, y radius=0.28];
+\node[font=\footnotesize] at (-0.1,0) {$S_{1}$};
+\node[font=\footnotesize] at (0.48,0.12) {$S$};
+\node[font=\footnotesize] at (0.95,0.3) {$S_{2}$};
+\end{scope}
+\end{tikzpicture}
+\end{notefig}
+
+\noindent Az $[a, b]$ intervallumot felosztjuk az $a=x_{0}<x_{1}<x_{2}<\ldots<x_{i}<\ldots<x_{n}=b$ osztópontok segítségével $n$ db kis intervallumra. Legyen $\xi_{i}\in[x_{i-1}, x_{i}]$.
+
+\begin{notefig}{A grafikon alatti tartomány felosztása $n$ sávra.}
+\begin{tikzpicture}
+\begin{axis}[sketch, width=8cm, height=5cm, xmin=-0.3, xmax=4.1, ymin=-0.3, ymax=3.6, clip=false,
+  xtick={0.88,1.16,1.72,2.0,3.4}, xticklabels={$x_{1}$,$x_{2}$,$x_{i-1}$,$x_{i}$,$b=x_{n}$},
+  xticklabel style={font=\scriptsize}, extra x ticks={0.6}, extra x tick labels={$x_{0}=a$},
+  extra x tick style={xticklabel style={font=\scriptsize, anchor=north east}}]
+\node[font=\scriptsize, below=8pt] at (axis cs:1.86,0) {$\xi_{i}$};
+\addplot[thick, domain=0.6:3.4, samples=80] {fc(x)};
+\pgfplotsinvokeforeach{0.6,0.88,...,3.41}{\draw[thin] (axis cs:#1,0) -- (axis cs:#1,{fc(#1)});}
+\draw[thin, ->] (axis cs:-0.15,2.9) node[left, font=\footnotesize] {$\Delta\mathrm{ter}_{1}$} -- (axis cs:0.7,{fc(0.6)-0.15});
+\draw[thin, ->] (axis cs:0.9,3.3) node[above, font=\footnotesize] {$\Delta\mathrm{ter}_{2}$} -- (axis cs:0.9,{fc(0.9)-0.2});
+\draw[thin, ->] (axis cs:1.9,3.3) node[above, font=\footnotesize] {$\Delta\mathrm{ter}_{i}$} -- (axis cs:1.9,{fc(1.9)-0.2});
+\draw[thin, ->] (axis cs:3.6,2.9) node[above, font=\footnotesize] {$\Delta\mathrm{ter}_{n}$} -- (axis cs:3.3,{fc(3.3)-0.2});
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+
+% [p2]
+\noindent Ekkor az $f(x)$, $a\le x\le b$ függvény grafikonja alatti terület
+\[
+\ter=\Delta\mathrm{ter}_{1}+\Delta\mathrm{ter}_{2}+\ldots+\Delta\mathrm{ter}_{n}=\sum_{i=1}^{n}\Delta\mathrm{ter}_{i}.
+\]
+Legyen az $[x_{i-1}, x_{i}]$ zárt intervallumban az $f(x)$ legnagyobb értéke $M_{i}$ és legkisebb értéke $m_{i}$.
+
+\begin{notefig}{Az $i$-edik sáv az $M_{i}$ és $m_{i}$ szinttel.}
+\begin{tikzpicture}
+\begin{axis}[sketch, width=6.4cm, height=4.6cm, xmin=-0.3, xmax=4.1, ymin=-0.3, ymax=3.1, clip=false,
+  xtick={3.4}, xticklabels={$b=x_{n}$}, xticklabel style={font=\scriptsize},
+  extra x ticks={0.6,0.9,1.3}, extra x tick labels={,$x_{i-1}$,$x_{i}$}, extra x tick style={xticklabel style={font=\scriptsize, anchor=north}},
+  ytick={2.11,2.55}, yticklabels={$m_{i}$,$M_{i}$}, yticklabel style={font=\scriptsize}]
+\addplot[thick, domain=0.6:3.4, samples=80] {fc(x)};
+\node[font=\scriptsize, below=9pt] at (axis cs:1.1,0) {$\xi_{i}$};
+\node[font=\scriptsize, anchor=north east, inner sep=2pt] at (axis cs:0.6,-0.05) {$x_{0}=a$};
+\draw[thin] (axis cs:0.9,0) -- (axis cs:0.9,{fc(0.9)});
+\draw[thin] (axis cs:1.3,0) -- (axis cs:1.3,{fc(1.3)});
+\draw[thin, rulec] (axis cs:0,{fc(1.3)}) -- (axis cs:1.3,{fc(1.3)});
+\draw[thin, rulec] (axis cs:0,{fc(0.9)}) -- (axis cs:0.9,{fc(0.9)});
+\draw[thin, ->] (axis cs:2.3,3.0) node[right, font=\footnotesize] {$\Delta\mathrm{ter}_{i}$} -- (axis cs:1.15,1.5);
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+
+\noindent Ekkor
+\[
+m_{i}\underbrace{(x_{i}-x_{i-1})}_{\Delta x_{i}}\le\Delta\mathrm{ter}_{i}\le M_{i}(x_{i}-x_{i-1}).
+\]
+Ha $f(x)$ folytonos és $\Delta x_{i}\approx 0$, akkor $m_{i}\approx M_{i}$ és $f(\xi_{i})\approx m_{i}\approx M_{i}$, ezért $\Delta\mathrm{ter}_{i}\approx f(\xi_{i})\Delta x_{i}$, tehát
+\[
+\ter\approx\sum_{i=1}^{n}f(\xi_{i})\Delta x_{i}.
+\]
+
+\begin{defbox}
+\begin{definition}[Határozott integrál]
+Az $f(x)$, $a\le x\le b$ függvény \emph{határozott integrálja} vagy \emph{Riemann-integrálja} a fenti jelölésekkel a
+\[
+\lim_{\substack{n\to\infty\\ \max\limits_{1\le i\le n}\Delta x_{i}\to 0}}\ \sum_{i=1}^{n}f(\xi_{i})\Delta x_{i}
+\]
+véges határérték, ha ez létezik és független az $x_{i}$-k és $\xi_{i}$-k választásától. Jelölés: $\displaystyle\int_{a}^{b}f(x)\dd x$.
+\end{definition}
+\end{defbox}
+
+\noindent Tehát
+\[
+\sum_{i=1}^{n}f(\xi_{i})\Delta x_{i}\approx\int_{a}^{b}f(x)\dd x.
+\]
+
+% [p3]
+\begin{remark}
+A határozott integrál az $f(x)$, $a\le x\le b$ függvény grafikonja és az $x$ tengely közötti előjeles területet adja meg, azaz ami az $x$ tengely felett van, azt $\oplus$-szal, ami alatta, azt $\ominus$-szal veszi figyelembe:
+\[
+\int_{a}^{b}f(x)\dd x=\ter_{1}-\ter_{2}+\ter_{3}.
+\]
+\end{remark}
+
+\begin{notefig}{Előjeles terület: $\ter_{1}$ és $\ter_{3}$ az $x$ tengely felett, $\ter_{2}$ alatta.}
+\begin{tikzpicture}
+\begin{axis}[sketch, width=6.4cm, height=4.4cm, xmin=-0.3, xmax=4.3, ymin=-0.9, ymax=1.3,
+  xtick={0.6,3.8}, xticklabels={$a$,$b$}]
+\addplot[hatch, domain=0.6:1.2] {fs(x)} \closedcycle;
+\addplot[hatch, domain=1.2:3.2] {fs(x)} \closedcycle;
+\addplot[hatch, domain=3.2:3.8] {fs(x)} \closedcycle;
+\addplot[thick, domain=0.6:3.8, samples=60] {fs(x)};
+\draw (axis cs:0.6,0) -- (axis cs:0.6,{fs(0.6)});
+\draw (axis cs:3.8,0) -- (axis cs:3.8,{fs(3.8)});
+\node[font=\scriptsize, fill=white, inner sep=1pt] at (axis cs:0.86,0.25) {$\ter_{1}$};
+\node[font=\scriptsize, fill=white, inner sep=1pt] at (axis cs:2.2,-0.3) {$\ter_{2}$};
+\node[font=\scriptsize, fill=white, inner sep=1pt] at (axis cs:3.62,0.62) {$\ter_{3}$};
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+
+\begin{exbox}
+\begin{example}
+Számítsuk ki az
+\[
+f(x)=\begin{cases}2, & \text{ha } 0,5\le x\le 1,\\ -1, & \text{ha } 1<x\le 2,5\end{cases}
+\]
+függvény határozott integrálját a $0,5\le x\le 2,5$ intervallumon.
+\end{example}
+\end{exbox}
+\begin{solution}\leavevmode
+\begin{notefig}{A lépcsős függvény.}
+\begin{tikzpicture}
+\begin{axis}[funcplot, width=6cm, height=4.2cm, xmin=-0.2, xmax=3.1, ymin=-1.5, ymax=2.6,
+  xtick={0.5,1,2.5}, xticklabels={{$0,5$},$1$,{$2,5$}}, ytick={-1,2}, xlabel={}, ylabel={},
+  ticklabel style={font=\footnotesize}]
+\addplot[thick, accent] coordinates {(0.5,2) (1,2)};
+\addplot[thick, accent] coordinates {(1,-1) (2.5,-1)};
+\addplot[only marks, mark=*, mark size=1.5pt, accent] coordinates {(0.5,2) (1,2) (2.5,-1)};
+\addplot[only marks, mark=*, mark size=1.5pt, accent, mark options={fill=white}] coordinates {(1,-1)};
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+\[
+\int_{0,5}^{2,5}f(x)\dd x=2\cdot(1-0,5)+(-1)(2,5-1)=1-1,5=-0,5. \qedhere
+\]
+\end{solution}
+
+\begin{thmbox}
+\begin{theorem}[A határozott integrál tulajdonságai]\leavevmode
+\begin{enumerate}[label=\arabic*.), itemsep=4pt]
+\item Minden $c\in\R$ esetén $\displaystyle\int_{a}^{b}cf(x)\dd x=c\int_{a}^{b}f(x)\dd x$.
+\item Ha $\displaystyle\int_{a}^{b}f(x)\dd x$ és $\displaystyle\int_{a}^{b}g(x)\dd x$ létezik, akkor $\displaystyle\int_{a}^{b}f(x)+g(x)\dd x$ is létezik, és
+\[
+\int_{a}^{b}f(x)+g(x)\dd x=\int_{a}^{b}f(x)\dd x+\int_{a}^{b}g(x)\dd x.
+\]
+\item Ha $\displaystyle\int_{a}^{b}f(x)\dd x$ létezik és $a<c<b$, akkor az $\displaystyle\int_{a}^{c}f(x)\dd x$ és $\displaystyle\int_{c}^{b}f(x)\dd x$ határozott integrálok is léteznek, és
+\[
+\int_{a}^{b}f(x)\dd x=\int_{a}^{c}f(x)\dd x+\int_{c}^{b}f(x)\dd x.
+\]
+\end{enumerate}
+\end{theorem}
+\end{thmbox}
+
+% [p4]
+\begin{thmbox}
+\begin{theorem}
+Ha $f(x)$ folytonos vagy (korlátos és véges sok pont kivételével folytonos) az $[a, b]$ zárt intervallumban, akkor ott létezik a határozott integrálja.
+\end{theorem}
+\end{thmbox}
+
+\noindent Hogyan számítható ki folytonos $f(x)$ esetén az $\displaystyle\int_{a}^{b}f(x)\dd x$? Ha az $f$ függvény változója $x$, akkor
+\[
+\text{előjeles terület}=\int_{a}^{b}f(x)\dd x.
+\]
+\begin{notefig}{Az előjeles terület $x$ változóval.}
+\begin{tikzpicture}
+\begin{axis}[sfig, xmin=-0.3, xmax=4.1, ymin=-0.3, ymax=3.1, xtick={0.6,3.4}, xticklabels={$a$,$b$}, xlabel={$x$}, ylabel={$y$}]
+\addplot[hatch, domain=0.6:3.4] {fc(x)} \closedcycle;
+\addplot[thick, domain=0.6:3.4, samples=80] {fc(x)};
+\draw (axis cs:0.6,0) -- (axis cs:0.6,{fc(0.6)});
+\draw (axis cs:3.4,0) -- (axis cs:3.4,{fc(3.4)});
+\node[font=\footnotesize] at (axis cs:1.5,2.85) {$f(x)$};
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+\noindent Ha az $f$ függvény változója $t$, akkor
+\[
+\text{előjeles terület}=\int_{a}^{b}f(t)\dd t.
+\]
+\begin{notefig}{Az előjeles terület $t$ változóval.}
+\begin{tikzpicture}
+\begin{axis}[sfig, xmin=-0.3, xmax=4.1, ymin=-0.3, ymax=3.1, xtick={0.6,3.4}, xticklabels={$a$,$b$}, xlabel={$t$}, ylabel={$y$}]
+\addplot[hatch, domain=0.6:3.4] {fc(x)} \closedcycle;
+\addplot[thick, domain=0.6:3.4, samples=80] {fc(x)};
+\draw (axis cs:0.6,0) -- (axis cs:0.6,{fc(0.6)});
+\draw (axis cs:3.4,0) -- (axis cs:3.4,{fc(3.4)});
+\node[font=\footnotesize] at (axis cs:1.5,2.85) {$f(t)$};
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+\noindent Tehát
+\[
+\int_{a}^{b}f(x)\dd x=\int_{a}^{b}f(t)\dd t\quad\Bigl(=\int_{a}^{b}f(u)\dd u=\ldots\Bigr).
+\]
+Legyen $a\le x\le b$,
+\[
+T(x)=\int_{a}^{x}f(t)\dd t.
+\]
+\begin{notefig}{$T(x)$: az $a$ és $x$ közötti előjeles terület.}
+\begin{tikzpicture}
+\begin{axis}[sfig, xmin=-0.3, xmax=4.1, ymin=-0.3, ymax=3.1, clip=false, xtick={0.6,1.9,3.4}, xticklabels={$a$,$x$,$b$}]
+\addplot[hatch, domain=0.6:1.9] {fc(x)} \closedcycle;
+\addplot[thick, domain=0.6:3.4, samples=80] {fc(x)};
+\draw (axis cs:0.6,0) -- (axis cs:0.6,{fc(0.6)});
+\draw (axis cs:1.9,0) -- (axis cs:1.9,{fc(1.9)});
+\draw[thin, ->] (axis cs:2.6,3.0) node[right, font=\footnotesize] {$T(x)$, ennek az előjeles területe} -- (axis cs:1.35,1.6);
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+
+\noindent Legyen $\Delta x>0$, és tekintsük a $T(x+\Delta x)-T(x)$ különbséget: ez a besatírozott sáv előjeles területe.
+
+\begin{notefig}{$T(x+\Delta x)-T(x)$: a besatírozott sáv előjeles területe.}
+\begin{tikzpicture}
+\begin{axis}[sfig, xmin=-0.3, xmax=4.1, ymin=-0.3, ymax=3.1,
+  xtick={0.6,1.15,3.4}, xticklabels={$a$,$x$,$b$},
+  extra x ticks={1.65}, extra x tick labels={$x+\Delta x$}, extra x tick style={xticklabel style={anchor=north west, xshift=-3pt}}]
+\addplot[hatch, domain=1.15:1.65] {fc(x)} \closedcycle;
+\addplot[thick, domain=0.6:3.4, samples=80] {fc(x)};
+\draw (axis cs:0.6,0) -- (axis cs:0.6,{fc(0.6)});
+\draw (axis cs:1.15,0) -- (axis cs:1.15,{fc(1.15)});
+\draw (axis cs:1.65,0) -- (axis cs:1.65,{fc(1.65)});
+\draw (axis cs:3.4,0) -- (axis cs:3.4,{fc(3.4)});
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+
+% [p5]
+\noindent Ha $f(x)$ folytonos függvény, akkor az előjeles terület $\approx f(x)\cdot\Delta x$. Tehát
+\[
+T(x+\Delta x)-T(x)\approx f(x)\Delta x,\qquad\text{azaz}\qquad f(x)\approx\frac{T(x+\Delta x)-T(x)}{\Delta x}.
+\]
+Pontosan:
+\[
+\lim_{\Delta x\to 0}\frac{T(x+\Delta x)-T(x)}{\Delta x}=f(x).
+\]
+Másrészt:
+\[
+\lim_{\Delta x\to 0}\frac{T(x+\Delta x)-T(x)}{\Delta x}=T'(x).
+\]
+Tehát $T(x)$ az $f(x)$ egy primitív függvénye. Ekkor ha $F(x)$ az $f(x)$ egy primitív függvénye, akkor létezik $c\in\R$, hogy $T(x)=F(x)+c$. $c=\,?$ Tudjuk: $T(a)=0=F(a)+c$, ezért $c=-F(a)$. Így $T(x)=F(x)-F(a)$, és
+\[
+\ter=\int_{a}^{b}f(x)\dd x=T(b)=F(b)-F(a).
+\]
+\begin{notefig}{A teljes terület: $\ter=T(b)$.}
+\begin{tikzpicture}
+\begin{axis}[sfig, xmin=-0.3, xmax=4.1, ymin=-0.3, ymax=3.1, xtick={0.6,3.4}, xticklabels={$a$,$b$}]
+\addplot[hatch, domain=0.6:3.4] {fc(x)} \closedcycle;
+\addplot[thick, domain=0.6:3.4, samples=80] {fc(x)};
+\draw (axis cs:0.6,0) -- (axis cs:0.6,{fc(0.6)});
+\draw (axis cs:3.4,0) -- (axis cs:3.4,{fc(3.4)});
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+
+\begin{thmbox}
+\begin{theorem}[Newton--Leibniz-tétel (az integrálszámítás alaptétele)]
+Legyen $f(x)$ egy folytonos függvény $[a, b]$-ben. Ha $F(x)$ az $f(x)$ egy primitív függvénye, akkor
+\[
+\int_{a}^{b}f(x)\dd x=\bigl[F(x)\bigr]_{a}^{b}=F(b)-F(a).
+\]
+\end{theorem}
+\end{thmbox}
+
+% [p6]
+\begin{exbox}
+\begin{example}
+Számítsuk ki a következő határozott integrálokat.
+\begin{enumerate}[label=\arabic*., itemsep=2pt]
+\item $\displaystyle\int_{0}^{1}x^{2}\dd x$ (az $f(x)=x^{2}$, $0\le x\le 1$ függvényé)
+\item $\displaystyle\int_{0}^{\pi/2}\cos^{3}x\dd x$
+\item $\displaystyle\int_{0}^{1}xe^{x}\dd x$
+\end{enumerate}
+\end{example}
+\end{exbox}
+\begin{solution}
+1.
+\[
+\int_{0}^{1}x^{2}\dd x=\left[\frac{x^{3}}{3}\right]_{0}^{1}=\frac{1}{3}-\frac{0}{3}=\frac{1}{3}.
+\]
+2. $\cos x\cdot\cos^{2}x=\cos x(1-\sin^{2}x)$:
+\begin{align*}
+\int_{0}^{\pi/2}\cos^{3}x\dd x&=\int_{0}^{\pi/2}\cos x-\cos x\cdot\sin^{2}x\dd x=\left[\sin x-\frac{\sin^{3}x}{3}\right]_{0}^{\pi/2}\\
+&=\sin\frac{\pi}{2}-\frac{\sin^{3}\frac{\pi}{2}}{3}-\left(\sin 0-\frac{\sin^{3}0}{3}\right)=\frac{2}{3}.
+\end{align*}
+3. $u=x$, $v'=e^{x}$; $u'=1$, $v=e^{x}$:
+\[
+\int_{0}^{1}\underset{u}{x}\,\underset{v'}{e^{x}}\dd x=\bigl[xe^{x}\bigr]_{0}^{1}-\int_{0}^{1}e^{x}\dd x=1\cdot e^{1}-0\cdot e^{0}-\bigl[e^{x}\bigr]_{0}^{1}=e-(e^{1}-e^{0})=1. \qedhere
+\]
+\end{solution}
+
+% ===================================================================
+\section{A határozott integrál alkalmazásai}
+
+\subsection{Területszámítás}
+
+\begin{thmbox}
+\begin{theorem}
+1.) Ha $f(x)\ge 0$, $a\le x\le b$, akkor
+\[
+\ter=\int_{a}^{b}f(x)\dd x.
+\]
+\end{theorem}
+\end{thmbox}
+\begin{notefig}{Az $f(x)\ge 0$ grafikonja alatti terület.}
+\begin{tikzpicture}
+\begin{axis}[sfig, xmin=-0.3, xmax=4.1, ymin=-0.3, ymax=3.1, xtick={0.6,3.4}, xticklabels={$a$,$b$}]
+\addplot[hatch, domain=0.6:3.4] {fc(x)} \closedcycle;
+\addplot[thick, domain=0.6:3.4, samples=80] {fc(x)};
+\draw (axis cs:0.6,0) -- (axis cs:0.6,{fc(0.6)});
+\draw (axis cs:3.4,0) -- (axis cs:3.4,{fc(3.4)});
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+
+\begin{exbox}
+\begin{example}
+Határozzuk meg az $f(x)=\sin x$, $0\le x\le\pi$ függvény grafikonja alatti területet.
+\end{example}
+\end{exbox}
+\begin{solution}\leavevmode
+\begin{notefig}{A $\sin x$ grafikonja alatti terület a $[0, \pi]$ intervallumon.}
+\begin{tikzpicture}
+\begin{axis}[sfig, xmin=-0.5, xmax=3.8, ymin=-0.3, ymax=1.4, xtick={3.1416}, xticklabels={$\pi$}, ytick={1}, yticklabels={$1$},
+  extra x ticks={0}, extra x tick labels={$0$}, extra x tick style={xticklabel style={anchor=north east}}]
+\addplot[hatch, domain=0:3.1416] {sin(deg(x))} \closedcycle;
+\addplot[thick, domain=0:3.1416, samples=60] {sin(deg(x))};
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+\[
+\ter=\int_{0}^{\pi}\sin x\dd x=\bigl[-\cos x\bigr]_{0}^{\pi}=-\underbrace{\cos\pi}_{-1}-\bigl(-\underbrace{\cos 0}_{1}\bigr)=2. \qedhere
+\]
+\end{solution}
+
+\begin{thmbox}
+\begin{theorem}
+2.)
+\[
+\ter=\int_{a}^{b}f_{1}(x)-f_{2}(x)\dd x=\int_{a}^{b}f_{1}(x)\dd x-\int_{a}^{b}f_{2}(x)\dd x.
+\]
+\end{theorem}
+\end{thmbox}
+\begin{notefig}{Az $f_{1}(x)$ és $f_{2}(x)$ grafikonja közötti terület.}
+\begin{tikzpicture}
+\begin{axis}[sfig, xmin=-0.3, xmax=4.1, ymin=-1.0, ymax=3.3, clip=false, xtick={0.6,3.4}, xticklabels={$a$,$b$},
+  xticklabel style={anchor=north west, xshift=-1pt}]
+\addplot[hatch, domain=0.6:3.4, samples=60] {fc(x)} \closedcycle;
+\addplot[draw=none, fill=white, domain=0.6:3.4, samples=60] {0.75*sin(deg(2.2*(x-0.6)))} \closedcycle;
+\addplot[hatch, domain=0.6:3.4, samples=60] {min(0,0.75*sin(deg(2.2*(x-0.6))))} \closedcycle;
+\addplot[thick, domain=0.6:3.4, samples=80] {fc(x)};
+\addplot[thick, domain=0.6:3.4, samples=80] {0.75*sin(deg(2.2*(x-0.6)))};
+\draw (axis cs:0.6,0) -- (axis cs:0.6,{fc(0.6)});
+\draw (axis cs:3.4,{0.75*sin(deg(2.2*2.8))}) -- (axis cs:3.4,{fc(3.4)});
+\node[font=\footnotesize] at (axis cs:1.5,3.0) {$f_{1}(x)$};
+\node[font=\footnotesize] at (axis cs:2.4,-1.0) {$f_{2}(x)$};
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+
+% [p7]
+\begin{exbox}
+\begin{example}
+Határozzuk meg a következő területeket.
+\begin{enumerate}[label=\arabic*., itemsep=2pt]
+\item Az $f_{1}(x)=2x+2$ és $f_{2}(x)=x^{2}-1$ grafikonja által közrezárt terület.
+\item Az $x^{2}$ és $\frac{1}{4}x^{2}$ grafikonja és az $y=4$ egyenes által határolt terület.
+\end{enumerate}
+\end{example}
+\end{exbox}
+\begin{solution}
+1. A metszéspontok:
+\[
+2x+2=x^{2}-1,\qquad x^{2}-2x-3=0,\qquad x_{1,2}=\frac{2\pm\sqrt{4+12}}{2}=\begin{cases}3,\\-1.\end{cases}
+\]
+\begin{notefig}{A $2x+2$ és az $x^{2}-1$ grafikonja által közrezárt terület.}
+\begin{tikzpicture}
+\begin{axis}[funcplot, width=5.6cm, height=6cm, xmin=-1.8, xmax=4, ymin=-1.6, ymax=9.2, xlabel={}, ylabel={},
+  xtick={-1,3}, ytick={-1,2}, ticklabel style={font=\footnotesize}, xticklabel style={anchor=north west}]
+\addplot[hatch, domain=-1:3, samples=40] {2*x+2} \closedcycle;
+\addplot[draw=none, fill=white, domain=-1:3, samples=40] {x^2-1} \closedcycle;
+\addplot[hatch, domain=-1:1, samples=40] {min(0,x^2-1)} \closedcycle;
+\addplot[thick, domain=-1.6:3.4] {2*x+2};
+\addplot[thick, domain=-1.6:3.25, samples=60] {x^2-1};
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+\begin{align*}
+\ter&=\int_{-1}^{3}\underbrace{2x+2-(x^{2}-1)}_{2x+3-x^{2}}\dd x=\left[x^{2}+3x-\frac{x^{3}}{3}\right]_{-1}^{3}\\
+&=9+9-\frac{27}{3}-\left(1-3-\left(-\frac{1}{3}\right)\right)=\frac{32}{3}.
+\end{align*}
+2.
+\begin{notefig}{Az $x^{2}$, az $\frac{1}{4}x^{2}$ és az $y=4$ által határolt terület.}
+\begin{tikzpicture}
+\begin{axis}[funcplot, width=5.6cm, height=4.8cm, xmin=-0.4, xmax=5, ymin=-0.4, ymax=5, xlabel={}, ylabel={},
+  xtick={2,4}, ytick={4}, ticklabel style={font=\footnotesize}]
+\addplot[hatch, domain=0:4, samples=60] {min(x^2,4)} \closedcycle;
+\addplot[draw=none, fill=white, domain=0:4, samples=60] {x^2/4} \closedcycle;
+\addplot[thick, domain=0:2.1, samples=40] {x^2};
+\addplot[thick, domain=0:4.2, samples=40] {x^2/4};
+\draw[thick] (axis cs:2,4) -- (axis cs:4,4);
+\node[font=\footnotesize, anchor=east] at (axis cs:1.6,3.2) {$x^{2}$};
+\node[font=\footnotesize, anchor=west] at (axis cs:4.1,3.4) {$\frac{1}{4}x^{2}$};
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+\begin{align*}
+\ter&=\int_{0}^{2}\underbrace{x^{2}-\frac{1}{4}x^{2}}_{\frac{3}{4}x^{2}}\dd x+\int_{2}^{4}4-\frac{1}{4}x^{2}\dd x
+=\left[\frac{3}{4}\cdot\frac{x^{3}}{3}\right]_{0}^{2}+\left[4x-\frac{1}{4}\cdot\frac{x^{3}}{3}\right]_{2}^{4}\\
+&=\frac{8}{4}-\frac{0}{4}+\left(16-\frac{64}{12}-\left(8-\frac{8}{12}\right)\right)=\frac{16}{3}. \qedhere
+\end{align*}
+\end{solution}
+
+\begin{thmbox}
+\begin{theorem}
+3.)
+\[
+\ter=\int_{c}^{d}g_{1}(y)-g_{2}(y)\dd y.
+\]
+\end{theorem}
+\end{thmbox}
+\begin{notefig}{A $g_{2}(y)$ és $g_{1}(y)$ közötti tartomány, $c\le y\le d$.}
+\begin{tikzpicture}
+\begin{axis}[sfig, xmin=-0.3, xmax=4.4, ymin=-0.3, ymax=3.1, ytick={0.6,2.5}, yticklabels={$c$,$d$}]
+\fill[pattern=north east lines, pattern color=accent!65]
+  plot[domain=0.6:2.5, samples=40] ({0.9+0.15*sin(deg(3*\x))},\x) -- plot[domain=2.5:0.6, samples=40] ({2.9+0.45*sin(deg(3.2*\x))},\x) -- cycle;
+\addplot[thick, domain=0.6:2.5, samples=40] ({0.9+0.15*sin(deg(3*x))},x);
+\addplot[thick, domain=0.6:2.5, samples=40] ({2.9+0.45*sin(deg(3.2*x))},x);
+\draw[thick] (axis cs:{0.9+0.15*sin(deg(7.5))},2.5) -- (axis cs:{2.9+0.45*sin(deg(8))},2.5);
+\draw[thick] (axis cs:{0.9+0.15*sin(deg(1.8))},0.6) -- (axis cs:{2.9+0.45*sin(deg(1.92))},0.6);
+\node[font=\footnotesize, anchor=east] at (axis cs:0.72,1.55) {$g_{2}(y)$};
+\node[font=\footnotesize, anchor=west] at (axis cs:3.4,1.55) {$g_{1}(y)$};
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+
+\begin{exbox}
+\begin{example}
+Számítsuk ki az előző példa 2.\ területét $y$ szerinti integrálással.
+\end{example}
+\end{exbox}
+\begin{solution}
+$y=x^{2}$, azaz $x=\sqrt{y}$; $y=\frac{1}{4}x^{2}$, azaz $4y=x^{2}$, $x=2\sqrt{y}$.
+\begin{notefig}{Ugyanaz a tartomány $y$ függvényeként határolva.}
+\begin{tikzpicture}
+\begin{axis}[funcplot, width=5.6cm, height=4.8cm, xmin=-0.4, xmax=5.6, ymin=-0.4, ymax=5, xlabel={}, ylabel={},
+  xtick=\empty, ytick={4}, ticklabel style={font=\footnotesize}]
+\addplot[hatch, domain=0:4, samples=60] {min(x^2,4)} \closedcycle;
+\addplot[draw=none, fill=white, domain=0:4, samples=60] {x^2/4} \closedcycle;
+\addplot[thick, domain=0:2.1, samples=40] {x^2};
+\addplot[thick, domain=0:4.2, samples=40] {x^2/4};
+\draw[thick] (axis cs:2,4) -- (axis cs:4,4);
+\node[font=\scriptsize, anchor=east, align=right, fill=white, inner sep=1pt] at (axis cs:1.6,2.2) {$y=x^{2}$\\ $x=\sqrt{y}$};
+\node[font=\scriptsize, anchor=west, align=left] at (axis cs:4.1,2.6) {$y=\frac{1}{4}x^{2}$\\ $4y=x^{2}$\\ $x=2\sqrt{y}$};
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+\[
+\ter=\int_{0}^{4}2\sqrt{y}-\sqrt{y}\dd y=\left[\frac{y^{3/2}}{3/2}\right]_{0}^{4}=\frac{2}{3}\cdot 4^{3/2}=\frac{16}{3}. \qedhere
+\]
+\end{solution}
+
+% [p8]
+\begin{thmbox}
+\begin{theorem}
+4.) Paraméteresen adott görbe alatti terület: $(x(t), y(t))$, $\alpha\le t\le\beta$, $y(t)>0$. Ha $x(t)$ monoton nő:
+\[
+\ter=\int_{\alpha}^{\beta}\dot{x}(t)y(t)\dd t;
+\]
+ha monoton csökken:
+\[
+\ter=-\int_{\alpha}^{\beta}\dot{x}(t)y(t)\dd t.
+\]
+\end{theorem}
+\end{thmbox}
+\begin{notefig}{Paraméteresen adott görbe alatti terület.}
+\begin{tikzpicture}
+\begin{axis}[sfig, xmin=-0.3, xmax=4.1, ymin=-0.3, ymax=3.1, clip=false]
+\addplot[hatch, domain=0.6:3.4] {fc(x)} \closedcycle;
+\addplot[thick, domain=0.6:3.4, samples=80] {fc(x)};
+\draw (axis cs:0.6,0) -- (axis cs:0.6,{fc(0.6)});
+\draw (axis cs:3.4,0) -- (axis cs:3.4,{fc(3.4)});
+\node[font=\footnotesize] at (axis cs:1.5,2.85) {$(x(t), y(t))$};
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+
+\begin{exbox}
+\begin{example}
+Határozzuk meg a következő paraméteresen adott görbék alatti területet.
+\begin{enumerate}[label=\arabic*., itemsep=2pt]
+\item Ciklois: $x=x(t)=R(t-\sin t)$, $y=y(t)=R(1-\cos t)$, $0\le t\le 2\pi$.
+\item Ellipszis: $\dfrac{x^{2}}{a^{2}}+\dfrac{y^{2}}{b^{2}}=1$, $a>0$, $b>0$; $x=a\cos t$, $y=b\sin t$, $0\le t\le 2\pi$.
+\end{enumerate}
+\end{example}
+\end{exbox}
+\begin{solution}
+1.
+\begin{notefig}{Ciklois és a legördülő $R$ sugarú kör.}
+\begin{tikzpicture}
+\begin{axis}[funcplot, axis equal image, width=7.6cm, xmin=-1.5, xmax=7.6, ymin=-0.4, ymax=2.5, xlabel={}, ylabel={},
+  xtick={6.2832}, xticklabels={$2\pi R$}, ytick=\empty, ticklabel style={font=\footnotesize}]
+\addplot[thick, domain=0:6.2832, samples=100, variable=\t] ({\t-sin(deg(\t))},{1-cos(deg(\t))});
+\draw[thick] (axis cs:0,1) circle[radius=1];
+\draw (axis cs:0,1) -- (axis cs:0.707,1.707);
+\node[font=\footnotesize, anchor=south east, inner sep=1pt] at (axis cs:0.35,1.35) {$R$};
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+$x(t)$ monoton nő, $\dot{x}=\dot{x}(t)=R(1-\cos t)$.
+\begin{align*}
+\ter&=\int_{0}^{2\pi}R(1-\cos t)R(1-\cos t)\dd t=R^{2}\int_{0}^{2\pi}1-2\cos t+\underbrace{\cos^{2}t}_{\frac{1+\cos 2t}{2}}\dd t\\
+&=R^{2}\int_{0}^{2\pi}\frac{3}{2}-2\cos t+\frac{1}{2}\cos 2t\dd t\\
+&=R^{2}\left[\frac{3}{2}t-2\sin t+\frac{1}{2}\cdot\frac{\sin 2t}{2}\right]_{0}^{2\pi}\\
+&=R^{2}\left(\frac{3}{2}\cdot 2\pi-2\sin 2\pi+\frac{1}{4}\sin 4\pi-\left(\frac{3}{2}\cdot 0-2\sin 0+\frac{1}{4}\sin 0\right)\right)=3R^{2}\pi.
+\end{align*}
+\Needspace{14\baselineskip}
+2.
+\begin{notefig}{Ellipszis a paraméterértékekkel; a satírozott negyed.}
+\begin{tikzpicture}
+\begin{axis}[funcplot, axis equal image, width=7cm, xmin=-3.6, xmax=4.6, ymin=-2.4, ymax=2.5, xlabel={}, ylabel={},
+  xtick={3}, xticklabels={$a$}, ytick={-1.8,1.8}, yticklabels={$-b$,$b$}, clip=false,
+  ticklabel style={font=\footnotesize}, xticklabel style={anchor=north west}, yticklabel style={anchor=south east}]
+\addplot[hatch, domain=0:3, samples=60] {1.8*sqrt(max(0,1-x^2/9))} \closedcycle;
+\draw[thick] (axis cs:0,0) ellipse[x radius=3, y radius=1.8];
+\draw[->, thin] (axis cs:2.75,0.75) arc[start angle=18, end angle=62, x radius=3, y radius=1.8];
+\node[font=\scriptsize, anchor=south west] at (axis cs:0.05,1.85) {$t=\frac{\pi}{2}$};
+\node[font=\scriptsize, anchor=south east] at (axis cs:-2.4,1.1) {$t=\pi$};
+\node[font=\scriptsize, anchor=south west] at (axis cs:3.05,0.05) {$t=0$};
+\node[font=\scriptsize, anchor=north west] at (axis cs:3.35,-0.05) {$t=2\pi$};
+\node[font=\scriptsize, anchor=north west] at (axis cs:0.05,-1.85) {$t=\frac{3\pi}{2}$};
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+$x(t)=a\cos t$ monoton csökken, ha $0\le t\le\frac{\pi}{2}$, mert $\dot{x}=-a\sin t$.
+\begin{align*}
+\ter_{\wholeellipse}=4\ter_{\quarterellipse}&=4\left(-\int_{0}^{\pi/2}(-a\sin t)b\sin t\dd t\right)=4ab\int_{0}^{\pi/2}\sin^{2}t\dd t
+=4ab\int_{0}^{\pi/2}\frac{1-\cos 2t}{2}\dd t\\
+&=4ab\int_{0}^{\pi/2}\frac{1}{2}-\frac{1}{2}\cos 2t\dd t=4ab\left[\frac{1}{2}t-\frac{1}{2}\cdot\frac{\sin 2t}{2}\right]_{0}^{\pi/2}\\
+&=4ab\left(\frac{1}{2}\cdot\frac{\pi}{2}-\frac{1}{4}\sin\pi-\left(0-\frac{1}{4}\sin 0\right)\right)=ab\pi. \qedhere
+\end{align*}
+\end{solution}
+
+% -------------------------------------------------------------------
+% [p9]
+\subsection{Síkgörbe ívhossza}
+
+\begin{thmbox}
+\begin{theorem}
+Az $y=f(x)$, $a\le x\le b$ görbe ívhossza
+\[
+s=\int_{a}^{b}\sqrt{1+\bigl(f'(x)\bigr)^{2}}\dd x.
+\]
+\end{theorem}
+\end{thmbox}
+\begin{notefig}{Az $f(x)$ grafikonja az $[a, b]$ intervallum felett.}
+\begin{tikzpicture}
+\begin{axis}[sfig, xmin=-0.3, xmax=4.1, ymin=-0.3, ymax=3.1, xtick={0.6,3.4}, xticklabels={$a$,$b$}]
+\addplot[thick, domain=0.6:3.4, samples=80] {fc(x)};
+\node[font=\footnotesize] at (axis cs:1.5,2.85) {$f(x)$};
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+
+\begin{exbox}
+\begin{example}
+Számítsuk ki a következő görbék ívhosszát.
+\begin{enumerate}[label=\arabic*., itemsep=2pt]
+\item $f(x)=\ch x$, $-\ln 2\le x\le\ln 2$
+\item $y=2x^{3/2}$, $0\le x\le 1$
+\end{enumerate}
+\end{example}
+\end{exbox}
+\begin{solution}
+1. $f'(x)=\sh x$; $\ch^{2}x-\sh^{2}x=1\Longrightarrow\ch^{2}x=1+\sh^{2}x$:
+\begin{align*}
+s&=\int_{-\ln 2}^{\ln 2}\sqrt{1+\sh^{2}x}\dd x=\int_{-\ln 2}^{\ln 2}\sqrt{\ch^{2}x}\dd x=\int_{-\ln 2}^{\ln 2}\ch x\dd x
+=\bigl[\sh x\bigr]_{-\ln 2}^{\ln 2}\\
+&=\sh(\ln 2)-\sh(-\ln 2)=\frac{e^{\ln 2}-e^{-\ln 2}}{2}-\frac{e^{-\ln 2}-e^{\ln 2}}{2}=\frac{2-\frac{1}{2}}{2}-\frac{\frac{1}{2}-2}{2}=\frac{3}{2}.
+\end{align*}
+2. $y'=3x^{1/2}$:
+\[
+s=\int_{0}^{1}\sqrt{1+9x}\dd x=\left[\frac{\frac{(1+9x)^{3/2}}{3/2}}{9}\right]_{0}^{1}=\frac{2}{27}\bigl(10^{3/2}-1\bigr). \qedhere
+\]
+\end{solution}
+
+% -------------------------------------------------------------------
+\subsection{Forgástest térfogata}
+
+\noindent Legyen $f(x)>0$, ha $a\le x\le b$; forgassuk meg $f(x)$ grafikonját az $x$ tengely körül. Határozzuk meg az így kapott forgástest térfogatát!
+
+\begin{notefig}{Az $f(x)$ grafikonjának $x$ tengely körüli megforgatásával kapott forgástest.}
+\begin{tikzpicture}
+\solidaxis
+\node[font=\footnotesize] at (axis cs:1.5,3.25) {$f(x)$};
+\node[font=\large, fill=white, inner sep=0.5pt] at (axis cs:2.0,0) {$\circlearrowright$};
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+
+% [p10]
+\noindent Osszuk fel az $[a, b]$ zárt intervallumot $n$ db kicsi intervallumra az $a=x_{0}<x_{1}<x_{2}<\ldots<x_{n}=b$ osztópontok segítségével. Ezek az osztópontok a forgástestet $n$ db vékony, majdnem korong alakú forgástestre bontják:
+\[
+V=\Delta V_{1}+\Delta V_{2}+\ldots+\Delta V_{n}=\sum_{i=1}^{n}\Delta V_{i}.
+\]
+\begin{notefig}{A forgástest felbontása vékony, majdnem korong alakú részekre.}
+\begin{tikzpicture}
+\solidaxis[width=7.4cm, xtick={0.88,1.16,1.72,2.0}, xticklabels={$x_{1}$,$x_{2}$,$x_{i-1}$,$x_{i}$}, xticklabel style={font=\scriptsize, fill=white, inner sep=0.5pt},
+  extra x ticks={1.86}, extra x tick labels={$\xi_{i}$}, extra x tick style={xticklabel style={font=\scriptsize, yshift=-9pt, fill=white, inner sep=0.5pt}, major tick length=0pt}]
+\pgfplotsinvokeforeach{0.88,1.16,...,3.2}{\draw[thin, rulec] (axis cs:#1,0) ellipse[x radius=0.07, y radius={fc(#1)}];}
+\draw[thin, ->] (axis cs:0.0,3.0) node[above, font=\footnotesize] {$\Delta V_{1}$} -- (axis cs:0.68,{fc(0.7)-0.1});
+\draw[thin, ->] (axis cs:0.95,3.6) node[above, font=\footnotesize] {$\Delta V_{2}$} -- (axis cs:0.9,{fc(0.9)+0.05});
+\draw[thin, ->] (axis cs:2.0,3.6) node[above, font=\footnotesize] {$\Delta V_{i}$} -- (axis cs:1.9,{fc(1.9)+0.05});
+\draw[thin, ->] (axis cs:3.9,3.1) node[above, font=\footnotesize] {$\Delta V_{n}$} -- (axis cs:3.3,{fc(3.3)+0.05});
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+\noindent A $\Delta V_{i}$ térfogat folytonos $f(x)$ esetén jól közelíthető egy $f(\xi_{i})$ sugarú, $\Delta x_{i}=x_{i}-x_{i-1}$ magasságú henger térfogatával, ahol $\xi_{i}\in[x_{i-1}, x_{i}]$. Tehát
+\[
+\Delta V_{i}\approx f^{2}(\xi_{i})\underbrace{(x_{i}-x_{i-1})}_{\Delta x_{i}}\pi,\qquad\text{azaz}\qquad\Delta V_{i}\approx\pi f(\xi_{i})^{2}\Delta x_{i},
+\]
+tehát
+\[
+V\approx\sum_{i=1}^{n}\pi f(\xi_{i})^{2}\Delta x_{i}\approx\int_{a}^{b}\pi f^{2}(x)\dd x=\pi\int_{a}^{b}f^{2}(x)\dd x.
+\]
+\Needspace{7\baselineskip}
+\noindent Így azt kapjuk, hogy
+\begin{thmbox}
+\begin{theorem}
+\[
+V=\pi\int_{a}^{b}f^{2}(x)\dd x.
+\]
+\end{theorem}
+\end{thmbox}
+
+% [p11]
+\begin{exbox}
+\begin{example}
+Határozzuk meg a következő testek térfogatát.
+\begin{enumerate}[label=\arabic*., itemsep=2pt]
+\item Az $R$ sugarú gömb.
+\item A csonkakúp (alsó sugár $R$, felső sugár $r$, magasság $m$).
+\item A tórusz (a forgatott kör sugara $r$, középpontjának távolsága a tengelytől $R$).
+\end{enumerate}
+\end{example}
+\end{exbox}
+\begin{solution}
+1. $x^{2}+y^{2}=R^{2}$, $y^{2}=R^{2}-x^{2}$, $y=\sqrt{R^{2}-x^{2}}$, tehát $f(x)=\sqrt{R^{2}-x^{2}}$.
+\begin{notefig}{Az $R$ sugarú félkör.}
+\begin{tikzpicture}
+\begin{axis}[funcplot, axis equal image, width=5cm, xmin=-1.5, xmax=1.6, ymin=-0.3, ymax=1.45, xlabel={}, ylabel={},
+  xtick={-1,1}, xticklabels={$-R$,$R$}, ytick={1}, yticklabels={$R$}, ticklabel style={font=\footnotesize}, yticklabel style={anchor=south east}]
+\addplot[thick, domain=-1:1, samples=80] {sqrt(max(0,1-x^2))};
+\node[font=\footnotesize, anchor=west] at (axis cs:0.5,1.15) {$f(x)=\sqrt{R^{2}-x^{2}}$};
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+\begin{align*}
+V&=\pi\int_{-R}^{R}\bigl(\sqrt{R^{2}-x^{2}}\bigr)^{2}\dd x=\pi\int_{-R}^{R}R^{2}-x^{2}\dd x=\pi\left[R^{2}x-\frac{x^{3}}{3}\right]_{-R}^{x=R}\\
+&=\pi\left(R^{3}-\frac{R^{3}}{3}-\left(-R^{3}-\frac{(-R)^{3}}{3}\right)\right)=\frac{4R^{3}\pi}{3}.
+\end{align*}
+2.
+\begin{notefig}{A csonkakúp és az alkotó egyenes: meredekség $=\frac{R-r}{m}$.}
+\begin{tikzpicture}
+\frustum
+\begin{scope}[xshift=3.2cm, yshift=-0.2cm]
+\begin{axis}[funcplot, width=5.2cm, height=4.4cm, xmin=-0.4, xmax=2.6, ymin=-0.6, ymax=2.0, xlabel={}, ylabel={}, clip=false,
+  xtick={2}, xticklabels={$m$}, ytick={0.9,1.5}, yticklabels={$r$,$R$}, ticklabel style={font=\footnotesize}]
+\addplot[thick, domain=0:2] {0.9+0.3*x};
+\draw[thin, rulec] (axis cs:0,1.5) -- (axis cs:2,1.5) -- (axis cs:2,0);
+\node[font=\large, fill=white, inner sep=0.5pt] at (axis cs:0.9,0) {$\circlearrowright$};
+\end{axis}
+\end{scope}
+\end{tikzpicture}
+\end{notefig}
+\[
+f(x)=\frac{R-r}{m}x+r,\qquad 0\le x\le m,
+\]
+\begin{align*}
+V&=\pi\int_{0}^{m}\left(\frac{R-r}{m}x+r\right)^{2}\dd x=\pi\left[\frac{\frac{\left(\frac{R-r}{m}x+r\right)^{3}}{3}}{\frac{R-r}{m}}\right]_{0}^{m}\\
+&=\frac{\pi m}{3(R-r)}\left(\left(\frac{R-r}{m}\cdot m+r\right)^{3}-\left(\frac{R-r}{m}\cdot 0+r\right)^{3}\right)\\
+&=\frac{\pi m(R^{3}-r^{3})}{3(R-r)}=\frac{\pi m(R-r)(R^{2}+Rr+r^{2})}{3(R-r)}=\frac{\pi m(R^{2}+Rr+r^{2})}{3}.
+\end{align*}
+\Needspace{14\baselineskip}
+3.
+\begin{notefig}{A tórusz: a megforgatott kör és a test vázlata.}
+\begin{tikzpicture}
+\begin{axis}[funcplot, axis equal image, width=5.4cm, xmin=-2.2, xmax=2.2, ymin=-0.5, ymax=3.4, xlabel={}, ylabel={}, clip=false,
+  xtick={-0.8,0.8}, xticklabels={$-r$,$r$}, ytick=\empty, ticklabel style={font=\footnotesize}]
+\draw[thick] (axis cs:0,2) circle[radius=0.8];
+\draw (axis cs:0,2) -- (axis cs:0.566,2.566);
+\node[font=\scriptsize, anchor=north west, inner sep=1pt] at (axis cs:0.05,2.15) {$r$};
+\draw[thin, dashed, rulec] (axis cs:0.8,0) -- (axis cs:0.8,2);
+\draw[thin, dashed, rulec] (axis cs:-0.8,0) -- (axis cs:-0.8,2);
+\draw[thin, ->] (axis cs:1.6,3.1) node[right, font=\scriptsize] {$R+\sqrt{r^{2}-x^{2}}$} -- (axis cs:0.35,2.74);
+\draw[thin, ->] (axis cs:1.6,1.0) node[right, font=\scriptsize] {$R-\sqrt{r^{2}-x^{2}}$} -- (axis cs:0.35,1.28);
+\node[font=\large, fill=white, inner sep=0.5pt] at (axis cs:0.35,0) {$\circlearrowright$};
+\end{axis}
+\begin{scope}[xshift=6.2cm, yshift=1.6cm]
+\draw[thick] (0,0) ellipse[x radius=1.6, y radius=0.75];
+\draw[thick] (-0.75,0.08) .. controls (-0.3,-0.25) and (0.3,-0.25) .. (0.75,0.08);
+\draw[thick] (-0.6,-0.05) .. controls (-0.25,0.18) and (0.25,0.18) .. (0.6,-0.05);
+\end{scope}
+\end{tikzpicture}
+\end{notefig}
+\begin{align*}
+V&=\pi\int_{-r}^{r}\bigl(R+\sqrt{r^{2}-x^{2}}\bigr)^{2}\dd x-\pi\int_{-r}^{r}\bigl(R-\sqrt{r^{2}-x^{2}}\bigr)^{2}\dd x\\
+% [p12]
+&=\pi\int_{-r}^{r}\underbrace{\bigl(R+\sqrt{r^{2}-x^{2}}\bigr)^{2}}_{R^{2}+r^{2}-x^{2}+2R\sqrt{r^{2}-x^{2}}}-\underbrace{\bigl(R-\sqrt{r^{2}-x^{2}}\bigr)^{2}}_{R^{2}+r^{2}-x^{2}-2R\sqrt{r^{2}-x^{2}}}\dd x\\
+&=\pi\int_{-r}^{r}4R\sqrt{r^{2}-x^{2}}\dd x=4R\pi\int_{-r}^{r}\sqrt{r^{2}-x^{2}}\dd x=4R\pi\cdot\frac{r^{2}\pi}{2}=2\pi^{2}r^{2}R=(r^{2}\pi)(2R\pi),
+\end{align*}
+ahol
+\[
+\ter=\int_{-r}^{r}\sqrt{r^{2}-x^{2}}\dd x=\frac{r^{2}\pi}{2}.
+\]
+\begin{notefig}{Az $r$ sugarú félkör területe.}
+\begin{tikzpicture}
+\begin{axis}[funcplot, axis equal image, width=5cm, xmin=-1.5, xmax=1.6, ymin=-0.3, ymax=1.45, xlabel={}, ylabel={},
+  xtick={-1,1}, xticklabels={$-r$,$r$}, ytick={1}, yticklabels={$r$}, ticklabel style={font=\footnotesize}, yticklabel style={anchor=south east}]
+\addplot[thick, domain=-1:1, samples=80] {sqrt(max(0,1-x^2))};
+\node[font=\footnotesize, anchor=west] at (axis cs:0.5,1.15) {$\sqrt{r^{2}-x^{2}}$};
+\end{axis}
+\end{tikzpicture}
+\figqed
+\end{notefig}
+\end{solution}
+
+% -------------------------------------------------------------------
+\subsection{Forgástest felszíne}
+
+\begin{thmbox}
+\begin{theorem}
+A palást felszíne:
+\[
+A=2\pi\int_{a}^{b}f(x)\sqrt{1+\bigl(f'(x)\bigr)^{2}}\dd x.
+\]
+\end{theorem}
+\end{thmbox}
+\begin{notefig}{A forgástest palástja.}
+\begin{tikzpicture}
+\solidaxis
+\node[font=\large, fill=white, inner sep=0.5pt] at (axis cs:2.0,0) {$\circlearrowright$};
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+
+\begin{exbox}
+\begin{example}
+Határozzuk meg a következő felszíneket.
+\begin{enumerate}[label=\arabic*., itemsep=2pt]
+\item Az $R$ sugarú gömb felszíne: $f(x)=\sqrt{R^{2}-x^{2}}$, $-R\le x\le R$.
+\item A csonkakúp felszínének palástja: $f(x)=\dfrac{R-r}{m}x+r$, $0\le x\le m$.
+\item A tórusz felszíne.
+\end{enumerate}
+\end{example}
+\end{exbox}
+\begin{solution}
+1.
+\[
+f'(x)=\frac{1}{2}(R^{2}-x^{2})^{-1/2}\cdot(-2x)=-\frac{x}{\sqrt{R^{2}-x^{2}}},
+\]
+\begin{align*}
+A&=2\pi\int_{-R}^{R}\sqrt{R^{2}-x^{2}}\underbrace{\sqrt{1+\left(-\frac{x}{\sqrt{R^{2}-x^{2}}}\right)^{2}}}_{1+\frac{x^{2}}{R^{2}-x^{2}}=\frac{R^{2}-x^{2}+x^{2}}{R^{2}-x^{2}}=\frac{R^{2}}{R^{2}-x^{2}}}\dd x\\
+&=2\pi\int_{-R}^{R}\sqrt{R^{2}-x^{2}}\cdot\frac{R}{\sqrt{R^{2}-x^{2}}}\dd x=2\pi\int_{-R}^{R}R\dd x=2\pi\bigl[Rx\bigr]_{-R}^{R}=2\pi\bigl(R^{2}-(-R^{2})\bigr)=4\pi R^{2}.
+\end{align*}
+2.
+\begin{notefig}{A csonkakúp.}
+\begin{tikzpicture}
+\frustum
+\end{tikzpicture}
+\end{notefig}
+% [p13]
+\[
+f'(x)=\frac{R-r}{m},
+\]
+\begin{align*}
+A&=2\pi\int_{0}^{m}\left(\frac{R-r}{m}x+r\right)\sqrt{1+\left(\frac{R-r}{m}\right)^{2}}\dd x
+=2\pi\sqrt{\frac{m^{2}+(R-r)^{2}}{m^{2}}}\left[\frac{\frac{\left(\frac{R-r}{m}x+r\right)^{2}}{2}}{\frac{R-r}{m}}\right]_{0}^{m}\\
+&=2\pi\,\frac{\sqrt{m^{2}+(R-r)^{2}}}{m}\cdot\frac{m}{2(R-r)}\left(\left(\frac{R-r}{m}\cdot m+r\right)^{2}-\left(\frac{R-r}{m}\cdot 0+r\right)^{2}\right)\\
+&=2\pi\sqrt{m^{2}+(R-r)^{2}}\cdot\frac{R^{2}-r^{2}}{2(R-r)}=\pi\sqrt{m^{2}+(R-r)^{2}}\,(R+r).
+\end{align*}
+\begin{notefig}{A csonkakúp alkotója: $a=\sqrt{m^{2}+(R-r)^{2}}$.}
+\begin{tikzpicture}
+\frustum
+\draw (0.7,1.8) -- (0.7,0);
+\node[font=\footnotesize, left] at (0.7,0.9) {$m$};
+\draw[very thick] (0.7,1.8) -- (1.2,0);
+\node[font=\footnotesize, anchor=west] at (1.05,0.95) {$\sqrt{m^{2}+(R-r)^{2}}=a$};
+\draw[decorate, decoration={brace, amplitude=3pt, mirror}] (0.7,-0.08) -- (1.2,-0.08);
+\node[font=\scriptsize, below] at (0.95,-0.42) {$R-r$};
+\end{tikzpicture}
+\end{notefig}
+3. $f_{1}(x)=R+\sqrt{r^{2}-x^{2}}$, $f_{1}'(x)=-\dfrac{x}{\sqrt{r^{2}-x^{2}}}$; $f_{2}(x)=R-\sqrt{r^{2}-x^{2}}$, $f_{2}'(x)=\dfrac{x}{\sqrt{r^{2}-x^{2}}}$:
+\begin{align*}
+A&=2\pi\int_{-r}^{r}\bigl(R+\sqrt{r^{2}-x^{2}}\bigr)\sqrt{1+\left(-\frac{x}{\sqrt{r^{2}-x^{2}}}\right)^{2}}\dd x\\
+&\quad+2\pi\int_{-r}^{r}\bigl(R-\sqrt{r^{2}-x^{2}}\bigr)\sqrt{1+\left(\frac{x}{\sqrt{r^{2}-x^{2}}}\right)^{2}}\dd x\\
+&=2\pi\int_{-r}^{r}2R\,\frac{r}{\sqrt{r^{2}-x^{2}}}\dd x=4\pi Rr\int_{-r}^{r}\frac{1}{\sqrt{r^{2}-x^{2}}}\dd x\\
+&=4\pi Rr\int_{-r}^{r}\frac{1}{\sqrt{r^{2}\left(1-\frac{x^{2}}{r^{2}}\right)}}\dd x
+=4\pi Rr\int_{-r}^{r}\frac{1}{r}\,\frac{1}{\sqrt{1-\left(\frac{x}{r}\right)^{2}}}\dd x=\frac{4\pi Rr}{r}\left[\frac{\arcsin\frac{x}{r}}{\frac{1}{r}}\right]_{-r}^{r}\\
+&=4\pi Rr\bigl(\underbrace{\arcsin 1}_{\pi/2}-\underbrace{\arcsin(-1)}_{-\pi/2}\bigr)=4\pi^{2}Rr=(2\pi R)(2\pi r).
+\end{align*}
+(Ezt precízen az improprius integrálnál értjük meg.)
+\end{solution}
+
+% ===================================================================
+% [p14]
+\section{Mérnöki alkalmazás: vékony, homogén lemez súlypontja}
+
+\noindent Feladat: legyen $f(x)>0$, $a\le x\le b$. Határozzuk meg az $f(x)$ függvény grafikonja és az $x$ tengely közötti vékony, homogén lemez súlypontját!
+
+\begin{notefig}{A lemez.}
+\begin{tikzpicture}
+\begin{axis}[sfig, xmin=-0.3, xmax=4.1, ymin=-0.3, ymax=3.1, xtick={0.6,3.4}, xticklabels={$a$,$b$}]
+\addplot[hatch, domain=0.6:3.4] {fc(x)} \closedcycle;
+\addplot[thick, domain=0.6:3.4, samples=80] {fc(x)};
+\draw (axis cs:0.6,0) -- (axis cs:0.6,{fc(0.6)});
+\draw (axis cs:3.4,0) -- (axis cs:3.4,{fc(3.4)});
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+
+\noindent A súlypont tulajdonságai:
+\begin{enumerate}[label=\arabic*., itemsep=4pt]
+\item Tömegpontrendszer súlypontja. Ha az $\vect{v}_{1}=(x_{1}, y_{1})$ pontban $m_{1}$ tömegű, az $\vect{v}_{2}=(x_{2}, y_{2})$ pontban $m_{2}$ tömegű, \ldots, az $\vect{v}_{n}=(x_{n}, y_{n})$ pontban $m_{n}$ tömegű tömegpont van, akkor ennek súlypontja:
+\[
+\vect{s}=\frac{\sum\limits_{i=1}^{n}m_{i}\cdot\vect{v}_{i}}{\sum\limits_{i=1}^{n}m_{i}}.
+\]
+\item Egy test súlypontját úgy számolhatjuk, hogy részekre bontjuk, és egy-egy részt helyettesítjük a rész súlypontjában lévő megfelelő súlyú tömegponttal, és ebből számoljuk a súlypontot.
+\end{enumerate}
+
+\begin{notefig}{Tömegpontrendszer, illetve részekre bontott test a részek súlypontjaival.}
+\begin{tikzpicture}
+\draw[->] (-0.2,0) -- (3.0,0);
+\draw[->] (0,-0.2) -- (0,2.2);
+\foreach \p/\l/\a in {(0.5,1.0)/{m_{1},\ \vect{v}_{1}}/above, (1.3,0.55)/{m_{2},\ \vect{v}_{2}}/below, (2.3,1.75)/{m_{n},\ \vect{v}_{n}}/right}
+  {\fill \p circle[radius=1.3pt]; \node[font=\scriptsize, \a] at \p {$\l$};}
+\foreach \p in {(1.0,1.3),(1.7,1.1),(2.0,0.6),(1.5,1.6)} {\fill \p circle[radius=0.8pt];}
+\begin{scope}[xshift=6cm, yshift=1cm]
+\draw[thick] (0,0) ellipse[x radius=1.8, y radius=1.0];
+\draw (-1.3,0.7) .. controls (-0.7,0.1) and (-0.2,0.5) .. (0.3,0.99);
+\draw (-1.75,-0.2) .. controls (-1.0,-0.1) and (-0.5,0.1) .. (0.0,0.42);
+\draw (0.0,0.42) .. controls (0.5,0.2) and (1.0,0.4) .. (1.5,0.56);
+\draw (-0.9,-0.85) .. controls (-0.6,-0.4) and (-0.4,0.0) .. (-0.25,0.33);
+\draw (0.2,-1.0) .. controls (0.1,-0.5) and (0.2,0.0) .. (0.1,0.38);
+\draw (1.2,-0.75) .. controls (0.9,-0.3) and (0.8,0.1) .. (0.85,0.38);
+\foreach \p in {(-1.2,0.25),(-0.65,0.7),(0.4,0.72),(1.1,0.6),(-1.2,-0.45),(-0.35,-0.45),(0.55,-0.4),(1.35,-0.05)}
+  {\draw \p circle[radius=1.6pt];}
+\end{scope}
+\end{tikzpicture}
+\end{notefig}
+
+% [p15]
+\noindent Az $[a, b]$ intervallumot az $a=x_{0}<x_{1}<x_{2}<\ldots<x_{n}=b$ osztópontokkal $n$ intervallumra bontjuk, ami a lemezt is $n$ db vékony csíkra bontja. Feltételezés: sűrűségfüggvény: $\rho=1$, azaz a tömeg egyenlő a területtel.
+
+\begin{notefig}{A lemez súlypontja ($\vect{s}$), illetve a sávok súlypontjai ($\vect{s}_{i}$).}
+\begin{tikzpicture}
+\begin{axis}[sfig, xmin=-0.3, xmax=4.1, ymin=-0.3, ymax=3.1, xtick={0.6,3.4}, xticklabels={$a$,$b$}]
+\addplot[thick, domain=0.6:3.4, samples=80] {fc(x)};
+\draw (axis cs:0.6,0) -- (axis cs:0.6,{fc(0.6)});
+\draw (axis cs:3.4,0) -- (axis cs:3.4,{fc(3.4)});
+\fill (axis cs:1.95,0.95) circle[radius=1.4pt];
+\node[font=\footnotesize, above] at (axis cs:1.95,0.95) {$\vect{s}$};
+\end{axis}
+\end{tikzpicture}
+\hspace{0.6cm}
+\begin{tikzpicture}
+\begin{axis}[sketch, width=7.2cm, height=4.6cm, xmin=-0.3, xmax=4.1, ymin=-0.3, ymax=3.1, clip=false,
+  xtick={0.88,1.72,2.0,3.4}, xticklabels={$x_{1}$,$x_{i-1}$,$x_{i}$,$b=x_{n}$}, xticklabel style={font=\scriptsize},
+  extra x ticks={0.6}, extra x tick labels={$x_{0}=a$}, extra x tick style={xticklabel style={font=\scriptsize, anchor=north east}}]
+\node[font=\scriptsize, below=8pt] at (axis cs:1.86,0) {$\xi_{i}$};
+\addplot[thick, domain=0.6:3.4, samples=80] {fc(x)};
+\pgfplotsinvokeforeach{0.6,0.88,...,3.41}{\draw[thin] (axis cs:#1,0) -- (axis cs:#1,{fc(#1)});}
+\pgfplotsinvokeforeach{0.74,1.02,...,3.3}{\fill (axis cs:#1,{fc(#1)/2}) circle[radius=0.9pt];}
+\node[font=\scriptsize, fill=white, inner sep=0.5pt] at (axis cs:0.74,{fc(0.74)/2+0.32}) {$\vect{s}_{1}$};
+\node[font=\scriptsize, fill=white, inner sep=0.5pt] at (axis cs:1.86,{fc(1.86)/2+0.32}) {$\vect{s}_{i}$};
+\node[font=\scriptsize, fill=white, inner sep=0.5pt] at (axis cs:3.26,{fc(3.26)/2+0.32}) {$\vect{s}_{n}$};
+\node[font=\footnotesize] at (axis cs:1.5,3.0) {$f(x)$};
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+
+\noindent $\xi_{i}\in[x_{i-1}, x_{i}]$, $\vect{s}_{i}\approx\left(\xi_{i}, \dfrac{f(\xi_{i})}{2}\right)$, az $i$-edik sáv tömege $\approx f(\xi_{i})\underbrace{(x_{i}-x_{i-1})}_{\Delta x_{i}}=f(\xi_{i})\Delta x_{i}$.
+\begin{align*}
+\vect{s}&=\frac{\sum\limits_{i=1}^{n}m_{i}\vect{v}_{i}}{\sum\limits_{i=1}^{n}m_{i}}\\
+&\approx\frac{\sum\limits_{i=1}^{n}f(\xi_{i})\Delta x_{i}\left(\xi_{i}, \frac{f(\xi_{i})}{2}\right)}{\sum\limits_{i=1}^{n}f(\xi_{i})\Delta x_{i}}
+=\frac{\sum\limits_{i=1}^{n}\left(\xi_{i}f(\xi_{i})\Delta x_{i}, \frac{1}{2}f^{2}(\xi_{i})\Delta x_{i}\right)}{\sum\limits_{i=1}^{n}f(\xi_{i})\Delta x_{i}}\\
+&=\frac{\left(\sum\limits_{i=1}^{n}\xi_{i}f(\xi_{i})\Delta x_{i}, \sum\limits_{i=1}^{n}\frac{1}{2}f^{2}(\xi_{i})\Delta x_{i}\right)}{\sum\limits_{i=1}^{n}f(\xi_{i})\Delta x_{i}}\\
+&\approx\frac{\left(\int_{a}^{b}xf(x)\dd x, \int_{a}^{b}\frac{1}{2}f^{2}(x)\dd x\right)}{\int_{a}^{b}f(x)\dd x}.
+\end{align*}
+
+\begin{thmbox}
+\begin{theorem}[Vékony, homogén lemez súlypontja]
+\begin{align*}
+\text{$y$ tengelyre vett nyomaték:}\quad m_{y}&=\int_{a}^{b}xf(x)\dd x,\\
+\text{$x$ tengelyre vett nyomaték:}\quad m_{x}&=\int_{a}^{b}\frac{1}{2}f^{2}(x)\dd x,\\
+\text{tömeg:}\quad m&=\int_{a}^{b}f(x)\dd x,\\
+\text{súlypont:}\quad\vect{s}&=\left(\frac{m_{y}}{m}, \frac{m_{x}}{m}\right).
+\end{align*}
+\end{theorem}
+\end{thmbox}
+
+% [p16]
+\begin{exbox}
+\begin{example}
+Határozzuk meg a következő lemezek súlypontját.
+\begin{enumerate}[label=\arabic*., itemsep=2pt]
+\item $f(x)=\sin x$, $0\le x\le\pi$.
+\item Negyedkör: $f(x)=\sqrt{1-x^{2}}$, $0\le x\le 1$.
+\end{enumerate}
+\end{example}
+\end{exbox}
+\begin{solution}
+1.
+\begin{notefig}{A $\sin x$ alatti lemez.}
+\begin{tikzpicture}
+\begin{axis}[sfig, height=3.4cm, xmin=-0.5, xmax=3.8, ymin=-0.3, ymax=1.4, xtick={3.1416}, xticklabels={$\pi$}, ytick={1}, yticklabels={$1$},
+  extra x ticks={0}, extra x tick labels={$0$}, extra x tick style={xticklabel style={anchor=north east}}]
+\addplot[thick, domain=0:3.1416, samples=60] {sin(deg(x))};
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+\[
+m=\int_{0}^{\pi}\sin x\dd x=\bigl[-\cos x\bigr]_{0}^{\pi}=-\overbrace{\cos\pi}^{-1}-\bigl(-\overbrace{\cos 0}^{1}\bigr)=2,
+\]
+$u=x$, $v'=\sin x$; $u'=1$, $v=-\cos x$:
+\begin{align*}
+m_{y}&=\int_{0}^{\pi}\underset{u}{x}\,\underset{v'}{\sin x}\dd x=\bigl[-x\cos x\bigr]_{0}^{\pi}-\int_{0}^{\pi}-\cos x\dd x\\
+&=-\pi\cos\pi-(-0\cdot\cos 0)+\bigl[\sin x\bigr]_{0}^{\pi}=\pi+\sin\pi-\sin 0=\pi,\\
+m_{x}&=\int_{0}^{\pi}\frac{1}{2}\sin^{2}x\dd x=\int_{0}^{\pi}\frac{1}{2}\cdot\frac{1-\cos 2x}{2}\dd x=\int_{0}^{\pi}\frac{1}{4}-\frac{1}{4}\cos 2x\dd x\\
+&=\left[\frac{1}{4}x-\frac{1}{4}\cdot\frac{\sin 2x}{2}\right]_{0}^{\pi}
+=\frac{1}{4}\pi-\frac{1}{4}\cdot\frac{\sin 2\pi}{2}-\left(\frac{1}{4}\cdot 0-\frac{1}{4}\cdot\frac{\sin 0}{2}\right)=\frac{\pi}{4},
+\end{align*}
+\[
+\vect{s}=\left(\frac{m_{y}}{m}, \frac{m_{x}}{m}\right)=\left(\frac{\pi}{2}, \frac{\pi/4}{2}\right)=\left(\frac{\pi}{2}, \frac{\pi}{8}\right).
+\]
+2.
+\begin{notefig}{A negyedkörlemez.}
+\begin{tikzpicture}
+\begin{axis}[funcplot, axis equal image, width=3.6cm, xmin=-0.3, xmax=1.5, ymin=-0.3, ymax=1.4, xlabel={}, ylabel={},
+  xtick={1}, ytick={1}, ticklabel style={font=\footnotesize}]
+\addplot[thick, domain=0:1, samples=60] {sqrt(max(0,1-x^2))};
+\node[font=\footnotesize, anchor=west] at (axis cs:0.55,1.1) {$f(x)=\sqrt{1-x^{2}}$};
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+\begin{align*}
+m&=\int_{0}^{1}\sqrt{1-x^{2}}\dd x=\text{terület}=\frac{\pi}{4},\\
+m_{y}&=\int_{0}^{1}x\sqrt{1-x^{2}}\dd x=\int_{0}^{1}-\frac{1}{2}(-2x)(1-x^{2})^{1/2}\dd x\\
+&=\left[-\frac{1}{2}\cdot\frac{(1-x^{2})^{3/2}}{3/2}\right]_{0}^{1}
+=-\frac{(1-1^{2})^{3/2}}{3}-\left(-\frac{(1-0^{2})^{3/2}}{3}\right)=\frac{1}{3},\\
+m_{x}&=\int_{0}^{1}\frac{1}{2}\bigl(\sqrt{1-x^{2}}\bigr)^{2}\dd x=\int_{0}^{1}\frac{1}{2}(1-x^{2})\dd x=\int_{0}^{1}\frac{1}{2}-\frac{1}{2}x^{2}\dd x\\
+&=\left[\frac{1}{2}x-\frac{1}{2}\cdot\frac{x^{3}}{3}\right]_{0}^{1}
+=\frac{1}{2}\cdot 1-\frac{1}{2}\cdot\frac{1^{3}}{3}-\left(\frac{1}{2}\cdot 0-\frac{1}{2}\cdot\frac{0^{3}}{3}\right)=\frac{1}{3},
+\end{align*}
+\[
+\vect{s}=\left(\frac{m_{y}}{m}, \frac{m_{x}}{m}\right)=\left(\frac{\frac{1}{3}}{\frac{\pi}{4}}, \frac{\frac{1}{3}}{\frac{\pi}{4}}\right)=\left(\frac{4}{3\pi}, \frac{4}{3\pi}\right). \qedhere
+\]
+\end{solution}
+
+\end{document}

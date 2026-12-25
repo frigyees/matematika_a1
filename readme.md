@@ -5,13 +5,10 @@ tárgyakhoz, Sándor Csaba előadásjegyzetei alapján.
 
 ## Fordítás
 
-Compiler: XeLaTeX
-
-Szükségletek:
-- `TeX Gyre Pagella`
-- `TeX Gyre Heros.`
-- Arch Linuxon a `texlive-langeuropean` package, más distron ennek a megfelelője.
-- `pgfplots`, `tikz`, `mdframed`, `polyglossia`, `icomma`.
+LuaLaTeX-szel és XeLaTeX-szel lehet compile-olni. Kell a `TeX Gyre Pagella`
+betűtípus, illetve Babel, Polyglossia és kötőjelezés magyarul, pl.
+`texlive-langeuropean` Arch Linux-on. Kell még `pgfplots`, `tikz`, `mdframed`,
+`polyglossia` és `icomma`.
 
 ```sh
 latexmk                                # minden téma

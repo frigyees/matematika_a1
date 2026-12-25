@@ -1,0 +1,1128 @@
+% =====================================================================
+%  Határozatlan integrál
+%
+%  JAVÍTOTT FORRÁSHIBÁK
+%   [p4] alapintegrál 1.: "ha n = -1"  ->  "ha n != -1"
+%   [p4] alapintegrál 11.: int 1/sh^2 x dx = cth x + c  ->  -cth x + c,
+%        mert (cth x)' = -1/sh^2 x
+%   [p4] alapintegrál 13.: mindkét ágból hiányzott a "+ c"
+%   [p6] f'/f szabály, Pl. 2.: a végeredmény "... ln|x^2+1| dx" alakban
+%        állt  ->  "... ln|x^2+1| + c"
+%   [p6] parciális integrálás levezetése: négy integrálból hiányzott a
+%        "dx" (int (u v)', int u v' kétszer, a "Röviden" két integrálja)
+%   [p7] parciális integrálás, Pl. 3.: hiányzott a "+ c"
+%   [p7] parciális integrálás, Pl. 4. és Pl. 5.: int 1 * ln x és
+%        int 1 * arcsin x után hiányzott a "dx"
+%   [p8] polinomosztás, Pl. 2.: az utolsó kivonandó sor x^2 + x + 2
+%        -> x^2 + x - 2, így a maradék -2x  ->  -2x + 4, és
+%        x^4+2x^3-3x+2 = (x^2+x+1)(x^2+x-2) - 2x  ->  ... - 2x + 4.
+%        A VÉGEREDMÉNY (MARADÉK) MEGVÁLTOZOTT.
+%   [p9] m = 1 eset: "int 1/x dx = ln|x|"  ->  "... = ln|x| + c"
+%   [p9] racionális Pl. 2.: 14x + 61 = 5(2x+10) + 11  ->  7(2x+10) - 9
+%        (5(2x+10) + 11 = 10x + 61); a lánc innen újraszámolva:
+%        2x - 5 ln|x^2+10x+29| - (11/4) arctg((x+5)/2)/(1/2) + c  ->
+%        2x - 7 ln|x^2+10x+29| + (9/4) arctg((x+5)/2)/(1/2) + c.
+%        A VÉGEREDMÉNY MEGVÁLTOZOTT.
+%   [p10] racionális Pl. 3.: hiányzott a "+ c"
+%   [p10] int 1/x^2 dx = ... = -1/x  ->  -1/x + c
+%   [p11] sin^2 2x, Pl. 2.: int (1 - cos 4x)/2 után hiányzott a "dx";
+%        1/2 x + 1/2 sin 4x/4 + c  ->  1/2 x - 1/2 sin 4x/4 + c.
+%        A VÉGEREDMÉNY MEGVÁLTOZOTT.
+%   [p12] helyettesítés: d/dt F(g(t)) = F'(g(t)) g(t)  ->  F'(g(t)) g'(t)
+%   [p15] sqrt(a^2-x^2), Pl. 1.: hiányzott a "+ c"
+%   [p15] sqrt(a^2-x^2), Pl. 2.: -8 (1/2 sqrt(4-x^2))^3 / 3 + c =
+%        -(4-x^2)^(3/2) + c  ->  -1/3 (4-x^2)^(3/2) + c;
+%        a második módszerben -1/2 (4-x^2)^(3/2) / (3/2) =
+%        -3 (4-x^2)^(3/2)  ->  -1/3 (4-x^2)^(3/2) + c (a "+ c" is
+%        hiányzott). A VÉGEREDMÉNY MEGVÁLTOZOTT, a két módszer most
+%        egyezik.
+%   [p17] a két példa részeredményeiből hiányzott a "+ c"
+%
+%  KIEGÉSZÍTÉS
+%   [p1] szakaszcím: A terület és a primitív függvény (a forrás első
+%        címe, "Integrálszámítás", helyett a dokumentumcím a beszkennelt
+%        fájl nevét követi)
+%   [p11] alszakaszcím: A sin x és cos x hatványainak integrálása
+%   [p9-p16] rövid kötőszavak a mellékszámítások bekötésére ("a maradék",
+%        "A nevező gyökei", "ahol", "Itt", "így", "Végül"); a [p13]
+%        négy példájának közös t = e^x helyettesítése egyszer áll
+%   [p3-p17] a számolást tartalmazó "Pl." bekezdések feladatmondattal
+%        kezdődő példadobozba kerültek ("Számítsuk ki ...", "Végezzük
+%        el ..."); a [p17] hiperbolás példa feladatmondata az ábra
+%        "ter = ?" felirata alapján íródott; a rövid, beszúrt "Pl."
+%        "Például"-vá vált. Matematikai tartalom nem változott.
+%
+%  FORMAI ELTÉRÉS
+%   A forrás 1.-9. számozású integrálási szabályai sorszám nélkül,
+%   dobozokban, illetve a 6.-9. szabály alszakaszként állnak; a
+%   speciális helyettesítések 1.-4. sorszáma az eljárásdobozok első
+%   szavaként maradt meg. Az [p4] alapintegrálok 1.-3. sorának "mert"
+%   indoklása a táblázat alatti bizonyításba került. A [p12] aláhúzásai
+%   (x <-> f(g(t)), dx <-> g'(t) dt) elhagyva. A [p10] gyökszámítás
+%   melletti firkák ("5", "48", "-4/3") számolási jegyzetek, elhagyva.
+%   A parciális integrálás és a helyettesítés u, v', u', v, illetve
+%   t = ..., dx = ... mellékszámításai a számolás alól a megoldás elejére
+%   kerültek. A [p3] Newton-Leibniz-ábra a tételdoboz után áll.
+%   A [p5] 3. szabály végén áthúzott vessző (f'(ax+b)) és a [p8]
+%   r(x) = a_0 előtti áthúzás figyelmen kívül hagyva. A [p16] "ter = 4t"
+%   alakja 4 ter.
+%
+%  JELZETT, DE NEM MÓDOSÍTOTT HIÁNYOK
+%   [p1] csak a Delta x > 0 esetet tárgyalja; a "~" közelítésből a
+%        határérték-állítás ("Pontosan ...") indoklás nélkül áll, és f
+%        folytonosságát igényli
+%   [p2] a 2. megjegyzés kimondatlanul használja, hogy intervallumon a
+%        nulla deriváltú függvény állandó; a primitív függvény zárt
+%        [a, b]-n értelmezett, a végpontbeli egyoldali deriváltak
+%        említése nélkül
+%   [p3] a Newton-Leibniz-tétel a terület szemléletes fogalmára épül
+%   [p4] a 2. sor csak 0-t nem tartalmazó intervallumon érvényes; a 16.
+%        sor csak x > 1-re; az 1.-3. sor indoklása a derivált
+%        felírására szorítkozik
+%   [p5] a 4. szabály nem egész mu esetén f(x) > 0-t igényel
+%   [p6] az 5. szabály f(x) != 0-t igényel; a parciális integrálás
+%        levezetésében az u v = int ... + int ... egyenlőség csak
+%        konstans erejéig áll
+%   [p7] a felvetett int (3x^3+6x^2-7x+2)/(x^2-x-6) dx példa megoldása
+%        hiányzik
+%   [p8] csak az m <= 2 esetet tárgyalja
+%   [p9] az m = 2 esetek egy-egy mondatban állnak; a teljes négyzetté
+%        alakítás csak a 2. példában jelenik meg; a kettős gyök esetén
+%        csak int 1/(x-alpha)^2 dx szerepel
+%   [p12] a visszahelyettesítéshez g invertálhatósága kell, ez nincs
+%        kimondva; az egyenlőséglánc x- és t-változós alakokat kever
+%   [p13] az R(.) (racionális kifejezés) jelölés nincs definiálva
+%   [p15] sqrt(cos^2 t) = cos t a t a [-pi/2, pi/2] megszorítást
+%        igényli, ez csak a [p16]-on szerepel; az |a cos t| abszolút
+%        értéke a példákban szó nélkül elmarad
+%   [p17] a > 0 hallgatólagos; sqrt(sh^2 t) = sh t t >= 0-t igényel; az
+%        sh 2t = 2 sh t ch t azonosság sem itt, sem a függvényes
+%        jegyzetben nincs kimondva
+% =====================================================================
+
+\documentclass[11pt]{article}
+\input{preamble}
+\input{macros}
+
+% A forrás tetszőleges görbéje: [0,5; 3,5]-en pozitív, egy púppal és egy völggyel.
+\newcommand{\curve}{1.55+0.75*sin(deg(1.9*x-1.2))+0.22*x}
+
+\begin{document}
+\titleblock{Határozatlan integrál}
+
+% ===================================================================
+\section{A terület és a primitív függvény}
+
+% [p1]
+\noindent Feladat: legyen $f(x)$ egy folytonos és nemnegatív függvény $[a, b]$-n. Határozzuk meg az $f(x)$ grafikonja alatti területet!
+
+\begin{notefig}{Az $f(x)$ grafikonja alatti terület az $[a, b]$ intervallumon: $\ter=\,?$}
+\begin{tikzpicture}
+\begin{axis}[sketch, width=6.4cm, height=4.6cm, xmin=-0.3, xmax=4.2, ymin=-0.3, ymax=3.1,
+  xtick={0.6,3.4}, xticklabels={$a$,$b$}]
+\addplot[hatch, domain=0.6:3.4] {\curve} \closedcycle;
+\addplot[domain=0.6:3.4, thick] {\curve};
+\draw (axis cs:0.6,0) -- (axis cs:0.6,{1.55+0.75*sin(deg(1.9*0.6-1.2))+0.22*0.6});
+\draw (axis cs:3.4,0) -- (axis cs:3.4,{1.55+0.75*sin(deg(1.9*3.4-1.2))+0.22*3.4});
+\node[font=\footnotesize] at (axis cs:1.5,2.85) {$f(x)$};
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+
+\noindent Legyen $a\le x\le b$. Jelölje $\ter(x)$ az alábbi területet:
+
+\begin{notefig}{Az $a$ és $x$ közötti terület: $\ter=\ter(x)$.}
+\begin{tikzpicture}
+\begin{axis}[sketch, width=6.4cm, height=4.6cm, xmin=-0.3, xmax=4.2, ymin=-0.3, ymax=3.1,
+  xtick={0.6,2.2,3.4}, xticklabels={$a$,$x$,$b$}]
+\addplot[hatch, domain=0.6:2.2] {\curve} \closedcycle;
+\addplot[domain=0.6:3.4, thick] {\curve};
+\draw (axis cs:0.6,0) -- (axis cs:0.6,{1.55+0.75*sin(deg(1.9*0.6-1.2))+0.22*0.6});
+\draw (axis cs:2.2,0) -- (axis cs:2.2,{1.55+0.75*sin(deg(1.9*2.2-1.2))+0.22*2.2});
+\draw (axis cs:3.4,0) -- (axis cs:3.4,{1.55+0.75*sin(deg(1.9*3.4-1.2))+0.22*3.4});
+\node[font=\footnotesize] at (axis cs:1.5,2.85) {$f(x)$};
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+
+\noindent Ekkor ha $\Delta x>0$, $\Delta x$ pici:
+
+\begin{notefig}{Az $[x, x+\Delta x]$ feletti keskeny sáv.}
+\begin{tikzpicture}
+\begin{axis}[sketch, width=6.4cm, height=4.6cm, xmin=-0.3, xmax=4.2, ymin=-0.3, ymax=3.1,
+  xtick={0.6,1.15,3.4}, xticklabels={$a$,$x$,$b$},
+  extra x ticks={1.65}, extra x tick labels={$x+\Delta x$},
+  extra x tick style={xticklabel style={anchor=north west, xshift=-3pt}}, clip=false]
+\addplot[hatch, domain=1.15:1.65] {\curve} \closedcycle;
+\addplot[domain=0.6:3.4, thick] {\curve};
+\draw (axis cs:0.6,0) -- (axis cs:0.6,{1.55+0.75*sin(deg(1.9*0.6-1.2))+0.22*0.6});
+\draw (axis cs:1.15,0) -- (axis cs:1.15,{1.55+0.75*sin(deg(1.9*1.15-1.2))+0.22*1.15});
+\draw (axis cs:1.65,0) -- (axis cs:1.65,{1.55+0.75*sin(deg(1.9*1.65-1.2))+0.22*1.65});
+\draw (axis cs:3.4,0) -- (axis cs:3.4,{1.55+0.75*sin(deg(1.9*3.4-1.2))+0.22*3.4});
+\draw[thin] (axis cs:1.4,1.5) -- (axis cs:2.3,2.8) node[right, font=\footnotesize] {$\ter$};
+\node[font=\footnotesize] at (axis cs:3.05,1.9) {$f(x)$};
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+
+\[
+\ter=\ter(x+\Delta x)-\ter(x),\qquad \ter\approx f(x)\cdot\Delta x,
+\]
+mert $\ter$ jól közelíthető egy $\Delta x$ alapú, $f(x)$ magasságú téglalap területével. Így
+\[
+\ter(x+\Delta x)-\ter(x)\approx f(x)\Delta x,\qquad\text{azaz}\qquad \frac{\ter(x+\Delta x)-\ter(x)}{\Delta x}\approx f(x).
+\]
+Pontosan
+\[
+\lim_{\Delta x\to 0}\frac{\ter(x+\Delta x)-\ter(x)}{\Delta x}=f(x).
+\]
+
+% [p2]
+\noindent Így $\ter'(x)=f(x)$.
+
+\begin{defbox}
+\begin{definition}[Primitív függvény]
+Az $f(x)$ függvény \emph{primitív függvénye} az $F(x)$, ha $F'(x)=f(x)$ minden $x\in[a, b]$ esetén.
+\end{definition}
+\end{defbox}
+
+\begin{remark}\leavevmode
+\begin{enumerate}[label=\arabic*.]
+\item Ha $F(x)$ primitív függvénye $f(x)$-nek és $c\in\R$, akkor $F(x)+c$ is primitív függvény, mert $\bigl(F(x)+c\bigr)'=F'(x)=f(x)$.
+\item Ha $F(x)$ és $G(x)$ is primitív függvénye $f(x)$-nek, akkor minden $x\in[a, b]$ esetén $\bigl(G(x)-F(x)\bigr)'=f(x)-f(x)=0$, ezért létezik $c\in\R$, hogy $G(x)-F(x)=c$, azaz $G(x)=F(x)+c$ minden $a\le x\le b$ esetén.
+\end{enumerate}
+\end{remark}
+
+\begin{defbox}
+\begin{definition}[Határozatlan integrál]
+Az $f(x)$ függvény \emph{határozatlan integrálja} a primitív függvényeinek halmaza. Jelölés: $\displaystyle\int f(x)\dd x$.
+\end{definition}
+\end{defbox}
+
+\noindent Ha $f(x)$ egy primitív függvénye $F(x)$, akkor
+\[
+\int f(x)\dd x=\{F(x)+c : c\in\R\}\overset{\text{röviden}}{=}F(x)+c.
+\]
+Például $\displaystyle\int x\dd x=\frac{x^{2}}{2}+c$, mert $\displaystyle\left(\frac{x^{2}}{2}\right)'=\frac{2x}{2}=x$.
+
+\medskip
+\noindent Vissza a feladathoz: $\ter(x)$ az $f(x)$ egy primitív függvénye. Legyen $F(x)$ az $f(x)$ egy primitív függvénye. Ekkor létezik $c\in\R$, amire $\ter(x)=F(x)+c$. $c=\,?$
+
+\begin{notefig}{A $\ter(x)$ terület.}
+\begin{tikzpicture}
+\begin{axis}[sketch, width=6.4cm, height=4.6cm, xmin=-0.3, xmax=4.2, ymin=-0.3, ymax=3.1,
+  xtick={0.6,1.9,3.4}, xticklabels={$a$,$x$,$b$}]
+\addplot[hatch, domain=0.6:1.9] {\curve} \closedcycle;
+\addplot[domain=0.6:3.4, thick] {\curve};
+\draw (axis cs:0.6,0) -- (axis cs:0.6,{1.55+0.75*sin(deg(1.9*0.6-1.2))+0.22*0.6});
+\draw (axis cs:1.9,0) -- (axis cs:1.9,{1.55+0.75*sin(deg(1.9*1.9-1.2))+0.22*1.9});
+\draw (axis cs:3.4,0) -- (axis cs:3.4,{1.55+0.75*sin(deg(1.9*3.4-1.2))+0.22*3.4});
+\node[font=\footnotesize] at (axis cs:2.7,2.85) {$\ter(x)$};
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+
+\noindent Nyilván
+\[
+\left.\begin{aligned}
+\ter(a)&=0\\
+\ter(a)&=F(a)+c
+\end{aligned}\right\}\ \Longrightarrow\ F(a)+c=0\ \Longrightarrow\ c=-F(a).
+\]
+Tehát $\ter(x)=F(x)-F(a)$.
+
+% [p3]
+\begin{notefig}{A teljes terület: $\ter=\ter(b)=F(b)-F(a)$.}
+\begin{tikzpicture}
+\begin{axis}[sketch, width=6.4cm, height=4.6cm, xmin=-0.3, xmax=4.2, ymin=-0.3, ymax=3.1,
+  xtick={0.6,3.4}, xticklabels={$a$,$b$}]
+\addplot[hatch, domain=0.6:3.4] {\curve} \closedcycle;
+\addplot[domain=0.6:3.4, thick] {\curve};
+\draw (axis cs:0.6,0) -- (axis cs:0.6,{1.55+0.75*sin(deg(1.9*0.6-1.2))+0.22*0.6});
+\draw (axis cs:3.4,0) -- (axis cs:3.4,{1.55+0.75*sin(deg(1.9*3.4-1.2))+0.22*3.4});
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+
+\begin{thmbox}
+\begin{theorem}[Newton--Leibniz-tétel]
+Legyen $f(x)\ge 0$ folytonos függvény $[a, b]$-ben, $f(x)$ egy primitív függvénye $F(x)$. Ekkor az $f(x)$ grafikonja alatti terület
+\[
+\ter=F(b)-F(a)=\bigl[F(x)\bigr]_{a}^{b}.
+\]
+\end{theorem}
+\end{thmbox}
+
+\begin{notefig}{A Newton--Leibniz-tétel: $\ter=\bigl[F(x)\bigr]_{a}^{b}$.}
+\begin{tikzpicture}
+\begin{axis}[sketch, width=6.4cm, height=4.6cm, xmin=-0.3, xmax=4.2, ymin=-0.3, ymax=3.1,
+  xtick={0.6,3.4}, xticklabels={$a$,$b$}]
+\addplot[hatch, domain=0.6:3.4] {\curve} \closedcycle;
+\addplot[domain=0.6:3.4, thick] {\curve};
+\draw (axis cs:0.6,0) -- (axis cs:0.6,{1.55+0.75*sin(deg(1.9*0.6-1.2))+0.22*0.6});
+\draw (axis cs:3.4,0) -- (axis cs:3.4,{1.55+0.75*sin(deg(1.9*3.4-1.2))+0.22*3.4});
+\node[font=\footnotesize] at (axis cs:1.5,2.85) {$f(x)$};
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+
+\begin{exbox}
+\begin{example}
+Számítsuk ki a következő függvények grafikonja alatti területet.
+\begin{enumerate}[label=\arabic*., itemsep=2pt]
+\item $f(x)=x^{2}$ a $[0, 1]$ intervallumon;
+\item $f(x)=\sin x$ a $[0, \pi]$ intervallumon.
+\end{enumerate}
+\end{example}
+\end{exbox}
+\begin{solution}
+1.
+\[
+\int x^{2}\dd x=\frac{x^{3}}{3}+c,\qquad
+\ter=\left[\frac{x^{3}}{3}\right]_{0}^{1}=\frac{1^{3}}{3}-\frac{0^{3}}{3}=\frac{1}{3}.
+\]
+\begin{notefig}{Az $x^{2}$ grafikonja alatti terület a $[0, 1]$ intervallumon.}
+\begin{tikzpicture}
+\begin{axis}[sketch, width=5.4cm, height=4.4cm, xmin=-1.5, xmax=1.6, ymin=-0.3, ymax=2.1,
+  xtick={1}, xticklabels={$1$}, extra x ticks={0}, extra x tick labels={$0$},
+  extra x tick style={xticklabel style={anchor=north east}}]
+\addplot[hatch, domain=0:1] {x^2} \closedcycle;
+\addplot[thick, domain=-1.42:1.42, samples=60] {x^2};
+\draw (axis cs:1,0) -- (axis cs:1,1);
+\node[font=\footnotesize, anchor=east] at (axis cs:1.05,1.75) {$x^{2}$};
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+
+2.
+\[
+\int\sin x\dd x=-\cos x+c,\qquad\text{mert}\qquad (-\cos x)'=-(-\sin x)=\sin x,
+\]
+\[
+\ter=\bigl[-\cos x\bigr]_{0}^{\pi}=-\overset{-1}{\cos\pi}-\bigl(-\overset{1}{\cos 0}\bigr)=2.
+\]
+\begin{notefig}{A $\sin x$ grafikonja alatti terület a $[0, \pi]$ intervallumon.}
+\begin{tikzpicture}
+\begin{axis}[sketch, width=8.4cm, height=4.2cm, xmin=-3.9, xmax=7.1, ymin=-1.5, ymax=1.7,
+  xtick={-3.1416,3.1416,6.2832}, xticklabels={$-\pi$,$\pi$,$2\pi$},
+  ytick={1}, yticklabels={$1$}, extra x ticks={0}, extra x tick labels={$0$},
+  extra x tick style={xticklabel style={anchor=north west}}]
+\addplot[hatch, domain=0:3.1416] {sin(deg(x))} \closedcycle;
+\addplot[thick, domain=-3.6:6.6, samples=120] {sin(deg(x))};
+\node[font=\footnotesize] at (axis cs:1.2,1.4) {$\sin x$};
+\end{axis}
+\end{tikzpicture}
+\figqed
+\end{notefig}
+\end{solution}
+
+% ===================================================================
+% [p4]
+\section{Alapintegrálok}
+
+\begin{thmbox}
+\begin{theorem}[Alapintegrálok]\leavevmode
+\begin{enumerate}[label=\arabic*., itemsep=3pt]
+\item $\displaystyle\int x^{n}\dd x=\frac{x^{n+1}}{n+1}+c$, ha $n\neq -1$,
+\item $\displaystyle\int\frac{1}{x}\dd x=\ln\abs{x}+c$,
+\item $\displaystyle\int a^{x}\dd x=\frac{a^{x}}{\ln a}+c$, ha $a>0$, $a\neq 1$,
+\end{enumerate}
+\medskip
+\noindent\begin{minipage}[t]{0.44\linewidth}
+\begin{enumerate}[label=\arabic*., start=4, itemsep=3pt]
+\item $\displaystyle\int\ch x\dd x=\sh x+c$
+\item $\displaystyle\int\sh x\dd x=\ch x+c$
+\item $\displaystyle\int\sin x\dd x=-\cos x+c$
+\item $\displaystyle\int\cos x\dd x=\sin x+c$
+\item $\displaystyle\int\frac{1}{\cos^{2}x}\dd x=\tg x+c$
+\item $\displaystyle\int\frac{1}{\sin^{2}x}\dd x=-\ctg x+c$
+\item $\displaystyle\int\frac{1}{\ch^{2}x}\dd x=\tgh x+c$
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.53\linewidth}
+\begin{enumerate}[label=\arabic*., start=11, itemsep=3pt]
+\item $\displaystyle\int\frac{1}{\sh^{2}x}\dd x=-\ctgh x+c$
+\item $\displaystyle\int\frac{1}{1+x^{2}}\dd x=\arctg x+c$
+\item $\displaystyle\int\frac{1}{1-x^{2}}\dd x=\begin{cases}\arth x+c, & \text{ha } \abs{x}<1,\\ \arcth x+c, & \text{ha } \abs{x}>1\end{cases}$
+\item $\displaystyle\int\frac{1}{\sqrt{1-x^{2}}}\dd x=\arcsin x+c$
+\item $\displaystyle\int\frac{1}{\sqrt{1+x^{2}}}\dd x=\arsh x+c$
+\item $\displaystyle\int\frac{1}{\sqrt{x^{2}-1}}\dd x=\arch x+c$
+\end{enumerate}
+\end{minipage}
+\end{theorem}
+\end{thmbox}
+
+\begin{proof}[Az 1.--3.\ sor indoklása]
+1. $\bigl(x^{n+1}\bigr)'=(n+1)\cdot x^{n}$.
+
+2. Ha $x>0$: $\bigl(\ln\abs{x}\bigr)'=(\ln x)'=\dfrac{1}{x}$; ha $x<0$: $\bigl(\ln\abs{x}\bigr)'=\bigl(\ln(-x)\bigr)'=\dfrac{1}{-x}\cdot(-1)=\dfrac{1}{x}$.
+
+3. $\bigl(a^{x}\bigr)'=a^{x}\ln a$.
+\end{proof}
+
+% ===================================================================
+\section{Integrálási szabályok}
+
+\begin{thmbox}
+\begin{theorem}
+Legyen $\displaystyle\int f(x)\dd x=F(x)+c$, $\displaystyle\int g(x)\dd x=G(x)+c$. Ekkor
+\[
+\int f(x)\pm g(x)\dd x=F(x)\pm G(x)+c.
+\]
+\end{theorem}
+\end{thmbox}
+\begin{proof}
+$\bigl(F(x)\pm G(x)\bigr)'=F'(x)\pm G'(x)=f(x)\pm g(x)$.
+\end{proof}
+
+\begin{exbox}
+\begin{example}
+Számítsuk ki az $\displaystyle\int x^{3}+\sin x-10^{x}\dd x$ integrált.
+\end{example}
+\end{exbox}
+\begin{solution}
+\[
+\int x^{3}+\sin x-10^{x}\dd x=\frac{x^{4}}{4}-\cos x-\frac{10^{x}}{\ln 10}+c. \qedhere
+\]
+\end{solution}
+
+\begin{thmbox}
+\begin{theorem}
+Legyen $\displaystyle\int f(x)\dd x=F(x)+c$ és $A\in\R$. Ekkor
+\[
+\int A f(x)\dd x=AF(x)+c.
+\]
+\end{theorem}
+\end{thmbox}
+\begin{proof}
+$\bigl(AF(x)\bigr)'=A\cdot F'(x)=Af(x)$.
+\end{proof}
+
+\begin{exbox}
+\begin{example}
+Számítsuk ki a következő integrálokat.
+\begin{enumerate}[label=\arabic*., itemsep=2pt]
+\item $\displaystyle\int 2x^{5}\dd x$
+\item $\displaystyle\int 6x^{2}+5x+7\dd x$
+\end{enumerate}
+\end{example}
+\end{exbox}
+\begin{solution}
+\begin{align*}
+1.\quad &\int 2x^{5}\dd x=2\cdot\frac{x^{6}}{6}+c,\\
+2.\quad &\int 6x^{2}+5x+7\dd x=6\cdot\frac{x^{3}}{3}+5\cdot\frac{x^{2}}{2}+7x+c. \qedhere
+\end{align*}
+\end{solution}
+
+% [p5]
+\begin{thmbox}
+\begin{theorem}
+Legyen $\displaystyle\int f(x)\dd x=F(x)+c$, $a, b\in\R$, $a\neq 0$. Ekkor
+\[
+\int f(ax+b)\dd x=\frac{F(ax+b)}{a}+c.
+\]
+\end{theorem}
+\end{thmbox}
+\begin{proof}
+$\displaystyle\left(\frac{F(ax+b)}{a}\right)'=\frac{1}{a}\,F'(ax+b)\cdot a=f(ax+b)$.
+\end{proof}
+
+\begin{exbox}
+\begin{example}
+Számítsuk ki a következő integrálokat.
+\begin{enumerate}[label=\arabic*., itemsep=2pt]
+\item $\displaystyle\int(3x-2)^{7}\dd x$
+\item $\displaystyle\int e^{5x+2}\dd x$
+\end{enumerate}
+\end{example}
+\end{exbox}
+\begin{solution}
+1.
+\[
+\int(3x-2)^{7}\dd x=\frac{\frac{(3x-2)^{8}}{8}}{3}+c=\frac{(3x-2)^{8}}{24}+c,\qquad
+\int x^{7}\dd x=\frac{x^{8}}{8}+c.
+\]
+2.
+\[
+\int e^{5x+2}\dd x=\frac{e^{5x+2}}{5}+c,\qquad
+\int e^{x}\dd x=\frac{e^{x}}{\ln e}+c=e^{x}+c. \qedhere
+\]
+\end{solution}
+
+\begin{thmbox}
+\begin{theorem}
+Ha $\mu\neq -1$, akkor
+\[
+\int f^{\mu}(x)\cdot f'(x)\dd x=\frac{f^{\mu+1}(x)}{\mu+1}+c.
+\]
+\end{theorem}
+\end{thmbox}
+\begin{proof}
+$\displaystyle\left(\frac{f^{\mu+1}(x)}{\mu+1}\right)'=\frac{1}{\mu+1}\cdot(\mu+1)\cdot f^{\mu}(x)\cdot f'(x)=f^{\mu}(x)\cdot f'(x)$.
+\end{proof}
+
+\begin{exbox}
+\begin{example}
+Számítsuk ki a következő integrálokat.
+\begin{enumerate}[label=\arabic*., itemsep=2pt]
+\item $\displaystyle\int\sin^{8}x\cdot\cos x\dd x$
+\item $\displaystyle\int x\sqrt{x^{2}+4}\dd x$
+\item $\displaystyle\int\frac{10^{x}}{(10^{x}+7)^{20}}\dd x$
+\end{enumerate}
+\end{example}
+\end{exbox}
+\begin{solution}
+1. $f(x)=\sin x$, $f'(x)=\cos x$, $\mu=8$:
+\[
+\int\sin^{8}x\cdot\cos x\dd x=\frac{\sin^{9}x}{9}+c.
+\]
+2. $f(x)=x^{2}+4$, $f'(x)=2x$, $\mu=\frac{1}{2}$:
+\[
+\int x\sqrt{x^{2}+4}\dd x=\int\frac{1}{2}(2x)(x^{2}+4)^{1/2}\dd x=\frac{1}{2}\cdot\frac{(x^{2}+4)^{3/2}}{3/2}+c.
+\]
+3. $f(x)=10^{x}+7$, $f'(x)=10^{x}\ln 10$, $\mu=-20$:
+\begin{align*}
+\int\frac{10^{x}}{(10^{x}+7)^{20}}\dd x&=\int 10^{x}\cdot(10^{x}+7)^{-20}\dd x
+=\int\frac{1}{\ln 10}\cdot 10^{x}\ln 10\cdot(10^{x}+7)^{-20}\dd x\\
+&=\frac{(10^{x}+7)^{-19}}{-19\cdot\ln 10}+c. \qedhere
+\end{align*}
+\end{solution}
+
+% [p6]
+\begin{thmbox}
+\begin{theorem}
+\[
+\int\frac{f'(x)}{f(x)}\dd x=\ln\abs{f(x)}+c.
+\]
+\end{theorem}
+\end{thmbox}
+\begin{proof}
+\[
+\bigl(\ln\abs{f(x)}\bigr)'=
+\begin{cases}
+\text{ha } f(x)>0: & \bigl(\ln f(x)\bigr)'=\dfrac{1}{f(x)}\cdot f'(x)=\dfrac{f'(x)}{f(x)},\\[10pt]
+\text{ha } f(x)<0: & \bigl(\ln(-f(x))\bigr)'=\dfrac{1}{-f(x)}\cdot\bigl(-f'(x)\bigr)=\dfrac{f'(x)}{f(x)}.
+\end{cases} \qedhere
+\]
+\end{proof}
+
+\begin{exbox}
+\begin{example}
+Számítsuk ki a következő integrálokat.
+\begin{enumerate}[label=\arabic*., itemsep=2pt]
+\item $\displaystyle\int\ctg x\dd x$
+\item $\displaystyle\int\frac{x}{x^{2}+1}\dd x$
+\item $\displaystyle\int\frac{2^{x}}{2^{x}+8}\dd x$
+\end{enumerate}
+\end{example}
+\end{exbox}
+\begin{solution}
+\begin{align*}
+1.\quad &\int\ctg x\dd x=\int\frac{\cos x}{\sin x}\dd x=\ln\abs{\sin x}+c,\qquad (\sin x)'=\cos x,\\
+2.\quad &\int\frac{x}{x^{2}+1}\dd x=\int\frac{1}{2}\,\frac{2x}{x^{2}+1}\dd x=\frac{1}{2}\ln\abs{x^{2}+1}+c,\\
+3.\quad &\int\frac{2^{x}}{2^{x}+8}\dd x=\int\frac{1}{\ln 2}\cdot\frac{2^{x}\ln 2}{2^{x}+8}\dd x=\frac{1}{\ln 2}\ln\abs{2^{x}+8}+c. \qedhere
+\end{align*}
+\end{solution}
+
+% -------------------------------------------------------------------
+\subsection{Parciális integrálás}
+
+\begin{thmbox}
+\begin{theorem}[Parciális integrálás]
+\[
+\int u(x)v'(x)\dd x=u(x)v(x)-\int u'(x)v(x)\dd x,
+\]
+röviden:
+\[
+\int u\cdot v'\dd x=u\cdot v-\int u'v\dd x.
+\]
+\end{theorem}
+\end{thmbox}
+\begin{proof}
+$\bigl(u(x)v(x)\bigr)'=u'(x)v(x)+u(x)v'(x)\Longrightarrow$
+\begin{gather*}
+\int\bigl(u(x)v(x)\bigr)'\dd x=\int u'(x)v(x)+u(x)v'(x)\dd x=\int u'(x)v(x)\dd x+\int u(x)v'(x)\dd x,\\
+u(x)v(x)=\int u'(x)v(x)\dd x+\int u(x)v'(x)\dd x\\
+\Longrightarrow\ \int u(x)v'(x)\dd x=u(x)v(x)-\int u'(x)v(x)\dd x. \qedhere
+\end{gather*}
+\end{proof}
+
+\begin{exbox}
+\begin{example}
+Számítsuk ki a következő integrálokat.
+\begin{enumerate}[label=\arabic*., itemsep=2pt]
+\item $\displaystyle\int xe^{2x}\dd x$
+\item $\displaystyle\int(x^{2}+2x+3)\sin x\dd x$
+\item $\displaystyle\int 2x\cdot\arctg x\dd x$
+\item $\displaystyle\int\ln x\dd x$
+\end{enumerate}
+\end{example}
+\end{exbox}
+\begin{solution}
+1. $u=x$, $v'=e^{2x}$; $u'=1$, $v=\frac{e^{2x}}{2}$:
+\[
+\int\underset{u}{x}\,\underset{v'}{e^{2x}}\dd x=x\cdot\frac{e^{2x}}{2}-\int 1\cdot\frac{e^{2x}}{2}\dd x=x\,\frac{e^{2x}}{2}-\frac{1}{4}e^{2x}+c.
+\]
+2. $u=x^{2}+2x+3$, $v'=\sin x$; $u'=2x+2$, $v=-\cos x$; \quad $u=2x+2$, $v'=-\cos x$; $u'=2$, $v=-\sin x$:
+\begin{align*}
+\int\underset{u}{(x^{2}+2x+3)}\,\underset{v'}{\sin x}\dd x
+&=(x^{2}+2x+3)(-\cos x)-\int\underset{u}{(2x+2)}\,\underset{v'}{(-\cos x)}\dd x\\
+&=-(x^{2}+2x+3)\cos x-\left(-\sin x\cdot(2x+2)-\int 2(-\sin x)\dd x\right)\\
+% [p7]
+&=-(x^{2}+2x+3)\cos x+(2x+2)\sin x+2\cos x+c.
+\end{align*}
+3. $v'=2x$, $u=\arctg x$; $v=x^{2}$, $u'=\frac{1}{1+x^{2}}$:
+\begin{align*}
+\int\underset{v'}{2x}\cdot\underset{u}{\arctg x}\dd x
+&=x^{2}\arctg x-\int\underbrace{x^{2}\cdot\frac{1}{1+x^{2}}}_{\frac{x^{2}}{1+x^{2}}=\frac{1+x^{2}-1}{1+x^{2}}}\dd x
+=x^{2}\arctg x-\int 1-\frac{1}{1+x^{2}}\dd x\\
+&=x^{2}\arctg x-(x-\arctg x)+c.
+\end{align*}
+4. $v'=1$, $u=\ln x$; $v=x$, $u'=\frac{1}{x}$:
+\[
+\int\ln x\dd x=\int\underset{v'}{1}\cdot\underset{u}{\ln x}\dd x=x\ln x-\int x\cdot\frac{1}{x}\dd x=x\ln x-\int 1\dd x=x\ln x-x+c. \qedhere
+\]
+\end{solution}
+
+\begin{procbox}
+\begin{procedure}[Általános szabály]
+Legyen $p_{n}(x)=a_{n}x^{n}+a_{n-1}x^{n-1}+\ldots+a_{1}x+a_{0}$.
+\begin{enumerate}[label=\Roman*., itemsep=4pt]
+\item $\displaystyle\int\underbrace{p_{n}(x)}_{u}\cdot\underbrace{\left\{\begin{matrix} e^{ax+b}\\ \sin(ax+b)\\ \cos(ax+b)\end{matrix}\right\}}_{v'}\dd x$
+\item $\displaystyle\int\underbrace{p_{n}(x)}_{v'}\underbrace{\left\{\begin{matrix}\text{logaritmus}\\ \text{arkusz}\\ \text{area}\end{matrix}\ \text{függvény}\right\}}_{u}\dd x$
+\end{enumerate}
+\end{procedure}
+\end{procbox}
+
+\begin{exbox}
+\begin{example}
+Számítsuk ki az $\displaystyle\int\arcsin x\dd x$ integrált.
+\end{example}
+\end{exbox}
+\begin{solution}
+$v'=1$, $u=\arcsin x$; $v=x$, $u'=\frac{1}{\sqrt{1-x^{2}}}$:
+\begin{align*}
+\int\arcsin x\dd x&=\int\underset{v'}{1}\cdot\underset{u}{\arcsin x}\dd x=x\arcsin x-\int\underbrace{x\cdot\frac{1}{\sqrt{1-x^{2}}}}_{x(1-x^{2})^{-1/2}=-\frac{1}{2}(-2x)(1-x^{2})^{-1/2}}\dd x\\
+&=x\arcsin x-\left(-\frac{1}{2}\right)\frac{(1-x^{2})^{1/2}}{1/2}+c=x\arcsin x+\sqrt{1-x^{2}}+c. \qedhere
+\end{align*}
+\end{solution}
+
+% -------------------------------------------------------------------
+\subsection{Racionális törtfüggvények integrálása}
+
+\noindent Legyen
+\begin{align*}
+p_{n}(x)&=a_{n}x^{n}+a_{n-1}x^{n-1}+\ldots+a_{1}x+a_{0},\quad a_{n}\neq 0\quad(n\text{-edfokú polinom}),\\
+q_{m}(x)&=b_{m}x^{m}+b_{m-1}x^{m-1}+\ldots+b_{1}x+b_{0},\quad b_{m}\neq 0\quad(m\text{-edfokú polinom}).
+\end{align*}
+\[
+\int\frac{p_{n}(x)}{q_{m}(x)}\dd x=\,?
+\]
+
+\begin{exbox}
+\begin{example}
+Számítsuk ki az $\displaystyle\int\frac{3x^{3}+6x^{2}-7x+2}{x^{2}-x-6}\dd x$ integrált.
+\end{example}
+\end{exbox}
+
+% [p8]
+\noindent Ha $n\ge m$, akkor $p_{n}(x)$-et elosztjuk $q_{m}(x)$-mel.
+
+\begin{exbox}
+\begin{example}
+Végezzük el a következő polinomosztásokat.
+\begin{enumerate}[label=\arabic*., itemsep=2pt]
+\item $(2x^{3}+4x^{2}-7x+3):(x+3)$
+\item $(x^{4}+2x^{3}-3x+2):(x^{2}+x-2)$
+\end{enumerate}
+\end{example}
+\end{exbox}
+\begin{solution}
+1.
+\[
+\renewcommand{\arraystretch}{1.25}
+\begin{array}{@{}r@{\;}r@{\,}r@{\,}r@{\,}r@{\quad}l@{}}
+ & 2x^{3} & +4x^{2} & -7x & +3 & :\ (x+3)=\underbrace{2x^{2}-2x-1}_{\text{hányados}}\\
+- & 2x^{3} & +6x^{2} & & & \\ \cline{2-3}
+ & & -2x^{2} & -7x & & \\
+- & & -2x^{2} & -6x & & \\ \cline{3-4}
+ & & & -x & +3 & \\
+- & & & -x & -3 & \\ \cline{4-5}
+ & & & & 6 & \text{maradék}
+\end{array}
+\]
+\[
+2x^{3}+4x^{2}-7x+3=(2x^{2}-2x-1)(x+3)+6.
+\]
+2.
+\[
+\renewcommand{\arraystretch}{1.25}
+\begin{array}{@{}r@{\;}r@{\,}r@{\,}r@{\,}r@{\,}r@{\quad}l@{}}
+ & x^{4} & +2x^{3} & & -3x & +2 & :\ (x^{2}+x-2)=x^{2}+x+1\\
+- & x^{4} & +x^{3} & -2x^{2} & & & \\ \cline{2-4}
+ & & x^{3} & +2x^{2} & -3x & & \\
+- & & x^{3} & +x^{2} & -2x & & \\ \cline{3-5}
+ & & & x^{2} & -x & +2 & \\
+- & & & x^{2} & +x & -2 & \\ \cline{4-6}
+ & & & & -2x & +4 &
+\end{array}
+\]
+\[
+x^{4}+2x^{3}-3x+2=(x^{2}+x+1)(x^{2}+x-2)-2x+4. \qedhere
+\]
+\end{solution}
+
+\noindent Csak azzal az esettel foglalkozunk, ahol $m\le 2$, azaz a nevező vagy elsőfokú, vagy másodfokú.
+
+\begin{procbox}
+\begin{procedure}[$\displaystyle\int\frac{p_{n}(x)}{q_{m}(x)}\dd x$ kiszámolása]\leavevmode
+\begin{enumerate}[label=\arabic*., itemsep=4pt]
+\item lépés: Ha $n\ge m$, akkor polinomosztás: $p_{n}(x)=s(x)q_{m}(x)+r(x)$, ahol $r(x)$ egy $m$-nél kisebb fokú polinom (a $0$-adfokú polinom: $r(x)=a_{0}$).
+\item $\displaystyle\int\frac{p_{n}(x)}{q_{m}(x)}\dd x=\int\frac{s(x)q_{m}(x)+r(x)}{q_{m}(x)}\dd x=\int s(x)+\frac{r(x)}{q_{m}(x)}\dd x$.
+
+Feladat: $\displaystyle\int\frac{r(x)}{q_{m}(x)}\dd x$.
+\end{enumerate}
+% [p9]
+\noindent Ha $m=1$ ($q_{m}(x)$ elsőfokú polinom): $\displaystyle\int\frac{1}{x}\dd x=\ln\abs{x}+c$ alapján számolunk.
+
+\smallskip
+\noindent Ha $m=2$: $\displaystyle\int\frac{d_{1}x+d_{0}}{b_{2}x^{2}+b_{1}x+b_{0}}\dd x$.\\
+Először $\displaystyle\int\frac{f'(x)}{f(x)}\dd x$-et alkalmazva $\displaystyle\int\frac{f_{0}}{b_{2}x^{2}+b_{1}x+b_{0}}\dd x$-re vezetjük vissza.
+\begin{itemize}[itemsep=3pt]
+\item Ha a nevezőnek nincs valós gyöke, akkor $\displaystyle\int\frac{1}{1+x^{2}}\dd x=\arctg x+c$-t használjuk.
+\item Ha a nevezőnek két különböző valós gyöke van: $\alpha_{1}, \alpha_{2}$, akkor
+\[
+\frac{f_{0}}{b_{2}x^{2}+b_{1}x+b_{0}}=\frac{A}{x-\alpha_{1}}+\frac{B}{x-\alpha_{2}}
+\]
+alakba írjuk.
+\item Ha a nevezőnek egy valós gyöke van: $\alpha$, akkor $\displaystyle\int\frac{1}{(x-\alpha)^{2}}\dd x=\frac{-1}{x-\alpha}+c$ alapján számolunk.
+\end{itemize}
+\end{procedure}
+\end{procbox}
+
+\begin{exbox}
+\begin{example}
+Számítsuk ki a következő integrálokat.
+\begin{enumerate}[label=\arabic*., itemsep=2pt]
+\item $\displaystyle\int\frac{2x^{2}+5x-3}{x-1}\dd x$
+\item $\displaystyle\int\frac{2x^{2}+6x-3}{x^{2}+10x+29}\dd x$
+\item $\displaystyle\int\frac{3x+2}{x^{2}+x-6}\dd x$
+\item $\displaystyle\int\frac{6x+9}{4x^{2}-4x+1}\dd x$
+\end{enumerate}
+\end{example}
+\end{exbox}
+\begin{solution}
+1. $(2x^{2}+5x-3):(x-1)=2x+7$, a maradék $4$:
+\[
+\renewcommand{\arraystretch}{1.25}
+\begin{array}{@{}r@{\;}r@{\,}r@{\,}r@{}}
+ & 2x^{2} & +5x & -3\\
+- & 2x^{2} & -2x & \\ \cline{2-3}
+ & & 7x & -3\\
+- & & 7x & -7\\ \cline{3-4}
+ & & & 4
+\end{array}
+\]
+\begin{align*}
+\int\frac{2x^{2}+5x-3}{x-1}\dd x&=\int\frac{(2x+7)(x-1)+4}{x-1}\dd x=\int 2x+7+\frac{4}{x-1}\dd x\\
+&=x^{2}+7x+4\ln\abs{x-1}+c.
+\end{align*}
+2. $(2x^{2}+6x-3):(x^{2}+10x+29)=2$, a maradék $-14x-61$:
+\[
+\renewcommand{\arraystretch}{1.25}
+\begin{array}{@{}r@{\;}r@{\,}r@{\,}r@{}}
+ & 2x^{2} & +6x & -3\\
+- & 2x^{2} & +20x & +58\\ \cline{2-4}
+ & & -14x & -61
+\end{array}
+\qquad\qquad (x^{2}+10x+29)'=2x+10.
+\]
+\begin{align*}
+\int\frac{2x^{2}+6x-3}{x^{2}+10x+29}\dd x
+&=\int\frac{2(x^{2}+10x+29)-14x-61}{x^{2}+10x+29}\dd x
+=\int 2-\frac{14x+61}{x^{2}+10x+29}\dd x\\
+&=2x-\int\frac{7(2x+10)-9}{x^{2}+10x+29}\dd x\\
+&=2x-7\ln\abs{x^{2}+10x+29}+\int\frac{9}{(x+5)^{2}+4}\dd x\\
+&=2x-7\ln\abs{x^{2}+10x+29}+\int\frac{9}{4}\cdot\frac{1}{1+\left(\frac{x+5}{2}\right)^{2}}\dd x\\
+&=2x-7\ln\abs{x^{2}+10x+29}+\frac{9}{4}\cdot\frac{\arctg\frac{x+5}{2}}{\frac{1}{2}}+c.
+\end{align*}
+% [p10]
+3. A nevező gyökei:
+\[
+x^{2}+x-6=0,\qquad x_{1,2}=\frac{-1\pm\sqrt{1+24}}{2}=\begin{cases}2,\\-3.\end{cases}
+\]
+\[
+\int\frac{3x+2}{x^{2}+x-6}\dd x=\int\frac{1,5(2x+1)+0,5}{(x-2)(x+3)}\dd x=1,5\ln\abs{x^{2}+x-6}+\int\frac{0,5}{(x-2)(x+3)}\dd x.
+\]
+\[
+\frac{0x+0,5}{(x-2)(x+3)}=\frac{A}{x-2}+\frac{B}{x+3}=\frac{A(x+3)+B(x-2)}{(x-2)(x+3)}=\frac{(A+B)x+3A-2B}{(x-2)(x+3)},
+\]
+\[
+\begin{aligned}
+A+B&=0\ \Longrightarrow\ B=-A,\\
+3A-2B&=0,5,\\
+3A-2(-A)&=0,5,\\
+5A&=0,5,
+\end{aligned}
+\qquad A=0,1,\quad B=-0,1.
+\]
+\begin{align*}
+\int\frac{3x+2}{x^{2}+x-6}\dd x&=1,5\ln\abs{x^{2}+x-6}+\int\frac{0,1}{x-2}-\frac{0,1}{x+3}\dd x\\
+&=1,5\ln\abs{x^{2}+x-6}+0,1\ln\abs{x-2}-0,1\ln\abs{x+3}+c.
+\end{align*}
+4. $(4x^{2}-4x+1)'=8x-4$:
+\begin{align*}
+\int\frac{6x+9}{4x^{2}-4x+1}\dd x&=\int\frac{0,75(8x-4)+12}{4x^{2}-4x+1}\dd x
+=0,75\ln\abs{4x^{2}-4x+1}+\int\frac{12}{(2x-1)^{2}}\dd x\\
+&=0,75\ln\abs{4x^{2}-4x+1}+12\cdot\frac{\frac{-1}{2x-1}}{2}+c,
+\end{align*}
+ahol
+\[
+\int\frac{1}{x^{2}}\dd x=\int x^{-2}\dd x=\frac{x^{-1}}{-1}+c=-\frac{1}{x}+c. \qedhere
+\]
+\end{solution}
+
+% -------------------------------------------------------------------
+% [p11]
+\subsection{A sin x és cos x hatványainak integrálása}
+
+\noindent A $\sin x$ és $\cos x$ hatványait úgy integráljuk ki, hogy az eredetileg több tényezős szorzatot egyre kevesebb tényezős szorzatok összegére és különbségére alakítjuk át, amit végül az
+\[
+\int\sin ax\dd x=\frac{-\cos ax}{a}+c,\qquad\int\cos ax\dd x=\frac{\sin ax}{a}+c
+\]
+szabályokkal számolunk ki. A felhasznált szabályok:
+\begin{gather*}
+\cos^{2}\alpha=\frac{1+\cos 2\alpha}{2},\qquad\sin^{2}\alpha=\frac{1-\cos 2\alpha}{2},\\
+\sin\alpha\cos\beta=\frac{1}{2}\bigl(\sin(\alpha+\beta)+\sin(\alpha-\beta)\bigr),\\
+\sin\alpha\sin\beta=\frac{1}{2}\bigl(\cos(\alpha-\beta)-\cos(\alpha+\beta)\bigr),\\
+\cos\alpha\cos\beta=\frac{1}{2}\bigl(\cos(\alpha+\beta)+\cos(\alpha-\beta)\bigr).
+\end{gather*}
+
+\begin{exbox}
+\begin{example}
+Számítsuk ki a következő integrálokat.
+\begin{enumerate}[label=\arabic*., itemsep=2pt]
+\item $\displaystyle\int\cos^{2}x\dd x$
+\item $\displaystyle\int\sin^{2}2x\dd x$
+\item $\displaystyle\int\sin 2x\cos 5x\dd x$
+\item $\displaystyle\int\sin x\cdot\sin 3x\dd x$
+\item $\displaystyle\int\cos^{3}x\dd x$
+\item $\displaystyle\int\sin^{2}x\cos^{2}x\dd x$
+\end{enumerate}
+\end{example}
+\end{exbox}
+\begin{solution}
+\begin{align*}
+1.\quad &\int\cos^{2}x\dd x=\int\frac{1+\cos 2x}{2}\dd x=\int\frac{1}{2}+\frac{1}{2}\cos 2x\dd x=\frac{1}{2}x+\frac{1}{2}\cdot\frac{\sin 2x}{2}+c,\\
+2.\quad &\int\sin^{2}2x\dd x=\int\frac{1-\cos 4x}{2}\dd x=\int\frac{1}{2}-\frac{1}{2}\cos 4x\dd x=\frac{1}{2}x-\frac{1}{2}\cdot\frac{\sin 4x}{4}+c,\\
+3.\quad &\int\sin 2x\cos 5x\dd x=\int\frac{1}{2}\bigl(\sin 7x+\sin(-3x)\bigr)\dd x=\frac{1}{2}\left(-\frac{\cos 7x}{7}+\left(-\frac{\cos(-3x)}{-3}\right)\right)+c,\\
+4.\quad &\int\sin\overset{\beta}{x}\cdot\sin\overset{\alpha}{3x}\dd x=\int\frac{1}{2}(\cos 2x-\cos 4x)\dd x=\frac{1}{2}\cdot\frac{\sin 2x}{2}-\frac{1}{2}\cdot\frac{\sin 4x}{4}+c,
+\end{align*}
+\vspace{-\baselineskip}
+\begin{align*}
+5.\quad \int\cos^{3}x\dd x&=\int\cos x\cdot\cos^{2}x\dd x=\int\cos x\cdot\frac{1+\cos 2x}{2}\dd x
+=\int\cos x\left(\frac{1}{2}+\frac{1}{2}\cos 2x\right)\dd x\\
+&=\int\frac{1}{2}\cos x+\frac{1}{2}\cos\overset{\beta}{x}\cos\overset{\alpha}{2x}\dd x
+=\int\frac{1}{2}\cos x+\frac{1}{2}\cdot\frac{1}{2}(\cos 3x+\cos x)\dd x\\
+&=\int\frac{3}{4}\cos x+\frac{1}{4}\cos 3x\dd x=\frac{3}{4}\sin x+\frac{1}{4}\cdot\frac{\sin 3x}{3}+c,
+\end{align*}
+% [p12]
+vagy
+\begin{align*}
+\int\cos^{3}x\dd x&=\int\cos x\cdot\cos^{2}x\dd x=\int\cos x(1-\sin^{2}x)\dd x\\
+&\qquad\bigl(\sin^{2}x+\cos^{2}x=1\Longrightarrow\cos^{2}x=1-\sin^{2}x\bigr)\\
+&=\int\cos x-\sin^{2}x\cos x\dd x=\sin x-\frac{\sin^{3}x}{3}+c,
+\end{align*}
+\vspace{-\baselineskip}
+\begin{align*}
+6.\quad \int\sin^{2}x\cos^{2}x\dd x&=\int\frac{1-\cos 2x}{2}\cdot\frac{1+\cos 2x}{2}\dd x=\int\frac{1}{4}-\frac{1}{4}\cos^{2}2x\dd x\\
+&=\int\frac{1}{4}-\frac{1}{4}\cdot\frac{1+\cos 4x}{2}\dd x=\int\frac{1}{8}-\frac{1}{8}\cos 4x\dd x=\frac{1}{8}x-\frac{1}{8}\cdot\frac{\sin 4x}{4}+c. \qedhere
+\end{align*}
+\end{solution}
+
+% -------------------------------------------------------------------
+\subsection{Helyettesítés}
+
+\noindent Láncszabály:
+\[
+\frac{\dd}{\dd x}f\bigl(g(x)\bigr)=f'\bigl(g(x)\bigr)\cdot g'(x)\qquad(x\text{ szerint deriválunk}).
+\]
+Ha $F'(x)=f(x)$, azaz $f(x)$ primitív függvénye $F(x)$, akkor
+\[
+\frac{\dd}{\dd t}F\bigl(g(t)\bigr)=F'\bigl(g(t)\bigr)\cdot g'(t)=f\bigl(g(t)\bigr)g'(t)\qquad(t\text{ szerint deriválunk}).
+\]
+
+\begin{thmbox}
+\begin{theorem}[Helyettesítés]
+Ha az $\displaystyle\int f(x)\dd x=F(x)+c$ határozatlan integrálban $x=g(t)$ helyettesítést hajtjuk végre, akkor
+\[
+\int f(x)\dd x=F(x)+c=F\bigl(g(t)\bigr)+c=\int f\bigl(g(t)\bigr)\cdot g'(t)\dd t,
+\]
+tehát ekkor $\dd x=g'(t)\dd t$.
+\end{theorem}
+\end{thmbox}
+
+\begin{exbox}
+\begin{example}
+Számítsuk ki az $\displaystyle\int\frac{e^{\sqrt{x}}}{\sqrt{x}}\dd x$ integrált.
+\end{example}
+\end{exbox}
+\begin{solution}
+$\sqrt{x}=t$, $x=t^{2}$, $\dd x=2t\dd t$:
+\[
+\int\frac{e^{\sqrt{x}}}{\sqrt{x}}\dd x=\int\frac{e^{t}}{t}\,2t\dd t=\int 2e^{t}\dd t=2e^{t}+c=2e^{\sqrt{x}}+c. \qedhere
+\]
+\end{solution}
+
+% ===================================================================
+% [p13]
+\section{Speciális helyettesítések}
+
+\begin{procbox}
+\begin{procedure}
+1. Ha $f(x)$ $e^{x}$-től függ, azaz $f(x)=R(e^{x})$. Ekkor
+\[
+t=e^{x}\ \Longrightarrow\ x=\ln t\ \Longrightarrow\ \dd x=\frac{1}{t}\dd t.
+\]
+\end{procedure}
+\end{procbox}
+
+\begin{exbox}
+\begin{example}
+Számítsuk ki a következő integrálokat.
+\begin{enumerate}[label=\arabic*., itemsep=2pt]
+\item $\displaystyle\int e^{x}\cdot\sin(e^{x})\dd x$
+\item $\displaystyle\int\frac{e^{x}}{1+e^{2x}}\dd x$
+\item $\displaystyle\int\frac{1}{e^{x}+1}\dd x$
+\item $\displaystyle\int e^{2x}\cdot e^{e^{x}}\dd x$
+\end{enumerate}
+\end{example}
+\end{exbox}
+\begin{solution}
+$t=e^{x}$, $x=\ln t$, $\dd x=\frac{1}{t}\dd t$.
+\begin{align*}
+1.\quad &\int e^{x}\cdot\sin(e^{x})\dd x=\int t\cdot\sin t\cdot\frac{1}{t}\dd t=\int\sin t\dd t=-\cos t+c=-\cos(e^{x})+c,\\
+2.\quad &\int\frac{e^{x}}{1+e^{2x}}\dd x=\int\frac{e^{x}}{1+(e^{x})^{2}}\dd x=\int\frac{t}{1+t^{2}}\cdot\frac{1}{t}\dd t=\int\frac{1}{1+t^{2}}\dd t\\
+&=\arctg t+c=\arctg(e^{x})+c,
+\end{align*}
+\vspace{-\baselineskip}
+\begin{align*}
+3.\quad \int\frac{1}{e^{x}+1}\dd x&=\int\frac{1}{t+1}\cdot\frac{1}{t}\dd t=\int\frac{1}{t^{2}+t}\dd t=\int\frac{1}{t(t+1)}\dd t,\\
+\frac{1}{t(t+1)}&=\frac{A}{t}+\frac{B}{t+1}=\frac{A(t+1)+Bt}{t(t+1)}=\frac{(A+B)t+A}{t(t+1)}
+\ \Longrightarrow\
+\begin{aligned}A+B&=0\\A&=1\end{aligned}\ \Longrightarrow\ B=-1,\\
+\int\frac{1}{e^{x}+1}\dd x&=\int\frac{1}{t}+\frac{-1}{t+1}\dd t=\int\frac{1}{t}-\frac{1}{t+1}\dd t=\ln\abs{t}-\frac{\ln\abs{t+1}}{1}+c\\
+&=\ln\abs{e^{x}}-\ln\abs{e^{x}+1}+c,
+\end{align*}
+\vspace{-\baselineskip}
+\begin{align*}
+4.\quad \int e^{2x}\cdot e^{e^{x}}\dd x&=\int(e^{x})^{2}\cdot e^{e^{x}}\dd x=\int t^{2}\cdot e^{t}\cdot\frac{1}{t}\dd t=\int\underset{u}{t}\,\underset{v'}{e^{t}}\dd t\qquad(u'=1,\ v=e^{t})\\
+&=te^{t}-\int e^{t}\dd t=te^{t}-e^{t}+c=e^{x}e^{e^{x}}-e^{e^{x}}+c. \qedhere
+\end{align*}
+\end{solution}
+
+% [p14]
+\begin{procbox}
+\begin{procedure}
+2. $f(x)=R\bigl(\sqrt[n]{ax+b}\bigr)$:
+\[
+t=\sqrt[n]{ax+b},\qquad t^{n}=ax+b,\qquad ax=t^{n}-b,\qquad x=\frac{1}{a}t^{n}-\frac{b}{a},\qquad \dd x=\frac{1}{a}\cdot nt^{n-1}\dd t.
+\]
+\end{procedure}
+\end{procbox}
+
+\begin{exbox}
+\begin{example}
+Számítsuk ki a következő integrálokat.
+\begin{enumerate}[label=\arabic*., itemsep=2pt]
+\item $\displaystyle\int\frac{1}{x+\sqrt{x}}\dd x$
+\item $\displaystyle\int x\sqrt{2x+1}\dd x$
+\item $\displaystyle\int\cos\sqrt[3]{x}\dd x$
+\end{enumerate}
+\end{example}
+\end{exbox}
+\begin{solution}
+1. $\sqrt{x}=t$, $x=t^{2}$, $\dd x=2t\dd t$:
+\[
+\int\frac{1}{x+\sqrt{x}}\dd x=\int\frac{1}{t^{2}+t}\cdot 2t\dd t=\int\frac{2t}{t^{2}+t}\dd t=\int\frac{2}{t+1}\dd t=\frac{2\ln\abs{t+1}}{1}+c=2\ln\abs{\sqrt{x}+1}+c.
+\]
+2. $t=\sqrt{2x+1}$, $t^{2}=2x+1$, $2x=t^{2}-1$, $x=\frac{1}{2}t^{2}-\frac{1}{2}$, $\dd x=\frac{1}{2}\cdot 2t\dd t=t\dd t$:
+\begin{align*}
+\int x\sqrt{2x+1}\dd x&=\int\left(\frac{1}{2}t^{2}-\frac{1}{2}\right)\cdot t\cdot t\dd t=\int\left(\frac{1}{2}t^{2}-\frac{1}{2}\right)t^{2}\dd t=\int\frac{1}{2}t^{4}-\frac{1}{2}t^{2}\dd t\\
+&=\frac{1}{2}\cdot\frac{t^{5}}{5}-\frac{1}{2}\cdot\frac{t^{3}}{3}+c=\frac{1}{10}\bigl(\sqrt{2x+1}\bigr)^{5}-\frac{1}{6}\bigl(\sqrt{2x+1}\bigr)^{3}+c.
+\end{align*}
+3. $\sqrt[3]{x}=t$, $x=t^{3}$, $\dd x=3t^{2}\dd t$; \quad $v'=\cos t$, $u=3t^{2}$; $v=\sin t$, $u'=6t$; \quad $u=6t$, $v'=\sin t$; $u'=6$, $v=-\cos t$:
+\begin{align*}
+\int\cos\sqrt[3]{x}\dd x&=\int\underset{v'}{\cos t}\cdot\underset{u}{3t^{2}}\dd t=3t^{2}\sin t-\int\underset{u}{6t}\,\underset{v'}{\sin t}\dd t\\
+&=3t^{2}\sin t-\left(6t(-\cos t)-\int 6(-\cos t)\dd t\right)\\
+&=3t^{2}\sin t+6t\cos t-6\sin t+c\\
+&=3\bigl(\sqrt[3]{x}\bigr)^{2}\sin\sqrt[3]{x}+6\sqrt[3]{x}\cos\sqrt[3]{x}-6\sin\sqrt[3]{x}+c. \qedhere
+\end{align*}
+\end{solution}
+
+% [p15]
+\begin{procbox}
+\begin{procedure}
+3. $f(x)=R\bigl(\sqrt{a^{2}-x^{2}}\bigr)$:
+\[
+x=a\sin t,\qquad \dd x=a\cos t\dd t,
+\]
+\[
+\sqrt{a^{2}-x^{2}}=\sqrt{a^{2}-a^{2}\sin^{2}t}=\sqrt{a^{2}(1-\sin^{2}t)}=\sqrt{a^{2}\cos^{2}t}=\abs{a\cos t},
+\]
+\[
+\cos^{2}t+\sin^{2}t=1\ \Longrightarrow\ \cos^{2}t=1-\sin^{2}t.
+\]
+\end{procedure}
+\end{procbox}
+
+\begin{exbox}
+\begin{example}
+Számítsuk ki a következőket.
+\begin{enumerate}[label=\arabic*., itemsep=2pt]
+\item $\displaystyle\int\sqrt{1-x^{2}}\dd x$
+\item $\displaystyle\int x\sqrt{4-x^{2}}\dd x$
+\item Határozzuk meg az $\dfrac{x^{2}}{a^{2}}+\dfrac{y^{2}}{b^{2}}=1$ ellipszis területét!
+\end{enumerate}
+\end{example}
+\end{exbox}
+\begin{solution}
+1. $x=\sin t$, $\dd x=\cos t\dd t$, $\sqrt{1-\sin^{2}t}=\sqrt{\cos^{2}t}=\cos t$:
+\begin{align*}
+\int\sqrt{1-x^{2}}\dd x&=\int\cos t\cdot\cos t\dd t=\int\cos^{2}t\dd t=\int\frac{1+\cos 2t}{2}\dd t=\int\frac{1}{2}+\frac{1}{2}\cos 2t\dd t\\
+&=\frac{1}{2}t+\frac{1}{2}\cdot\frac{\sin 2t}{2}+c=\frac{1}{2}\arcsin x+\frac{1}{2}x\sqrt{1-x^{2}}+c,
+\end{align*}
+ahol $\sin 2t=2\sin t\cos t$ és $\cos t=\sqrt{1-\sin^{2}t}=\sqrt{1-x^{2}}$.
+
+2. $x=2\sin t$, $\dd x=2\cos t\dd t$, $\sqrt{4-x^{2}}=\sqrt{4-4\sin^{2}t}=\sqrt{4(1-\sin^{2}t)}=\sqrt{4\cos^{2}t}=2\cos t$:
+\begin{align*}
+\int x\sqrt{4-x^{2}}\dd x&=\int 2\sin t\cdot 2\cos t\cdot 2\cos t\dd t=\int 8\sin t\cos^{2}t\dd t=\int -8\cdot\cos^{2}t(-\sin t)\dd t\\
+&=-8\cdot\frac{\cos^{3}t}{3}+c=-8\cdot\frac{\left(\frac{1}{2}\sqrt{4-x^{2}}\right)^{3}}{3}+c=-\frac{1}{3}(4-x^{2})^{3/2}+c.
+\end{align*}
+Ez az $\displaystyle\int f^{\alpha}(x)\cdot f'(x)\dd x=\frac{f^{\alpha+1}(x)}{\alpha+1}+c$ szabályból közvetlenül is látszik:
+\[
+\int x\cdot(4-x^{2})^{1/2}\dd x=\int-\frac{1}{2}(-2x)(4-x^{2})^{1/2}\dd x=-\frac{1}{2}\cdot\frac{(4-x^{2})^{3/2}}{3/2}+c=-\frac{1}{3}(4-x^{2})^{3/2}+c.
+\]
+
+% [p16]
+3.
+\begin{notefig}{Az ellipszis; a satírozott negyed területe a teljes terület negyede.}
+\begin{tikzpicture}
+\begin{axis}[sketch, axis equal image, width=7cm, xmin=-3.6, xmax=3.9, ymin=-2.3, ymax=2.5,
+  xtick={-3,3}, xticklabels={$-a$,$a$}, ytick={-1.8,1.8}, yticklabels={$-b$,$b$},
+  xticklabel style={anchor=north west}, yticklabel style={anchor=south east},
+  extra x ticks={0}, extra x tick labels={$0$}, extra x tick style={xticklabel style={anchor=north east}}]
+\addplot[hatch, domain=0:3, samples=60] {1.8*sqrt(max(0,1-x^2/9))} \closedcycle;
+\draw[thick] (axis cs:0,0) ellipse[x radius=3, y radius=1.8];
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+
+\[
+\frac{y^{2}}{b^{2}}=1-\frac{x^{2}}{a^{2}},\qquad y^{2}=b^{2}-\frac{b^{2}}{a^{2}}x^{2},\qquad y=\sqrt{b^{2}-\frac{b^{2}}{a^{2}}x^{2}},
+\]
+\[
+\ter=4\,\ter_{\quarterellipse}=4\left[\frac{1}{2}ab\arcsin\frac{x}{a}+\frac{1}{2}\,\frac{b}{a}\cdot x\sqrt{a^{2}-x^{2}}\right]_{0}^{x=a}\overset{\circledast}{=}
+\]
+Itt $x=a\sin t$, $\dd x=a\cos t\dd t$, és
+\[
+\sqrt{a^{2}-x^{2}}=\sqrt{a^{2}-a^{2}\sin^{2}t}=\sqrt{a^{2}(1-\sin^{2}t)}=\sqrt{a^{2}\cos^{2}t}=a\cos t
+\]
+\[
+\Bigl(0\le t\le\frac{\pi}{2},\ a>0\Bigr)\ \Longrightarrow\ \cos t=\frac{\sqrt{a^{2}-x^{2}}}{a},
+\]
+így
+\begin{align*}
+\int\sqrt{b^{2}-\frac{b^{2}}{a^{2}}x^{2}}\dd x&=\int\sqrt{\frac{b^{2}}{a^{2}}(a^{2}-x^{2})}\dd x=\int\frac{b}{a}\sqrt{a^{2}-x^{2}}\dd x
+=\int\frac{b}{a}\,a\cos t\cdot a\cos t\dd t\\
+&=\int ab\cos^{2}t\dd t=\int ab\,\frac{1+\cos 2t}{2}\dd t=\int\frac{1}{2}ab+\frac{1}{2}ab\cos 2t\dd t\\
+&=\frac{1}{2}ab\,t+\frac{1}{2}ab\cdot\frac{\sin 2t}{2}+c
+=\frac{1}{2}ab\arcsin\frac{x}{a}+\frac{1}{2}ab\cdot\frac{2\cdot\frac{x}{a}\cdot\frac{\sqrt{a^{2}-x^{2}}}{a}}{2}+c,
+\end{align*}
+ahol $\sin t=\frac{x}{a}\Longrightarrow t=\arcsin\frac{x}{a}$ és $\sin 2t=2\sin t\cos t=2\cdot\frac{x}{a}\cdot\frac{\sqrt{a^{2}-x^{2}}}{a}$. Végül
+\begin{align*}
+\overset{\circledast}{=}\ &4\left(\frac{1}{2}ab\arcsin\frac{a}{a}+\overbrace{\frac{1}{2}\,\frac{b}{a}\cdot a\sqrt{a^{2}-a^{2}}}^{0}-\Bigl(\overbrace{\frac{1}{2}ab\arcsin\frac{0}{a}}^{0}+\underbrace{\frac{1}{2}\,\frac{b}{a}\cdot 0\cdot\sqrt{a^{2}-0^{2}}}_{0}\Bigr)\right)\\
+=\ &4\cdot\frac{1}{2}ab\cdot\frac{\pi}{2}=ab\pi.
+\end{align*}
+
+\begin{notefig}{Az $\arcsin x$ függvény.}
+\begin{tikzpicture}
+\begin{axis}[smallplot, width=4.4cm, height=4.4cm, xmin=-1.5, xmax=1.6, ymin=-2.0, ymax=2.0,
+  xtick={-1,1}, ytick={-1.5708,1.5708}, yticklabels={$-\frac{\pi}{2}$,$\frac{\pi}{2}$},
+  xlabel={}, ylabel={}, ticklabel style={font=\footnotesize}]
+\addplot[thick, domain=-1:1, samples=80] {rad(asin(x))};
+\end{axis}
+\end{tikzpicture}
+\figqed
+\end{notefig}
+\end{solution}
+
+% [p17]
+\begin{procbox}
+\begin{procedure}
+4. a) $f(x)=R\bigl(\sqrt{a^{2}+x^{2}}\bigr)$:
+\[
+x=a\sh t,\qquad \dd x=a\ch t\dd t,
+\]
+\[
+\sqrt{a^{2}+x^{2}}=\sqrt{a^{2}+a^{2}\sh^{2}t}=\sqrt{a^{2}(1+\sh^{2}t)}=\sqrt{a^{2}\ch^{2}t}=a\ch t.
+\]
+Tudjuk: $\ch^{2}t-\sh^{2}t=1$, $\ch^{2}t=1+\sh^{2}t$, $\sh^{2}t=\ch^{2}t-1$.
+
+\smallskip
+b) $f(x)=R\bigl(\sqrt{x^{2}-a^{2}}\bigr)$:
+\[
+x=a\ch t,\qquad \dd x=a\sh t\dd t,
+\]
+\[
+\sqrt{x^{2}-a^{2}}=\sqrt{a^{2}\ch^{2}t-a^{2}}=\sqrt{a^{2}(\ch^{2}t-1)}=\sqrt{a^{2}\sh^{2}t}=\abs{a\sh t}.
+\]
+\end{procedure}
+\end{procbox}
+
+\begin{exbox}
+\begin{example}
+Számítsuk ki a következőket.
+\begin{enumerate}[label=\arabic*., itemsep=2pt]
+\item $\displaystyle\int\sqrt{x^{2}-1}\dd x$
+\item Határozzuk meg az $y^{2}-x^{2}=1$ hiperbola felső ága alatti területet a $[0, 1]$ intervallumon.
+\end{enumerate}
+\end{example}
+\end{exbox}
+\begin{solution}
+1. $x=\ch t$, $\dd x=\sh t\dd t$, $\sqrt{x^{2}-1}=\sqrt{\ch^{2}t-1}=\sqrt{\sh^{2}t}=\sh t$, $t=\arch x$:
+\begin{align*}
+\int\sqrt{x^{2}-1}\dd x&=\int\sh t\cdot\sh t\dd t=\int\sh^{2}t\dd t=\int\frac{\ch 2t-1}{2}\dd t=\int\frac{1}{2}\ch 2t-\frac{1}{2}\dd t\\
+&=\frac{1}{2}\cdot\frac{\sh 2t}{2}-\frac{1}{2}t+c=\frac{1}{2}\cdot\frac{2\sh t\ch t}{2}-\frac{1}{2}t+c=\frac{1}{2}x\sqrt{x^{2}-1}-\frac{1}{2}\arch x+c.
+\end{align*}
+
+2. $y^{2}-x^{2}=1$: $y^{2}=1+x^{2}$, $y=\sqrt{1+x^{2}}$.
+\begin{notefig}{Az $y^{2}-x^{2}=1$ hiperbola és aszimptotái; a satírozott terület $\ter=\,?$}
+\begin{tikzpicture}
+\begin{axis}[sketch, axis equal image, width=6.4cm, xmin=-2.4, xmax=2.6, ymin=-2.4, ymax=2.6,
+  xtick={-1,1}, xticklabels={$-1$,$1$}, clip=false]
+\addplot[asym, domain=-2.3:2.3] {x};
+\addplot[asym, domain=-2.3:2.3] {-x};
+\addplot[hatch, domain=0:1, samples=30] {sqrt(1+x^2)} \closedcycle;
+\addplot[thick, domain=-2.15:2.15, samples=60] {sqrt(1+x^2)};
+\addplot[thick, domain=-2.15:2.15, samples=60] {-sqrt(1+x^2)};
+\draw (axis cs:1,0) -- (axis cs:1,1.4142);
+\node[font=\footnotesize, anchor=south west, inner sep=1pt] at (axis cs:2.3,2.3) {$y=x$};
+\node[font=\footnotesize, anchor=north west, inner sep=1pt] at (axis cs:2.3,-2.3) {$y=-x$};
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+\begin{align*}
+\ter&=\left[\frac{1}{2}\arsh x+\frac{1}{2}x\sqrt{1+x^{2}}\right]_{0}^{1}
+=\frac{1}{2}\arsh 1+\frac{1}{2}\cdot 1\cdot\sqrt{1+1^{2}}-\Bigl(\underbrace{\frac{1}{2}\arsh 0}_{0}+\frac{1}{2}\cdot 0\cdot\sqrt{1+0^{2}}\Bigr)\\
+&=\frac{1}{2}\arsh 1+\frac{\sqrt{2}}{2}=\frac{1}{2}\ln\bigl(1+\sqrt{2}\bigr)+\frac{\sqrt{2}}{2},
+\qquad \arsh x=\ln\bigl(x+\sqrt{x^{2}+1}\bigr).
+\end{align*}
+Itt $x=\sh t$, $\dd x=\ch t\dd t$, $\sqrt{1+x^{2}}=\sqrt{1+\sh^{2}t}=\sqrt{\ch^{2}t}=\ch t$, $t=\arsh x$:
+\begin{align*}
+\int\sqrt{1+x^{2}}\dd x&=\int\ch t\cdot\ch t\dd t=\int\ch^{2}t\dd t=\int\frac{1+\ch 2t}{2}\dd t=\int\frac{1}{2}+\frac{1}{2}\ch 2t\dd t\\
+&=\frac{1}{2}t+\frac{1}{2}\cdot\frac{\sh 2t}{2}+c=\frac{1}{2}t+\frac{1}{2}\cdot\frac{2\sh t\ch t}{2}+c=\frac{1}{2}\arsh x+\frac{1}{2}x\sqrt{1+x^{2}}+c. \qedhere
+\end{align*}
+\end{solution}
+
+\end{document}

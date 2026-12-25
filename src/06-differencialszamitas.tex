@@ -10,10 +10,16 @@
 %   [p7] összeg: g(x_0 + dy)  ->  g(x_0 + dx)
 %   [p7] szorzat: (g'(x_0+dx) - g'(x_0))/dx  ->  (g(x_0+dx) - g(x_0))/dx
 %   [p7] hányados: g'(x_0) != 0  ->  g(x_0) != 0
+%   [p16] a monotonitási tételben "f'(x) >= 0 (f'(x) <= 0), akkor monoton
+%        nő ott"  ->  "monoton nő (csökken) ott"
 %   [p17] "f'(x) x = x_0-ban monoton csökken, ha f''(x_0)."  ->  f''(x_0) < 0
 %   [p17] Megj.: "Ha f'(x_0) = 0 és f''(x_0), akkor"  ->  f''(x_0) = 0
+%   [p19] "h''(z) < 0, ha f''(x) >= 0"  ->  f''(x) > 0
 %   [p20] lim_{x->oo} x (ln x)^2 = 0  ->  +oo
+%   [p22] "négyzet alakú kartondoboz"  ->  kartonból
 %   [p24] a nevezőben x_0(t_0)  ->  x(t_0)
+%   [p26] az 1. példában f(2) = 3 != g(2) = 1  ->  f'(2) = 3 != g'(2) = 1;
+%        a [p27] 3. példában f'(0) = 2  ->  f''(0) = 2
 %   [p27] sqrt(1 + f'(a)) dx  ->  sqrt(1 + f'(a)^2) dx
 %   [p30] a sin x példában (1 + f''(pi/2)^2)^(3/2)  ->  f'(pi/2)
 %
@@ -32,12 +38,14 @@
 %   egymás alatt áll. A [p16], [p19], [p20] előjeltáblázatok feletti
 %   számegyenes-vázlatok elhagyva (a táblázat fejléce ugyanazt mutatja);
 %   a [p20] táblázat alatti szélsőérték-ívek a táblázat harmadik sorába
-%   kerültek.
+%   kerültek. A [p1] érintős ábrájának ismétlése elhagyva. A [p6-p7]
+%   szabályainak 1.-4. és a [p22-p23] feladatainak 1.-3. sorszáma
+%   elhagyva.
 %
 %  JELZETT, DE NEM MÓDOSÍTOTT HIÁNYOK
 %   [p5] az (x^mu)' levezetése x^mu kiemelése és x-szel való osztás miatt
 %        x > 0-t igényel; a táblázat megszorítás nélkül közli
-%   [p6,p7] a szabályok (c f(x_0))', (f(x_0) g(x_0))' alakban állnak, ami
+%   [p6, p7] a szabályok (c f(x_0))', (f(x_0) g(x_0))' alakban állnak, ami
 %        szó szerint egy szám deriváltja
 %   [p9] a láncszabály bizonyítása Delta g-vel oszt, ami Delta x != 0
 %        mellett is lehet 0
@@ -48,7 +56,7 @@
 %   [p14] az erősebb alak f(a) = g(a) = 0-t követel, de megengedi, hogy
 %        a függvények a-ban ne legyenek értelmezve; a +-oo/+-oo alak,
 %        amit a [p15] és [p20] használ, kimondva nincs
-%   [p16] a monotonitási tétel és bizonyítása csak az f' >= 0 esetet
+%   [p16] a monotonitási tétel bizonyítása csak az f' >= 0 esetet
 %        tárgyalja
 %   [p17] a második derivált próbája elégséges feltételként, "ha"
 %        kötőszóval áll
@@ -65,24 +73,17 @@
 \input{macros}
 
 \pgfplotsset{
-  closeddot/.style={only marks, mark=*, mark size=1.5pt, accent},
-  opendot/.style={only marks, mark=*, mark size=1.5pt, accent, mark options={fill=white}},
   tangent/.style={thick, thmaccent},
   secant/.style={thick, exaccent},
-  asym/.style={rulec, dashed, thin},
-  sketch/.style={funcplot, xtick=\empty, ytick=\empty, xlabel={}, ylabel={}},
 }
-\tikzset{asym/.style={rulec, dashed, thin}}
 \usepackage{array}
 \newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
-\newcommand{\LH}{\overset{\text{L'H}}{=}}
 \newcommand{\signtable}{\renewcommand{\arraystretch}{1.45}}
 
 \begin{document}
 \titleblock{Differenciálszámítás}
 
 % ===================================================================
-\needspace{9\baselineskip}
 \section{A derivált fogalma}
 
 % [p1]
@@ -101,9 +102,9 @@
 \end{notefig}
 
 \noindent Az $(x_{0}, y_{0})$ ponton átmenő $m$ meredekségű egyenes egyenlete:
-\begin{equation}\label{eq:pontmeredekseg}
+\[
 y-y_{0}=m(x-x_{0}).
-\end{equation}
+\]
 
 \begin{notefig}{Az $(x_{0}, y_{0})$ ponton átmenő, $m$ meredekségű egyenes.}
 \begin{tikzpicture}
@@ -116,7 +117,7 @@ y-y_{0}=m(x-x_{0}).
 \end{tikzpicture}
 \end{notefig}
 
-\noindent Az érintő egyenlete tehát $y-f(x_{0})=m(x-x_{0})$ alakú. Hogyan határozzuk meg $m$-et? Az érintő meredekségét közelítsük a szelő meredekségével:
+\noindent Az érintő egyenlete tehát $y-f(x_{0})=m(x-x_{0})$ alakú. Hogyan határozhatjuk meg $m$-et? Az érintő meredekségét közelítsük a szelő meredekségével:
 
 % [p2]
 \begin{notefig}{A szelő és az érintő.}
@@ -155,9 +156,9 @@ határértéke, akkor az $f(x)$ függvényt az $x_{0}$-ban \emph{differenciálha
 \end{definition}
 \end{defbox}
 Tehát
-\begin{equation}\label{eq:derivalt}
+\[
 f'(x_{0})=\lim_{\Delta x\to 0}\frac{f(x_{0}+\Delta x)-f(x_{0})}{\Delta x}.
-\end{equation}
+\]
 Ha $x=x_{0}+\Delta x$, akkor $\Delta x\to 0$ az $x\to x_{0}$-nak felel meg, ezért
 \[
 f'(x_{0})=\lim_{x\to x_{0}}\frac{f(x)-f(x_{0})}{x-x_{0}}.
@@ -174,7 +175,7 @@ Számítsuk ki az $f(x)=x^{2}$ függvény deriváltját az $x_{0}$ pontban.
 f'(x_{0})&=\lim_{\Delta x\to 0}\frac{f(x_{0}+\Delta x)-f(x_{0})}{\Delta x}
 =\lim_{\Delta x\to 0}\frac{(x_{0}+\Delta x)^{2}-x_{0}^{2}}{\Delta x}\\
 &=\lim_{\Delta x\to 0}\frac{x_{0}^{2}+2x_{0}\Delta x+(\Delta x)^{2}-x_{0}^{2}}{\Delta x}
-=\lim_{\Delta x\to 0}(2x_{0}+\Delta x)=2x_{0}.
+=\lim_{\Delta x\to 0}(2x_{0}+\Delta x)=2x_{0}. \qedhere
 \end{align*}
 \end{solution}
 
@@ -206,6 +207,7 @@ Az $x\neq 0$ pontokban húzható érintő.
 \addplot[domain=-1.8:1.8, samples=3]{abs(x)};
 \end{axis}
 \end{tikzpicture}
+\figqed
 \end{notefig}
 \end{solution}
 
@@ -255,6 +257,7 @@ y-f(x_{0})=f'(x_{0})(x-x_{0}),\qquad y-9=6(x-3),\qquad y=6x-9 .
 \node[font=\footnotesize,anchor=east] at (axis cs:2.9,9.6) {$(3, 9)$};
 \end{axis}
 \end{tikzpicture}
+\figqed
 \end{notefig}
 \end{solution}
 
@@ -273,7 +276,7 @@ Tehát $f(x)\approx f(x_{0})+f'(x_{0})(x-x_{0})$. Ha $x\to x_{0}$, akkor kapjuk,
 \end{proof}
 
 % ===================================================================
-\needspace{9\baselineskip}
+\Needspace{26\baselineskip}
 \section{Nevezetes függvények deriváltjai}
 
 % [p5]
@@ -347,7 +350,6 @@ f'(x)&=\lim_{\Delta x\to 0}\frac{\ln(x+\Delta x)-\ln x}{\Delta x}
 \end{proof}
 
 % ===================================================================
-\needspace{9\baselineskip}
 \section{Műveletek függvényekkel és differenciálhatóság}
 
 % [p6]
@@ -453,7 +455,6 @@ Ha $f(x)$ és $g(x)$ differenciálható $x_{0}$-ban és $g(x_{0})\neq 0$, akkor 
 \end{proof}
 
 % ===================================================================
-\needspace{9\baselineskip}
 \section{Összetett függvény és inverz függvény deriváltja}
 
 % [p9]
@@ -473,16 +474,16 @@ Bontsuk külső és belső függvényre a következő összetett függvényeket.
 y&=(\sin x)^{3}: & f(x)&=x^{3}, & g(x)&=\sin x,\\
 y&=e^{x^{4}}: & f(x)&=e^{x}, & g(x)&=x^{4},\\
 y&=\cos(4x-\pi): & f(x)&=\cos x, & g(x)&=4x-\pi,\\
-y&=\ln(6x^{2}+5x): & f(x)&=\ln x, & g(x)&=6x^{2}+5x .
+y&=\ln(6x^{2}+5x): & f(x)&=\ln x, & g(x)&=6x^{2}+5x . \qedhere
 \end{align*}
 \end{solution}
 
 \begin{thmbox}
 \begin{theorem}[Láncszabály, az összetett függvény deriválási szabálya]
 Tegyük fel, hogy $f(x)$ deriválható $g(x_{0})$-ban és $g(x)$ deriválható $x_{0}$-ban. Ekkor $y=f\bigl(g(x)\bigr)$ is differenciálható $x_{0}$-ban, és
-\begin{equation}\label{eq:lanc}
+\[
 \Bigl(f\bigl(g(x_{0})\bigr)\Bigr)'=f'\bigl(g(x_{0})\bigr)\cdot g'(x_{0}).
-\end{equation}
+\]
 \end{theorem}
 \end{thmbox}
 \begin{proof}
@@ -515,7 +516,7 @@ y'=10^{x^{2}}\ln 10\cdot 2x .
 % [p10]
 2. $f(x)=\ln x$, $f'(x)=\frac{1}{x}$, $g(x)=x^{2}+5x$, $g'(x)=2x+5$, így
 \[
-y'=\frac{1}{x^{2}+5x}\cdot(2x+5).
+y'=\frac{1}{x^{2}+5x}\cdot(2x+5). \qedhere
 \]
 \end{solution}
 
@@ -576,7 +577,7 @@ y'=\frac{1}{x^{2}+1}\cdot 2x=\frac{2x}{x^{2}+1}.
 5.
 \[
 y'=\left(10^{\sqrt{x}}\right)'\sin 2x+10^{\sqrt{x}}(\sin 2x)'
-=10^{\sqrt{x}}\ln 10\cdot\frac{1}{2}x^{-1/2}\sin 2x+10^{\sqrt{x}}\cos 2x\cdot 2 .
+=10^{\sqrt{x}}\ln 10\cdot\frac{1}{2}x^{-1/2}\sin 2x+10^{\sqrt{x}}\cos 2x\cdot 2 . \qedhere
 \]
 \end{solution}
 
@@ -588,12 +589,11 @@ Határozzuk meg azon $x_{0}$ pontokat, melyekben az $f(x)=\dfrac{x}{1+x^{2}}$ f�
 \begin{solution}
 \[
 f'(x)=\frac{1\cdot(1+x^{2})-x\cdot 2x}{(1+x^{2})^{2}}=\frac{1-x^{2}}{(1+x^{2})^{2}}=0
-\ \Longrightarrow\ 1=x^{2}\ \Longrightarrow\ x=\pm 1 .
+\ \Longrightarrow\ 1=x^{2}\ \Longrightarrow\ x=\pm 1 . \qedhere
 \]
 \end{solution}
 
 % ===================================================================
-\needspace{9\baselineskip}
 \section{Középértéktételek}
 
 % [p11]
@@ -630,15 +630,15 @@ Tudjuk, hogy zárt intervallumon folytonos függvénynek van legnagyobb és legk
 Tegyük fel, hogy $c$-ben maximuma van (a minimum hasonlóan kezelhető). Állítás: $f'(c)=0$.
 \begin{align*}
 f'(c)=\lim_{\Delta x\to 0}\frac{f(c+\Delta x)-f(c)}{\Delta x}
-&=\lim_{\Delta x\to 0+}\frac{\overset{\le 0}{\overbrace{f(c+\Delta x)-f(c)}}}{\Delta x}\le 0,\\
+&=\lim_{\Delta x\to 0+}\frac{\overset{\le 0}{\overbrace{f(c+\Delta x)-f(c)}}}{\underset{>0}{\underbrace{\Delta x}}}\le 0,\\
 &=\lim_{\Delta x\to 0-}\frac{\overset{\le 0}{\overbrace{f(c+\Delta x)-f(c)}}}{\underset{<0}{\underbrace{\Delta x}}}\ge 0,
 \end{align*}
 ezért $f'(c)=0$.
 \end{proof}
 
+\Needspace{12\baselineskip}
 \noindent Ennek általánosítása:
 
-\needspace{12\baselineskip}
 \begin{thmbox}
 \begin{theorem}[Lagrange-tétel]
 Tegyük fel, hogy az $f(x)$ függvényre teljesül, hogy
@@ -647,9 +647,9 @@ Tegyük fel, hogy az $f(x)$ függvényre teljesül, hogy
 \item deriválható $]a, b[$-ben.
 \end{enumerate}
 Ekkor létezik $c\in\,]a, b[$, hogy
-\begin{equation}\label{eq:lagrange}
+\[
 f'(c)=\frac{f(b)-f(a)}{b-a}.
-\end{equation}
+\]
 \end{theorem}
 \end{thmbox}
 
@@ -698,13 +698,11 @@ ezért
 \end{proof}
 
 % ===================================================================
-\needspace{9\baselineskip}
 \section{L'Hospital-szabály}
 
 % [p13]
 A $\displaystyle\lim_{x\to a}\frac{f(x)}{g(x)}$ határérték kiszámításánál a $\dfrac{0}{0}$ vagy a $\dfrac{\pm\infty}{\pm\infty}$ alakra vezetők a problémásak.
 
-\needspace{8\baselineskip}
 \begin{thmbox}
 \begin{theorem}[L'Hospital-szabály első alakja]
 Tegyük fel, hogy $f(x)$ és $g(x)$ folytonos az $x=a$ helyen, és $f(a)=g(a)=0$. Ha $f'(a)$ és $g'(a)$ létezik és $g'(a)\neq 0$, akkor
@@ -734,7 +732,7 @@ Számítsuk ki a következő határértékeket.
 \begin{align*}
 1.\quad \lim_{x\to 1}\frac{\ln x}{x-1}&=\frac{\ln 1}{1-1}=\frac{0}{0}\LH\frac{\frac{1}{1}}{1}=1,
 \qquad (\ln x)'=\frac{1}{x},\ (x-1)'=1,\\[0.4em]
-2.\quad \lim_{x\to 0}\frac{\sin 2x}{3x}&=\frac{\sin 0}{3\cdot 0}=\frac{0}{0}\LH\frac{2\cdot\cos(2\cdot 0)}{3}=\frac{2}{3}.
+2.\quad \lim_{x\to 0}\frac{\sin 2x}{3x}&=\frac{\sin 0}{3\cdot 0}=\frac{0}{0}\LH\frac{2\cdot\cos(2\cdot 0)}{3}=\frac{2}{3}. \qedhere
 \end{align*}
 \end{solution}
 
@@ -754,7 +752,6 @@ A $\displaystyle\lim_{x\to a}\frac{f(x)}{g(x)}=\frac{0}{0}$ vagy $\dfrac{\pm\inf
 \end{procedure}
 \end{procbox}
 
-\needspace{12\baselineskip}
 \begin{exbox}
 \begin{example}
 Számítsuk ki a következő határértékeket.
@@ -774,7 +771,7 @@ Számítsuk ki a következő határértékeket.
 &\LH\lim_{x\to 0}\frac{e^{x}}{2+6x}=\frac{e^{0}}{2+6\cdot 0}=\frac{1}{2},\\[0.4em]
 3.\quad \lim_{x\to 1}\left(\frac{1}{\ln x}-\frac{1}{x-1}\right)&=\lim_{x\to 1}\frac{x-1-\ln x}{(x-1)\ln x}
 =\frac{1-1-\ln 1}{(1-1)\ln 1}=\frac{0}{0}\\
-&=\lim_{x\to 1}\frac{1-\frac{1}{x}}{\ln x+(x-1)\frac{1}{x}}=\frac{1-1}{\ln 1+(1-1)\cdot 1}=\frac{0}{0}\\
+&=\lim_{x\to 1}\frac{1-\frac{1}{x}}{\ln x+(x-1)\frac{1}{x}}=\frac{1-1}{\ln 1+(1-1)\cdot\frac{1}{1}}=\frac{0}{0}\\
 &\LH\lim_{x\to 1}\frac{\frac{1}{x^{2}}}{\frac{1}{x}+\frac{1}{x}+(x-1)\left(-\frac{1}{x^{2}}\right)}=\frac{1}{2}.
 \end{align*}
 
@@ -785,18 +782,16 @@ Számítsuk ki a következő határértékeket.
 \]
 ezért
 \[
-\lim_{x\to 0+}x^{x}=\lim_{x\to 0+}e^{x\ln x}=e^{0}=1 .
+\lim_{x\to 0+}x^{x}=\lim_{x\to 0+}e^{x\ln x}=e^{0}=1 . \qedhere
 \]
 \end{solution}
 
 % ===================================================================
-\needspace{9\baselineskip}
 \section{Függvényvizsgálat}
 
 % [p15]
 Cél: az $f(x)$ függvény alakhelyes grafikonjának elkészítése.
 
-\needspace{9\baselineskip}
 \subsection{Magasabb rendű deriváltak}
 
 \begin{defbox}
@@ -816,11 +811,10 @@ Számítsuk ki az $f(x)=\sin x$ függvény magasabb rendű deriváltjait.
 \end{exbox}
 \begin{solution}
 \[
-f'(x)=\cos x,\quad f''(x)=-\sin x,\quad f'''(x)=-\cos x,\quad f^{(4)}(x)=\sin x,\quad\dots,\quad f^{(2024)}(x)=\sin x .
+f'(x)=\cos x,\quad f''(x)=-\sin x,\quad f'''(x)=-\cos x,\quad f^{(4)}(x)=\sin x,\quad\ldots,\quad f^{(2024)}(x)=\sin x . \qedhere
 \]
 \end{solution}
 
-\needspace{9\baselineskip}
 \subsection{Monotonitás}
 
 \begin{defbox}
@@ -832,7 +826,7 @@ Az $f(x)$ függvény \emph{monoton nő} (\emph{csökken}) az $I$ intervallumon, 
 % [p16]
 \begin{thmbox}
 \begin{theorem}
-Ha $f(x)$ deriválható az $I$ intervallumon és $f'(x)\ge 0$ $\bigl(f'(x)\le 0\bigr)$, akkor monoton nő ott.
+Ha $f(x)$ deriválható az $I$ intervallumon és $f'(x)\ge 0$ $\bigl(f'(x)\le 0\bigr)$, akkor monoton nő (csökken) ott.
 \end{theorem}
 \end{thmbox}
 \begin{proof}
@@ -881,10 +875,10 @@ x^{3}-3x=0,\qquad x(x^{2}-3)=0,\qquad x_{1}=0,\ x_{2}=-\sqrt{3},\ x_{3}=\sqrt{3}
 \addplot[closeddot] coordinates {(-1,2) (1,-2)};
 \end{axis}
 \end{tikzpicture}
+\figqed
 \end{notefig}
 \end{solution}
 
-\needspace{9\baselineskip}
 \subsection{Lokális szélsőérték}
 
 % [p17]
@@ -950,11 +944,10 @@ f''(x)=12x-6,
 f''(0)=12\cdot 0-6=-6<0\ \Longrightarrow\ x_{1}=0\text{-ban lok.\ max.\ van},
 \]
 \[
-f''(1)=12\cdot 1-6=6>0\ \Longrightarrow\ x_{2}=1\text{-ben lok.\ min.\ van}.
+f''(1)=12\cdot 1-6=6>0\ \Longrightarrow\ x_{2}=1\text{-ben lok.\ min.\ van}. \qedhere
 \]
 \end{solution}
 
-\needspace{9\baselineskip}
 \subsection{Konvexitás}
 
 % [p18]
@@ -1007,7 +1000,7 @@ Legyen $h(z)$ a $P_{f}$ és $P_{a}$ pontok második koordinátáinak különbsé
 \begin{align*}
 h(z)&=f(a)+\bigl(f(b)-f(a)\bigr)z-f\bigl(a+(b-a)z\bigr)\ge 0,\\
 h(0)&=f(a)+\bigl(f(b)-f(a)\bigr)\cdot 0-f\bigl(a+(b-a)\cdot 0\bigr)=f(a)-f(a)=0,\\
-h(1)&=f(a)+\bigl(f(b)-f(a)\bigr)\cdot 1-f\bigl(a+(b-a)\cdot 1\bigr)=f(b)-f(b)=0 .
+h(1)&=f(a)+\bigl(f(b)-f(a)\bigr)\cdot 1-f\bigl(\underbrace{a+(b-a)\cdot 1}_{b}\bigr)=f(b)-f(b)=0 .
 \end{align*}
 
 % [p19]
@@ -1072,11 +1065,10 @@ $f(x)$ & konvex & infl.\ p. & konkáv & infl.\ p. & konvex\\
 \end{center}
 \end{solution}
 
-\needspace{20\baselineskip}
+\Needspace{20\baselineskip}
 \subsection{Teljes függvényvizsgálat}
 
 % [p20]
-\needspace{15\baselineskip}
 \begin{procbox}
 \begin{procedure}[Teljes függvényvizsgálat menete]\leavevmode
 \begin{enumerate}[label=\arabic*.]
@@ -1162,11 +1154,11 @@ Határértékek:
 \addplot[opendot] coordinates {(0,0)};
 \end{axis}
 \end{tikzpicture}
+\figqed
 \end{notefig}
 \end{solution}
 
 % ===================================================================
-\needspace{9\baselineskip}
 \section{Globális szélsőértékek keresése zárt intervallumon}
 
 % [p21]
@@ -1230,12 +1222,11 @@ f'(x)=\begin{cases} -e^{-x}, & 0<x<3,\\ e^{x}, & -2<x<0\end{cases}\ \Longrightar
 \]
 Kritikus pont: $x=0$, $f(0)=e^{-\abs{0}}=1$ max. Végpontok:
 \[
-f(-2)=e^{-\abs{-2}}=e^{-2},\qquad f(3)=e^{-\abs{3}}=e^{-3}\quad\text{min.}
+f(-2)=e^{-\abs{-2}}=e^{-2},\qquad f(3)=e^{-\abs{3}}=e^{-3}\quad\text{min.} \qedhere
 \]
 \end{solution}
 
 % ===================================================================
-\needspace{9\baselineskip}
 \section{Szöveges szélsőérték-feladatok}
 
 % [p22]
@@ -1281,7 +1272,7 @@ V'(x)=12x^{2}-8x+1=0,\qquad x_{1,2}=\frac{8\pm\sqrt{64-48}}{24}=\frac{8\pm 4}{24
 \begin{cases}\frac{1}{2},\\[2pt] \frac{1}{6}.\end{cases}
 \]
 \[
-V\left(\frac{1}{6}\right)=\left(1-2\cdot\frac{1}{6}\right)^{2}\cdot\frac{1}{6}=\frac{4}{54}\quad\text{max.},\qquad V(0)=0,\qquad V\left(\frac{1}{2}\right)=0 .
+V\left(\frac{1}{6}\right)=\left(1-2\cdot\frac{1}{6}\right)^{2}\cdot\frac{1}{6}=\frac{4}{54}\quad\text{max.},\qquad V(0)=0,\qquad V\left(\frac{1}{2}\right)=0 . \qedhere
 \]
 \end{solution}
 
@@ -1291,7 +1282,7 @@ V\left(\frac{1}{6}\right)=\left(1-2\cdot\frac{1}{6}\right)^{2}\cdot\frac{1}{6}=\
 $v_{0}$ kezdősebességgel kilövünk egy ágyúból egy ágyúgolyót. Milyen szögben lőjük ki, hogy a legmesszebbre repüljön?
 \end{example}
 \end{exbox}
-\begin{solution}
+\begin{solution}\leavevmode
 \begin{notefig}{A kezdősebesség felbontása.}
 \begin{tikzpicture}[>=Stealth, scale=1.3]
 \draw[->] (-0.3,0) -- (2.8,0);
@@ -1335,7 +1326,7 @@ $\Bigl(s(\alpha)=\dfrac{v_{0}^{2}}{g}\sin 2\alpha$, $0\le\alpha\le\frac{\pi}{2}$
 Merőlegesen kanyarodó folyosó: mekkora létrát lehet átvinni?
 \end{example}
 \end{exbox}
-\begin{solution}
+\begin{solution}\leavevmode
 \begin{notefig}{A folyosó és az $\alpha$ szöggel elforgatott létra.}
 \begin{tikzpicture}[scale=1.35,>=Stealth]
 \draw[thick] (-2.6,0) -- (1,0) -- (1,2.6);
@@ -1399,7 +1390,6 @@ A legfeljebb $2\sqrt{2}$ hosszú létra vihető át.
 \end{solution}
 
 % ===================================================================
-\needspace{9\baselineskip}
 \section{Paraméteresen adott görbe deriváltja}
 
 % [p24]
@@ -1457,8 +1447,7 @@ Határozzuk meg a következő görbék érintőjének meredekségét a megadott 
 \begin{solution}
 1. $m=y'=\dfrac{\dot y}{\dot x}=\dfrac{2t}{1}$, így $m=\dfrac{2\cdot 1}{1}=2$.
 
-2.
-
+2. \emph{Ciklois.}
 \[
 y'=\frac{\dot y}{\dot x}=\frac{R\sin t}{R(1-\cos t)},
 \]
@@ -1479,8 +1468,7 @@ y'\left(\frac{\pi}{4}\right)=\frac{R\sin\frac{\pi}{4}}{R\left(1-\cos\frac{\pi}{4
 \end{tikzpicture}
 \end{notefig}
 
-3.
-
+3. \emph{Asztrois.}
 \[
 x(t_{0})=\cos^{3}\frac{\pi}{3}=\frac{1}{8},\qquad y(t_{0})=\sin^{3}\frac{\pi}{3}=\left(\frac{\sqrt{3}}{2}\right)^{3}=\frac{3\sqrt{3}}{8},
 \]
@@ -1500,11 +1488,11 @@ y-\frac{3\sqrt{3}}{8}=-\sqrt{3}\left(x-\frac{1}{8}\right)=-\sqrt{3}x+\frac{\sqrt
 \addplot[domain=0:2*pi, samples=300, variable=t]({cos(deg(t))^3},{sin(deg(t))^3});
 \end{axis}
 \end{tikzpicture}
+\figqed
 \end{notefig}
 \end{solution}
 
 % ===================================================================
-\needspace{9\baselineskip}
 \section{Görbék pontbeli érintkezése, görbület, simulókör}
 
 % [p26]
@@ -1512,7 +1500,7 @@ y-\frac{3\sqrt{3}}{8}=-\sqrt{3}\left(x-\frac{1}{8}\right)=-\sqrt{3}x+\frac{\sqrt
 \begin{definition}[Érintkezés]
 Azt mondjuk, hogy az $f(x)$ és $g(x)$ görbék \emph{$n$-edrendben érintkeznek} az $x=a$ helyen, ha
 \[
-f(a)=g(a),\quad f'(a)=g'(a),\quad f''(a)=g''(a),\quad\dots,\quad f^{(n)}(a)=g^{(n)}(a),
+f(a)=g(a),\quad f'(a)=g'(a),\quad f''(a)=g''(a),\quad\ldots,\quad f^{(n)}(a)=g^{(n)}(a),
 \]
 de $f^{(n+1)}(a)\neq g^{(n+1)}(a)$.
 \end{definition}
@@ -1538,7 +1526,7 @@ tehát $0$-adrendben érintkeznek. A $0$-adrendű érintkezés: metszés.
 \begin{notefig}{Az $x^{2}-x$ és az $x$ görbe $0$-adrendű érintkezése: metszés.}
 \begin{tikzpicture}
 \begin{axis}[funcplot, width=5.6cm, height=5cm, xmin=-1.0, xmax=3.0, ymin=-0.8, ymax=4.0,
-  xtick={2}, ytick={2}]
+  xtick={1,2}, ytick={2}]
 \addplot[domain=-0.9:2.7]{x^2-x};
 \addplot[thmaccent, domain=-0.7:3.0, samples=2]{x};
 \addplot[closeddot] coordinates {(2,2) (0,0)};
@@ -1576,7 +1564,7 @@ f^{(4)}(x)&=0,\ g^{(4)}(x)=-8\cos 2x, & f^{(4)}(0)&=0\neq g^{(4)}(0)=-8\cos 0=-8
 tehát harmadrendű érintkezés.
 \end{solution}
 
-\noindent Az $f(x)$ görbe $x=a$ pontbeli görbülete az érintő elfordulását mutatja az ívhosszra vonatkoztatva.
+\noindent Az $f(x)$ görbe $x=a$ pontbeli görbülete az érintő elfordulását mutatja az ívhosszhoz viszonyítva.
 
 \begin{defbox}
 \begin{definition}[Görbület]
@@ -1590,16 +1578,16 @@ ahol $\Delta\alpha$ az $a$ és $a+\Delta x$ pontbeli érintők szöge, $\Delta s
 
 \begin{notefig}{Az érintő $\Delta\alpha$ elfordulása és a $\Delta s$ ívhossz.}
 \begin{tikzpicture}
-\begin{axis}[sketch, width=7cm, height=7cm, axis equal image, xmin=-0.4, xmax=2.6, ymin=-0.2, ymax=2.8,
+\begin{axis}[sketch, width=7cm, height=7cm, axis equal image, xmin=-0.4, xmax=2.8, ymin=-0.2, ymax=3.2,
   xtick={1,1.6}, xticklabels={$a$,$a+\Delta x$}]
-\addplot[domain=-0.2:2.4]{0.3*x^2+0.2*x+0.6};
-\addplot[tangent, domain=0.2:2.4, samples=2]{1.1+0.8*(x-1)};
-\addplot[tangent, domain=0.6:2.3, samples=2]{1.688+1.16*(x-1.6)};
-\addplot[very thick, exaccent, domain=1:1.6]{0.3*x^2+0.2*x+0.6};
-\addplot[closeddot] coordinates {(1,1.1) (1.6,1.688)};
-\draw[thin] (axis cs:1.3,1.34) ++(38.66:2.2cm) arc[start angle=38.66, end angle=49.24, radius=2.2cm];
-\node[font=\scriptsize,anchor=west] at (axis cs:2.2,2.12) {$\Delta\alpha$};
-\node[exaccent,font=\scriptsize,anchor=north west] at (axis cs:1.35,1.3) {ívhossz $=\Delta s$};
+\addplot[domain=-0.1:2.5]{0.4+1.6*x-0.32*x^2};
+\addplot[tangent, domain=0.2:2.4, samples=2]{1.68+0.96*(x-1)};
+\addplot[tangent, domain=0.4:2.6, samples=2]{2.1408+0.576*(x-1.6)};
+\addplot[very thick, exaccent, domain=1:1.6]{0.4+1.6*x-0.32*x^2};
+\addplot[closeddot] coordinates {(1,1.68) (1.6,2.1408)};
+\draw[thin] (axis cs:1.3,1.968) ++(29.94:1.7cm) arc[start angle=29.94, end angle=43.83, radius=1.7cm];
+\node[font=\scriptsize,anchor=west] at (axis cs:2.45,2.93) {$\Delta\alpha$};
+\node[exaccent,font=\scriptsize,anchor=north west] at (axis cs:1.3,1.88) {ívhossz $=\Delta s$};
 \end{axis}
 \end{tikzpicture}
 \end{notefig}
@@ -1644,15 +1632,15 @@ G\approx\frac{\frac{\Delta\alpha}{\Delta x}}{\frac{\Delta s}{\Delta x}}\approx\f
 
 \begin{thmbox}
 \begin{proposition}[A görbület képlete]
-\begin{equation}\label{eq:gorbulet}
+\[
 G(x)=\frac{f''(x)}{\bigl(1+f'(x)^{2}\bigr)^{3/2}}.
-\end{equation}
+\]
 \end{proposition}
 \end{thmbox}
 
 \begin{remark}\leavevmode
 \begin{enumerate}[label=\arabic*.]
-\item Ha két görbe legalább másodrendben érintkezik $x=a$-ban, akkor a görbületük megegyezik ott.
+\item Ha két görbe legalább másodrendben illeszkedik $x=a$-ban, akkor a görbületük megegyezik ott.
 \item $G(x)\equiv 0\iff f''(x)\equiv 0\iff f'(x)=m$, $m\in\R\iff f(x)=mx+b$, azaz $G(x)\equiv 0$ pontosan akkor teljesül, ha $f(x)$ grafikonja egy egyenes.
 \end{enumerate}
 \end{remark}
@@ -1672,8 +1660,7 @@ Számítsuk ki a görbületet.
 G(1)=\frac{f''(1)}{\bigl(1+f'(1)^{2}\bigr)^{3/2}}=\frac{2}{(1+2^{2})^{3/2}}=\frac{2}{5^{3/2}}.
 \]
 
-2.
-
+2. A félkör esetén
 \[
 x^{2}+y^{2}=R^{2},\qquad y^{2}=R^{2}-x^{2},\qquad f(x)=y=\sqrt{R^{2}-x^{2}}=(R^{2}-x^{2})^{1/2},
 \]
@@ -1704,7 +1691,7 @@ f''(x)&=-\frac{1\cdot\sqrt{R^{2}-x^{2}}-x\cdot\frac{1}{2}(R^{2}-x^{2})^{-1/2}\cd
 G(x)&=\frac{f''(x)}{\bigl(1+f'(x)^{2}\bigr)^{3/2}}
 =\frac{-\frac{R^{2}}{(R^{2}-x^{2})^{3/2}}}{\left(1+\left(-\frac{x}{\sqrt{R^{2}-x^{2}}}\right)^{2}\right)^{3/2}}\\
 &=\frac{-\frac{R^{2}}{(R^{2}-x^{2})^{3/2}}}{\Bigl(\underbrace{1+\frac{x^{2}}{R^{2}-x^{2}}}_{\frac{R^{2}-x^{2}+x^{2}}{R^{2}-x^{2}}=\frac{R^{2}}{R^{2}-x^{2}}}\Bigr)^{3/2}}
-=-\frac{\frac{R^{2}}{(R^{2}-x^{2})^{3/2}}}{\frac{R^{3}}{(R^{2}-x^{2})^{3/2}}}=-\frac{1}{R}.
+=-\frac{\frac{R^{2}}{(R^{2}-x^{2})^{3/2}}}{\frac{R^{3}}{(R^{2}-x^{2})^{3/2}}}=-\frac{1}{R}. \qedhere
 \end{align*}
 \end{solution}
 
@@ -1793,9 +1780,11 @@ A simulókör:
   xtick={1.5708,3.1416}, xticklabels={$\frac{\pi}{2}$,$\pi$}, ytick={1}]
 \addplot[domain=-0.2:3.5]{sin(deg(x))};
 \addplot[thmaccent, domain=0:2*pi, samples=200, variable=t]({1.5708+cos(deg(t))},{sin(deg(t))});
+\draw[thmaccent] (axis cs:1.5708,0) -- node[right,font=\scriptsize,pos=0.4] {$1$} (axis cs:2.0708,0.8660);
 \addplot[closeddot] coordinates {(1.5708,0) (1.5708,1)};
 \end{axis}
 \end{tikzpicture}
+\figqed
 \end{notefig}
 \end{solution}
 

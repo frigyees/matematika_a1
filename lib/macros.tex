@@ -1,4 +1,4 @@
-% macros.tex -- jelölések
+% macros.tex -- jelölések. Véglegesített; módosítás után minden témát újra kell fordítani.
 
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\N}{\mathbb{N}}
@@ -18,6 +18,7 @@
 \DeclareMathOperator{\arsh}{arsh}
 \DeclareMathOperator{\arch}{arch}
 \DeclareMathOperator{\arth}{arth}
+\DeclareMathOperator{\arcth}{arcth}
 \DeclareMathOperator{\sgn}{sgn}
 
 \newcommand{\ET}{\text{ÉT}}
@@ -43,6 +44,14 @@
 \DeclareMathOperator{\image}{im}
 \newcommand{\transp}{^{\!\top}}
 \newcommand{\inner}[2]{\langle #1,#2\rangle}
+
+% Terület; L'Hospital-szabály alkalmazása az egyenlőségjelen.
+\DeclareMathOperator{\ter}{ter}
+\newcommand{\LH}{\overset{\text{L'H}}{=}}
+% Satírozott negyed ellipszis szövegközi jelként.
+\newcommand{\quarterellipse}{\tikz[baseline=-0.5pt]{%
+  \fill[pattern=north east lines, pattern color=accent!65] (0,0) -- (0.42,0) arc[start angle=0, end angle=90, x radius=0.42, y radius=0.28] -- cycle;
+  \draw[thin] (0,0.28) -- (0,0) -- (0.42,0) arc[start angle=0, end angle=90, x radius=0.42, y radius=0.28];}}
 
 \newcommand{\abs}[1]{\left|#1\right|}
 \newcommand{\norm}[1]{\left\|#1\right\|}

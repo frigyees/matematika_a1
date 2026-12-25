@@ -27,6 +27,7 @@
             bookmarks=true,bookmarksnumbered=true,bookmarksopen=true]{hyperref}
 \usepackage{fancyhdr}
 \usepackage{mdframed}
+\usepackage{needspace}
 
 \usepackage{tikz}
 \usetikzlibrary{calc,arrows.meta,patterns,intersections,angles,quotes,
@@ -47,7 +48,15 @@
     clip mode=individual,
   },
   smallplot/.style={funcplot, width=5.4cm, height=4.0cm},
+  % Vázlat: tengelyfeliratok és osztások nélkül. Satírozás a terület alá.
+  sketch/.style={funcplot, xtick=\empty, ytick=\empty, xlabel={}, ylabel={}},
+  hatch/.style={draw=none, pattern=north east lines, pattern color=accent!65},
+  closeddot/.style={only marks, mark=*, mark size=1.5pt, accent},
+  opendot/.style={only marks, mark=*, mark size=1.5pt, accent, mark options={fill=white}},
+  asym/.style={rulec, dashed, thin},
 }
+% Az asym \draw parancsban is használható, ehhez TikZ-stílus is kell.
+\tikzset{asym/.style={rulec, dashed, thin}}
 % Térbeli ábrák közös nézete: z föl, y jobbra, x balra-le, kissé elforgatva.
 \tikzset{axes3d/.style={x={(-0.50cm,-0.42cm)}, y={(1.00cm,-0.10cm)}, z={(0cm,1.00cm)}}}
 \newcommand{\xyzframe}{%
@@ -77,6 +86,11 @@
   {\normalfont\large\bfseries\color{accent!85!black}}
   {\thesubsection}{0.6em}{}
 \titlespacing*{\section}{0pt}{1.4em}{0.6em}
+% Cím nem marad a lap alján az utána következő doboz nélkül.
+\let\sectioncmd\section
+\let\subsectioncmd\subsection
+\renewcommand{\section}{\Needspace{12\baselineskip}\sectioncmd}
+\renewcommand{\subsection}{\Needspace{9\baselineskip}\subsectioncmd}
 
 % Nincs futófej, csak oldalszám.
 \pagestyle{fancy}
@@ -106,6 +120,7 @@
     innertopmargin=7pt,innerbottommargin=7pt,
     innerleftmargin=9pt,innerrightmargin=9pt,
     skipabove=9pt,skipbelow=9pt,
+    nobreak=true,
   ]}
 \newnotebox{accent}{defbg}{defbox}
 \newnotebox{thmaccent}{thmbg}{thmbox}
@@ -124,15 +139,19 @@
 \newcommand{\correction}[1]{\footnote{A kézírásos jegyzetben #1}}
 
 % Nem lebegő ábra: \begin{notefig}{felirat} ... \end{notefig}
+% Az ábrát bevezető bekezdés utolsó sora az ábrával egy lapon marad.
+% Ha az ábra zárja a megoldást, \figqed az \end{notefig} elé: a zárójel a felirat
+% sorába kerül, így nem csúszik át üres sorként a következő lapra.
 \captionsetup[figure]{
   labelformat=empty,labelsep=none,
   font={small,it},justification=centering,skip=6pt}
 \newcounter{notefig}[section]
 \renewcommand{\thenotefig}{\thesection.\arabic{notefig}}
 \newenvironment{notefig}[1]
-  {\refstepcounter{notefig}\def\notefigcaption{#1}%
-   \begin{figure}[H]\centering}
-  {\caption{\textbf{\thenotefig.\ ábra.}\ \notefigcaption}\end{figure}}
+  {\refstepcounter{notefig}\def\notefigcaption{#1}\let\notefigend\relax%
+   \par\nobreak\begin{figure}[H]\centering}
+  {\caption{\textbf{\thenotefig.\ ábra.}\ \notefigcaption}\notefigend\end{figure}}
+\newcommand{\figqed}{\def\notefigend{\par\nointerlineskip\vspace{-0.9\baselineskip}\hbox to\linewidth{\qedhere}}}
 
 \newcommand{\titleblock}[1]{%
   \begin{center}

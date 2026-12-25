@@ -1,0 +1,402 @@
+% =====================================================================
+%  Improprius integrál
+%
+%  A szkennelt PDF 8. oldala üres.
+%
+%  JAVÍTOTT FORRÁSHIBÁK
+%   [p3] I. típus, Pl. 3.: [x ln x - x]_1^c  ->  [x ln x - x]_c^1 (a
+%        következő sor már így értékel; az eredmény, -1, nem változik)
+%   [p6] II. típus, Pl. 3.: a mellékszámítás "+ c" konstansa ütközött a
+%        c határérték-változóval  ->  "+ C" (mint a [p3] és [p5]
+%        mellékszámításaiban)
+%
+%  KIEGÉSZÍTÉS
+%   [p3-p6] a "Pl." felsorolások feladatmondattal kezdődő példadobozba
+%        kerültek ("Számítsuk ki a következő improprius integrálokat.")
+%
+%  FORMAI ELTÉRÉS
+%   "fv"  ->  "függvény", "Tfh"  ->  "Tegyük fel, hogy", a lapszéli
+%   "konv"/"div"  ->  "konvergens"/"divergens". [p3] "Ha fenti
+%   határérték"  ->  "Ha a fenti határérték". [p6] a "5. p-szabály" a II. típusú példák 5. tételeként
+%   áll a forrásban; itt tételdobozba került, a három eset a
+%   bizonyítása, az 5. sorszám elmaradt. A [p1] két alapesetének két
+%   ábrája egy kétrészes, fejezet előtti ábrában áll (sorszáma 1).
+%   A [p4] és [p6] áthúzott szavai
+%   figyelmen kívül hagyva. A parciális integrálás u, v', u', v
+%   mellékszámításai a számolás alól a mellékszámítás elejére kerültek.
+%
+%  BIZONYTALAN OLVASAT
+%   [p5] II. típus, Pl. 2.: az első szögletes zárójel alsó határa 3-nak
+%        is olvasható; 2-nek olvasva, ahogy az integrál alsó határa és a
+%        [p6] kiértékelése mutatja
+%
+%  JELZETT, DE NEM MÓDOSÍTOTT HIÁNYOK
+%   [p1-p2] a "ha ez létezik" nyitva hagyja, hogy a +-végtelen határérték
+%        számít-e; a [p3] konvergencia-definíciója dönti el
+%   [p2] I/3. és [p5] II/3. definíció: a kétváltozós határérték
+%        egyenértékű egy belső pontnál való kettévágással; ez nincs
+%        kimondva
+%   [p3-p4] I. típus, Pl. 4. és Pl. 6.: (-1)^(2/3) = 1 és (-1)^(1/3) = -1
+%        a negatív szám valós köbgyökére épít; ez a megállapodás nincs
+%        kimondva
+%   [p3, p6] a L'Hospital-szabály -végtelen/végtelen alakra van
+%        alkalmazva; a differenciálszámítási jegyzet a +-végtelen/+-végtelen
+%        alakot nem mondja ki
+%   [p5] a II. típus konvergencia-mondata a divergenciát nem említi
+% =====================================================================
+
+\documentclass[11pt]{article}
+\input{preamble}
+\input{macros}
+
+\pgfplotsset{
+  sfig/.style={sketch, width=5.6cm, height=4.4cm, clip=true},
+}
+% b-ben nem korlátos (b = 2,6), a-ban nem korlátos (a = 0,6), mindkét végén,
+% belső c = 1,7 pontban, illetve félegyenesen lecsengő függvények.
+\pgfmathdeclarefunction{fb}{1}{\pgfmathparse{0.35+0.3/(2.6-#1)}}
+\pgfmathdeclarefunction{fa}{1}{\pgfmathparse{0.3+0.3/(#1-0.6)}}
+\pgfmathdeclarefunction{fab}{1}{\pgfmathparse{0.45+0.12/(#1-0.6)+0.12/(2.8-#1)}}
+\pgfmathdeclarefunction{fcc}{1}{\pgfmathparse{0.4+0.22/abs(#1-1.7)}}
+\pgfmathdeclarefunction{fd}{1}{\pgfmathparse{1.5/(1+1.6*(#1-0.6))}}
+\pgfmathdeclarefunction{fl}{1}{\pgfmathparse{1.5/(1+1.0*(2.4-#1))}}
+
+
+\begin{document}
+\titleblock{Improprius integrál}
+
+% [p1]
+\noindent Feladat: ha az $f(x)$ függvény grafikonja alatti síkbeli tartomány egy végtelen kiterjedésű tartomány, akkor szeretnénk annak a területét értelmezni.
+
+\medskip
+\noindent Két alapeset:
+\begin{enumerate}[label=\arabic*., itemsep=4pt]
+\item Az $f(x)$ függvény értelmezési tartománya egy intervallum, de a függvény nem korlátos ott.
+\item Az $f(x)$ függvény értelmezési tartománya egy félegyenes vagy a teljes valós egyenes.
+\end{enumerate}
+
+% Fejezet előtti ábra: sorszáma 1, nem 0.1.
+{\renewcommand{\thenotefig}{\arabic{notefig}}
+\begin{notefig}{Az 1. alapeset: $[a, b]$-n értelmezett, $b$-nél nem korlátos függvény; a 2. alapeset: félegyenesen értelmezett függvény.}
+\begin{tikzpicture}
+\begin{axis}[sfig, xmin=-0.3, xmax=3.3, ymin=-0.3, ymax=3.2, xtick={0.6,2.6}, xticklabels={$a$,$b$}]
+\addplot[hatch, domain=0.6:2.5, samples=80] {fb(x)} \closedcycle;
+\addplot[thick, domain=0.6:2.5, samples=120] {fb(x)};
+\draw (axis cs:0.6,0) -- (axis cs:0.6,{fb(0.6)});
+\draw[asym] (axis cs:2.6,0) -- (axis cs:2.6,3.2);
+\end{axis}
+\end{tikzpicture}
+\hspace{0.8cm}
+\begin{tikzpicture}
+\begin{axis}[sfig, xmin=-0.3, xmax=4.6, ymin=-0.3, ymax=2.0, xtick={0.6}, xticklabels={$a$}]
+\addplot[hatch, domain=0.6:4.6, samples=80] {fd(x)} \closedcycle;
+\addplot[thick, domain=0.6:4.6, samples=80] {fd(x)};
+\draw (axis cs:0.6,0) -- (axis cs:0.6,{fd(0.6)});
+\end{axis}
+\end{tikzpicture}
+\end{notefig}}
+
+% ===================================================================
+\section{I. típusú improprius integrál}
+
+\begin{defbox}
+\begin{definition}
+1. Tegyük fel, hogy az $f(x)$ függvény olyan, hogy minden $a<d<b$ esetén létezik az $\displaystyle\int_{a}^{d}f(x)\dd x$ határozott integrál, de $f(x)$ nem korlátos, ha $x\to b-$. Ekkor
+\[
+\int_{a}^{b}f(x)\dd x=\lim_{d\to b-}\int_{a}^{d}f(x)\dd x,
+\]
+ha ez létezik.
+\end{definition}
+\end{defbox}
+
+% [p2]
+\begin{notefig}{$b$-nél nem korlátos függvény; az integrál $[a, d]$-n létezik.}
+\begin{tikzpicture}
+\begin{axis}[sfig, xmin=-0.3, xmax=3.3, ymin=-0.3, ymax=3.2, xtick={0.6,2.45}, xticklabels={$a$,$d$},
+  extra x ticks={2.6}, extra x tick labels={$b$}, extra x tick style={xticklabel style={anchor=north west, xshift=-1pt}}]
+\addplot[hatch, domain=0.6:2.45, samples=80] {fb(x)} \closedcycle;
+\addplot[thick, domain=0.6:2.5, samples=120] {fb(x)};
+\draw (axis cs:0.6,0) -- (axis cs:0.6,{fb(0.6)});
+\draw (axis cs:2.45,0) -- (axis cs:2.45,{fb(2.45)});
+\draw[asym] (axis cs:2.6,0) -- (axis cs:2.6,3.2);
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+
+\begin{defbox}
+\begin{definition}
+2. Tegyük fel, hogy az $f(x)$ függvény olyan, hogy minden $a<c<b$ esetén létezik az $\displaystyle\int_{c}^{b}f(x)\dd x$ határozott integrál, de $f(x)$ nem korlátos, ha $x\to a+$. Ekkor
+\[
+\int_{a}^{b}f(x)\dd x=\lim_{c\to a+}\int_{c}^{b}f(x)\dd x.
+\]
+\end{definition}
+\end{defbox}
+
+\begin{notefig}{$a$-nál nem korlátos függvény; az integrál $[c, b]$-n létezik.}
+\begin{tikzpicture}
+\begin{axis}[sfig, xmin=-0.3, xmax=3.3, ymin=-0.3, ymax=3.2, xtick={0.75,2.8}, xticklabels={$c$,$b$},
+  extra x ticks={0.6}, extra x tick labels={$a$}, extra x tick style={xticklabel style={anchor=north east, xshift=1pt}}]
+\addplot[hatch, domain=0.75:2.8, samples=80] {fa(x)} \closedcycle;
+\addplot[thick, domain=0.7:2.8, samples=120] {fa(x)};
+\draw (axis cs:0.75,0) -- (axis cs:0.75,{fa(0.75)});
+\draw (axis cs:2.8,0) -- (axis cs:2.8,{fa(2.8)});
+\draw[asym] (axis cs:0.6,0) -- (axis cs:0.6,3.2);
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+
+\begin{defbox}
+\begin{definition}
+3. Tegyük fel, hogy az $f(x)$ függvény olyan, hogy minden $a<c<d<b$ esetén létezik az $\displaystyle\int_{c}^{d}f(x)\dd x$ határozott integrál, de $f(x)$ nem korlátos, ha $x\to a+$ vagy $x\to b-$. Ekkor
+\[
+\int_{a}^{b}f(x)\dd x=\lim_{\substack{c\to a+\\ d\to b-}}\int_{c}^{d}f(x)\dd x.
+\]
+\end{definition}
+\end{defbox}
+
+\begin{notefig}{Mindkét végpontnál nem korlátos függvény; az integrál $[c, d]$-n létezik.}
+\begin{tikzpicture}
+\begin{axis}[sfig, xmin=-0.3, xmax=3.3, ymin=-0.3, ymax=3.2, xtick={0.75,2.65}, xticklabels={$c$,$d$},
+  extra x ticks={0.6,2.8}, extra x tick labels={$a$,$b$}, extra x tick style={xticklabel style={yshift=-9pt}}]
+\addplot[hatch, domain=0.75:2.65, samples=80] {fab(x)} \closedcycle;
+\addplot[thick, domain=0.64:2.76, samples=160] {fab(x)};
+\draw (axis cs:0.75,0) -- (axis cs:0.75,{fab(0.75)});
+\draw (axis cs:2.65,0) -- (axis cs:2.65,{fab(2.65)});
+\draw[asym] (axis cs:0.6,0) -- (axis cs:0.6,3.2);
+\draw[asym] (axis cs:2.8,0) -- (axis cs:2.8,3.2);
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+
+\begin{defbox}
+\begin{definition}
+4. Tegyük fel, hogy az $f(x)$ függvény olyan, hogy $a<c<b$ esetén $f(x)$ nem korlátos, ha $x\to c$, de létezik az $\displaystyle\int_{a}^{c}f(x)\dd x$ és az $\displaystyle\int_{c}^{b}f(x)\dd x$ improprius integrál. Ekkor
+% [p3]
+\[
+\int_{a}^{b}f(x)\dd x=\int_{a}^{c}f(x)\dd x+\int_{c}^{b}f(x)\dd x.
+\]
+\end{definition}
+\end{defbox}
+
+\begin{notefig}{A belső $c$ pontnál nem korlátos függvény.}
+\begin{tikzpicture}
+\begin{axis}[sfig, xmin=-0.3, xmax=3.3, ymin=-0.3, ymax=3.2, xtick={0.6,1.7,2.8}, xticklabels={$a$,$c$,$b$}]
+\addplot[hatch, domain=0.6:1.69, samples=120] {min(fcc(x),3.2)} \closedcycle;
+\addplot[hatch, domain=1.71:2.8, samples=120] {min(fcc(x),3.2)} \closedcycle;
+\addplot[thick, domain=0.6:1.62, samples=120] {fcc(x)};
+\addplot[thick, domain=1.78:2.8, samples=120] {fcc(x)};
+\draw (axis cs:0.6,0) -- (axis cs:0.6,{fcc(0.6)});
+\draw (axis cs:2.8,0) -- (axis cs:2.8,{fcc(2.8)});
+\draw[asym] (axis cs:1.7,0) -- (axis cs:1.7,3.2);
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+
+\begin{defbox}
+\begin{definition}
+Ha a fenti határérték valós számot ad, akkor az improprius integrált \emph{konvergensnek}, ha nem, akkor \emph{divergensnek} mondjuk.
+\end{definition}
+\end{defbox}
+
+\begin{exbox}
+\begin{example}
+Számítsuk ki a következő improprius integrálokat.
+\begin{enumerate}[label=\arabic*., itemsep=2pt]
+\item $\displaystyle\int_{0}^{1}\frac{1}{\sqrt{x}}\dd x$
+\item $\displaystyle\int_{0}^{2}\frac{1}{x}\dd x$
+\item $\displaystyle\int_{0}^{1}\ln x\dd x$
+\item $\displaystyle\int_{-2}^{-1}\frac{1}{\sqrt[3]{x+1}}\dd x$
+\item $\displaystyle\int_{-1}^{1}\frac{1}{\sqrt{1-x^{2}}}\dd x$
+\item $\displaystyle\int_{0}^{9}\frac{1}{(x-1)^{2/3}}\dd x$
+\end{enumerate}
+\end{example}
+\end{exbox}
+\begin{solution}
+\begin{align*}
+1.\quad &\int_{0}^{1}\frac{1}{\sqrt{x}}\dd x=\lim_{c\to 0+}\int_{c}^{1}x^{-1/2}\dd x=\lim_{c\to 0+}\left[\frac{x^{1/2}}{1/2}\right]_{c}^{1}=\lim_{c\to 0+}2-2\sqrt{c}=2,\quad\text{konvergens},\\
+2.\quad &\int_{0}^{2}\frac{1}{x}\dd x=\lim_{c\to 0+}\int_{c}^{2}\frac{1}{x}\dd x=\lim_{c\to 0+}\bigl[\ln x\bigr]_{c}^{2}=\lim_{c\to 0+}\ln 2-\ln c=+\infty,\quad\text{divergens}.
+\end{align*}
+3.
+\[
+\int_{0}^{1}\ln x\dd x=\lim_{c\to 0+}\int_{c}^{1}\ln x\dd x=\lim_{c\to 0+}\bigl[x\ln x-x\bigr]_{c}^{1}=
+\]
+$v'=1$, $u=\ln x$; $v=x$, $u'=\frac{1}{x}$:
+\[
+\int\ln x\dd x=\int\underset{v'}{1}\cdot\underset{u}{\ln x}\dd x=x\ln x-\int\underbrace{x\cdot\frac{1}{x}}_{1}\dd x=x\ln x-x+C,
+\]
+\[
+\lim_{c\to 0+}\overbrace{1\ln 1}^{0}-1-\Bigl(\overbrace{c\ln c}^{\to 0}-\overbrace{c}^{\to 0}\Bigr)=-1,\quad\text{konvergens},
+\]
+\[
+\lim_{c\to 0+}c\ln c=\lim_{c\to 0+}\frac{\ln c}{\frac{1}{c}}=\frac{-\infty}{\infty}\LH\lim_{c\to 0+}\frac{\frac{1}{c}}{-\frac{1}{c^{2}}}=\lim_{c\to 0+}-c=0.
+\]
+4.
+\begin{align*}
+\int_{-2}^{-1}\frac{1}{\sqrt[3]{x+1}}\dd x&=\lim_{d\to -1-}\int_{-2}^{d}\underbrace{\frac{1}{\sqrt[3]{x+1}}}_{(x+1)^{-1/3}}\dd x=\lim_{d\to -1-}\left[\frac{(x+1)^{2/3}}{2/3}\right]_{-2}^{d}\\
+&=\lim_{d\to -1-}\frac{3}{2}\underbrace{(d+1)^{2/3}}_{\to 0}-\frac{3}{2}\underbrace{(-2+1)^{2/3}}_{1}=-\frac{3}{2},\quad\text{konvergens}.
+\end{align*}
+% [p4]
+5.
+\begin{align*}
+\int_{-1}^{1}\frac{1}{\sqrt{1-x^{2}}}\dd x&=\lim_{\substack{c\to -1+\\ d\to 1-}}\int_{c}^{d}\frac{1}{\sqrt{1-x^{2}}}\dd x=\lim_{\substack{c\to -1+\\ d\to 1-}}\bigl[\arcsin x\bigr]_{c}^{d}\\
+&=\lim_{\substack{c\to -1+\\ d\to 1-}}\arcsin d-\arcsin c=\frac{\pi}{2}-\left(-\frac{\pi}{2}\right)=\pi,\quad\text{konvergens}.
+\end{align*}
+6.
+\begin{align*}
+\int_{0}^{9}\frac{1}{(x-1)^{2/3}}\dd x&=\int_{0}^{1}\frac{1}{(x-1)^{2/3}}\dd x+\int_{1}^{9}\frac{1}{(x-1)^{2/3}}\dd x\\
+&=\lim_{d\to 1-}\int_{0}^{d}(x-1)^{-2/3}\dd x+\lim_{c\to 1+}\int_{c}^{9}(x-1)^{-2/3}\dd x\\
+&=\lim_{d\to 1-}\left[\frac{(x-1)^{1/3}}{1/3}\right]_{0}^{d}+\lim_{c\to 1+}\left[\frac{(x-1)^{1/3}}{1/3}\right]_{c}^{9}\\
+&=\lim_{d\to 1-}\Bigl(3\underbrace{(d-1)^{1/3}}_{\to 0}-3\underbrace{(0-1)^{1/3}}_{-1}\Bigr)\\
+&\quad+\lim_{c\to 1+}\Bigl(3\underbrace{(9-1)^{1/3}}_{2}-3\underbrace{(c-1)^{1/3}}_{\to 0}\Bigr)=9,\quad\text{konvergens}. \qedhere
+\end{align*}
+\end{solution}
+
+% ===================================================================
+\section{II. típusú improprius integrál}
+
+\begin{defbox}
+\begin{definition}
+1. Tegyük fel, hogy az $f(x)$, $x\ge a$ függvény olyan, hogy minden $d>a$ esetén létezik az $\displaystyle\int_{a}^{d}f(x)\dd x$. Ekkor
+\[
+\int_{a}^{+\infty}f(x)\dd x=\lim_{d\to +\infty}\int_{a}^{d}f(x)\dd x.
+\]
+\end{definition}
+\end{defbox}
+
+\begin{notefig}{Az $[a, +\infty[$ félegyenesen értelmezett függvény.}
+\begin{tikzpicture}
+\begin{axis}[sfig, xmin=-0.3, xmax=4.6, ymin=-0.3, ymax=2.0, xtick={0.6}, xticklabels={$a$}]
+\addplot[hatch, domain=0.6:4.6, samples=80] {fd(x)} \closedcycle;
+\addplot[thick, domain=0.6:4.6, samples=80] {fd(x)};
+\draw (axis cs:0.6,0) -- (axis cs:0.6,{fd(0.6)});
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+
+\begin{defbox}
+\begin{definition}
+2. Tegyük fel, hogy az $f(x)$, $x\le b$ függvény olyan, hogy minden $c<b$ esetén létezik az $\displaystyle\int_{c}^{b}f(x)\dd x$. Ekkor
+\[
+\int_{-\infty}^{b}f(x)\dd x=\lim_{c\to -\infty}\int_{c}^{b}f(x)\dd x.
+\]
+\end{definition}
+\end{defbox}
+
+% [p5]
+\begin{notefig}{A $]-\infty, b]$ félegyenesen értelmezett függvény.}
+\begin{tikzpicture}
+\begin{axis}[sfig, xmin=-1.8, xmax=3.3, ymin=-0.3, ymax=2.0, xtick={2.4}, xticklabels={$b$}]
+\addplot[hatch, domain=-1.8:2.4, samples=80] {fl(x)} \closedcycle;
+\addplot[thick, domain=-1.8:2.4, samples=80] {fl(x)};
+\draw (axis cs:2.4,0) -- (axis cs:2.4,{fl(2.4)});
+\node[font=\footnotesize] at (axis cs:0.9,1.4) {$f(x)$};
+\end{axis}
+\end{tikzpicture}
+\end{notefig}
+
+\begin{defbox}
+\begin{definition}
+3. Tegyük fel, hogy az $f(x)$ függvény olyan, hogy minden $c<d$ esetén létezik az $\displaystyle\int_{c}^{d}f(x)\dd x$ határozott integrál. Ekkor
+\[
+\int_{-\infty}^{\infty}f(x)\dd x=\lim_{\substack{c\to -\infty\\ d\to +\infty}}\int_{c}^{d}f(x)\dd x.
+\]
+\end{definition}
+\end{defbox}
+
+\begin{defbox}
+\begin{definition}
+Ha a fenti határérték valós szám, akkor az improprius integrált \emph{konvergensnek} mondjuk.
+\end{definition}
+\end{defbox}
+
+\begin{remark}
+Ha $f(x)>0$, akkor az improprius integrál az $f(x)$ grafikonja alatti területet adja meg.
+\end{remark}
+
+\begin{exbox}
+\begin{example}
+Számítsuk ki a következő improprius integrálokat.
+\begin{enumerate}[label=\arabic*., itemsep=2pt]
+\item $\displaystyle\int_{0}^{\infty}e^{-x}\dd x$
+\item $\displaystyle\int_{2}^{\infty}\frac{1}{x^{2}-1}\dd x$
+\item $\displaystyle\int_{-\infty}^{1}xe^{x}\dd x$
+\item $\displaystyle\int_{-\infty}^{\infty}\frac{1}{1+4x^{2}}\dd x$
+\end{enumerate}
+\end{example}
+\end{exbox}
+\begin{solution}
+1.
+\[
+\int_{0}^{\infty}e^{-x}\dd x=\lim_{b\to +\infty}\int_{0}^{b}e^{-x}\dd x=\lim_{b\to +\infty}\bigl[-e^{-x}\bigr]_{0}^{b}
+=\lim_{b\to +\infty}-\underbrace{e^{-b}}_{\to 0}-\bigl(-e^{-0}\bigr)=1,\quad\text{konvergens}.
+\]
+2.
+\[
+\int_{2}^{\infty}\frac{1}{x^{2}-1}\dd x=\lim_{b\to +\infty}\int_{2}^{b}\frac{1}{x^{2}-1}\dd x=\lim_{b\to +\infty}\left[\frac{1}{2}\ln\abs{x-1}-\frac{1}{2}\ln\abs{x+1}\right]_{2}^{b}=
+\]
+ahol
+\[
+\int\frac{1}{x^{2}-1}\dd x=\int\frac{1/2}{x-1}-\frac{1/2}{x+1}\dd x=\frac{1}{2}\ln\abs{x-1}-\frac{1}{2}\ln\abs{x+1}+C,
+\]
+\[
+\frac{1}{x^{2}-1}=\frac{1}{(x-1)(x+1)}=\frac{A}{x-1}+\frac{B}{x+1}=\frac{A(x+1)+B(x-1)}{(x-1)(x+1)}=\frac{(A+B)x+A-B}{x^{2}-1},
+\]
+\[
+\left.\begin{aligned}
+x:&\quad A+B=0\\
+\text{konst.}:&\quad A-B=1
+\end{aligned}\right\}\ \overset{\oplus}{\Longrightarrow}\ 2A=1\ \Longrightarrow\ A=\frac{1}{2},\quad B=-\frac{1}{2}.
+\]
+% [p6]
+\begin{align*}
+&=\lim_{b\to +\infty}\Biggl(\underbrace{\frac{1}{2}\ln\abs{b-1}-\frac{1}{2}\ln\abs{b+1}}_{\frac{1}{2}(\ln\abs{b-1}-\ln\abs{b+1})=\frac{1}{2}\ln\frac{\abs{b-1}}{\abs{b+1}}}-\Bigl(\underbrace{\frac{1}{2}\ln\abs{2-1}}_{0}-\frac{1}{2}\ln\abs{2+1}\Bigr)\Biggr)\\
+&=\lim_{b\to +\infty}\frac{1}{2}\ln\Bigl|\underbrace{\frac{b-1}{b+1}}_{\to 1}\Bigr|+\frac{1}{2}\ln 3=\frac{1}{2}\ln 1+\frac{1}{2}\ln 3=\frac{1}{2}\ln 3,\quad\text{konvergens}.
+\end{align*}
+3.
+\[
+\int_{-\infty}^{1}xe^{x}\dd x=\lim_{c\to -\infty}\int_{c}^{1}xe^{x}\dd x=\lim_{c\to -\infty}\bigl[xe^{x}-e^{x}\bigr]_{c}^{1}=
+\]
+$u=x$, $v'=e^{x}$; $u'=1$, $v=e^{x}$:
+\[
+\int\underset{u}{x}\,\underset{v'}{e^{x}}\dd x=xe^{x}-\int e^{x}\dd x=xe^{x}-e^{x}+C,
+\]
+\[
+\lim_{c\to -\infty}1e^{1}-e^{1}-\Bigl(\overbrace{ce^{c}}^{\to 0}-\overbrace{e^{c}}^{\to 0}\Bigr)=e-e=0,\quad\text{konvergens},
+\]
+\[
+\lim_{c\to -\infty}ce^{c}=\lim_{c\to -\infty}\frac{c}{e^{-c}}=\frac{-\infty}{\infty}\LH\lim_{c\to -\infty}\frac{1}{-e^{-c}}=\frac{1}{-\infty}=0.
+\]
+4.
+\begin{align*}
+\int_{-\infty}^{\infty}\frac{1}{1+4x^{2}}\dd x&=\lim_{\substack{c\to -\infty\\ d\to +\infty}}\int_{c}^{d}\frac{1}{1+(2x)^{2}}\dd x=\lim_{\substack{c\to -\infty\\ d\to +\infty}}\left[\frac{\arctg 2x}{2}\right]_{c}^{d}\\
+&=\lim_{\substack{c\to -\infty\\ d\to +\infty}}\frac{\arctg 2d}{2}-\frac{\arctg 2c}{2}=\frac{\pi/2}{2}-\frac{-\pi/2}{2}=\frac{\pi}{2},\quad\text{konvergens}. \qedhere
+\end{align*}
+\end{solution}
+
+\begin{thmbox}
+\begin{theorem}[p-szabály]
+Legyen $p\in\R$. Ekkor
+\[
+\int_{1}^{\infty}\frac{1}{x^{p}}\dd x=\begin{cases}\dfrac{1}{p-1}, \text{ azaz konvergens}, & \text{ha } p>1,\\[8pt] \text{divergens}, & \text{ha } p\le 1.\end{cases}
+\]
+\end{theorem}
+\end{thmbox}
+% [p7]
+\begin{proof}
+Ha $p>1$:
+\begin{align*}
+\int_{1}^{\infty}\frac{1}{x^{p}}\dd x&=\lim_{d\to +\infty}\int_{1}^{d}x^{-p}\dd x=\lim_{d\to +\infty}\left[\frac{x^{\overbrace{\scriptstyle 1-p}^{<0}}}{1-p}\right]_{1}^{d}\\
+&=\lim_{d\to\infty}\frac{d^{1-p}}{1-p}-\frac{1^{1-p}}{1-p}=0-\frac{1}{1-p}=\frac{1}{p-1},\quad\text{konvergens}.
+\end{align*}
+Ha $p=1$:
+\[
+\int_{1}^{\infty}\frac{1}{x}\dd x=\lim_{d\to +\infty}\int_{1}^{d}\frac{1}{x}\dd x=\lim_{d\to +\infty}\bigl[\ln x\bigr]_{1}^{d}=\lim_{d\to +\infty}\ln d-\ln 1=+\infty,\quad\text{divergens}.
+\]
+Ha $p<1$:
+\[
+\int_{1}^{\infty}\frac{1}{x^{p}}\dd x=\lim_{d\to +\infty}\int_{1}^{d}x^{-p}\dd x=\lim_{d\to +\infty}\left[\frac{x^{1-p}}{1-p}\right]_{1}^{d}
+=\lim_{d\to +\infty}\frac{d^{\overbrace{\scriptstyle 1-p}^{>0}}}{1-p}-\frac{1^{1-p}}{1-p}=+\infty,\quad\text{divergens}. \qedhere
+\]
+\end{proof}
+
+\end{document}

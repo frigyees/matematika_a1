@@ -7,7 +7,29 @@
 %   [p5] φ = -128√3 / -128 = √3  ->  tg φ = √3
 %
 %  KIEGÉSZÍTÉS
+%   [p1] szakaszcím: Algebrai alak
+%   [p1-p3] rövid összekötő mondatok a műveletek bizonyításaiban ("a tagok
+%        átrendezésével adódik", "a zárójelek felbontása után ...")
 %   [p2] a hányadosnál a "Ha z_2 != 0" feltétel
+%   [p2, p5] feladatmondatok a példák elején ("Számítsuk ki ...", "Írjuk
+%        algebrai alakba ...", "Adjuk meg ...", "Oldjuk meg ...")
+%
+%  FORMAI ELTÉRÉS
+%   A [p4] gyökformula a forrásban a levezetés végén áll; itt a tétel része,
+%   a levezetés a bizonyítás.
+%
+%  JELZETT, DE NEM MÓDOSÍTOTT HIÁNYOK
+%   [p2] tg φ = b/a csak a != 0 esetén értelmes; a definíció ezt nem köti
+%        ki (a [p3] c) példája kezeli)
+%   [p2, p4] a 0 <= φ < 2π kikötés ellentmond a későbbi cos(-φ), cos(-nφ)
+%        alakoknak; a forrás nem mondja ki, mely reprezentánsra érvényes
+%   [p2, p3, p5] a két szögjelölt közüli választás szabálya nincs kimondva,
+%        csak az ábrákból következik
+%   [p3] a c) eset (tisztán képzetes szám) csak ábrával van elintézve
+%   [p3, p4] a z^3 -> z^n átmenet és a k = 0..n-1 ad különböző gyököket
+%        állítás indukció nélkül szerepel
+%   [p1, p4] az egyenlőség nincs definiálva, |z| jelölés nem fordul elő,
+%        az n nincs kvantifikálva a gyök definíciójában
 % =====================================================================
 
 \documentclass[11pt]{article}
@@ -84,11 +106,11 @@ Legyen $z_{1}=a_{1}+b_{1}\ii$ és $z_{2}=a_{2}+b_{2}\ii$.
 
 \begin{thmbox}
 \begin{proposition}[Összeg, különbség, szorzat algebrai alakban]
-\begin{align}
-z_{1}+z_{2}&=(a_{1}+a_{2})+(b_{1}+b_{2})\ii, \label{eq:osszeg}\\
-z_{1}-z_{2}&=(a_{1}-a_{2})+(b_{1}-b_{2})\ii, \label{eq:kulonbseg}\\
-z_{1}z_{2}&=a_{1}a_{2}-b_{1}b_{2}+(a_{1}b_{2}+a_{2}b_{1})\ii. \label{eq:szorzat}
-\end{align}
+\begin{align*}
+z_{1}+z_{2}&=(a_{1}+a_{2})+(b_{1}+b_{2})\ii, \\
+z_{1}-z_{2}&=(a_{1}-a_{2})+(b_{1}-b_{2})\ii, \\
+z_{1}z_{2}&=a_{1}a_{2}-b_{1}b_{2}+(a_{1}b_{2}+a_{2}b_{1})\ii. 
+\end{align*}
 \end{proposition}
 \end{thmbox}
 \begin{proof}
@@ -103,7 +125,7 @@ A szorzatnál a zárójelek felbontása után a $\ii^{2}$ tagot $-1$-gyel helyet
 \[
 z_{1}z_{2}=(a_{1}+b_{1}\ii)(a_{2}+b_{2}\ii)
 =a_{1}a_{2}+a_{1}b_{2}\ii+a_{2}b_{1}\ii+b_{1}b_{2}\underbrace{\ii^{2}}_{-1}
-=a_{1}a_{2}-b_{1}b_{2}+(a_{1}b_{2}+a_{2}b_{1})\ii .
+=a_{1}a_{2}-b_{1}b_{2}+(a_{1}b_{2}+a_{2}b_{1})\ii . \qedhere
 \]
 \end{proof}
 
@@ -121,7 +143,7 @@ z_{1}+z_{2}=(4+3\ii)+(8-5\ii)=12-2\ii,
 z_{1}-z_{2}=(4+3\ii)-(8-5\ii)=-4+8\ii,
 \]
 \[
-z_{1}z_{2}=(4+3\ii)(8-5\ii)=32-20\ii+24\ii-15\underbrace{\ii^{2}}_{-1}=47+4\ii .
+z_{1}z_{2}=(4+3\ii)(8-5\ii)=32-20\ii+24\ii-15\underbrace{\ii^{2}}_{-1}=47+4\ii . \qedhere
 \]
 \end{solution}
 
@@ -156,7 +178,7 @@ Ha $z_{2}\neq 0$, akkor
 \[
 \frac{4+3\ii}{8-5\ii}=\frac{(4+3\ii)(8+5\ii)}{(8-5\ii)(8+5\ii)}
 =\frac{32+20\ii+24\ii+15\underbrace{\ii^{2}}_{-1}}{64+40\ii-40\ii-25\underbrace{\ii^{2}}_{-1}}
-=\frac{17+44\ii}{89}=\frac{17}{89}+\frac{44}{89}\ii .
+=\frac{17+44\ii}{89}=\frac{17}{89}+\frac{44}{89}\ii . \qedhere
 \]
 \end{solution}
 
@@ -278,6 +300,7 @@ z=8\left(\cos\frac{\pi}{2}+\ii\sin\frac{\pi}{2}\right).
 \node[accent,font=\footnotesize] at (0.48,0.55) {$\tfrac{\pi}{2}$};
 \fill (P) circle (1.2pt) node[right,font=\footnotesize] {$(0, 8)$};
 \end{tikzpicture}
+\figqed
 \end{notefig}
 \end{solution}
 
@@ -293,28 +316,22 @@ z_{2}=r_{2}(\cos\varphi_{2}+\ii\sin\varphi_{2}).
 
 \begin{thmbox}
 \begin{proposition}[Szorzat trigonometrikus alakban]
-\begin{equation}\label{eq:polszorzat}
+\[
 z_{1}z_{2}=r_{1}r_{2}\bigl(\cos(\varphi_{1}+\varphi_{2})+\ii\sin(\varphi_{1}+\varphi_{2})\bigr).
-\end{equation}
+\]
 \end{proposition}
 \end{thmbox}
 \begin{proof}
 A zárójelek felbontása és a $\ii^{2}=-1$ helyettesítés után
-\[
-z_{1}z_{2}=r_{1}(\cos\varphi_{1}+\ii\sin\varphi_{1})\,r_{2}(\cos\varphi_{2}+\ii\sin\varphi_{2})
-\]
-\[
-=r_{1}r_{2}\Bigl(\cos\varphi_{1}\cos\varphi_{2}+\ii\sin\varphi_{1}\cos\varphi_{2}
-+\ii\sin\varphi_{2}\cos\varphi_{1}+\underbrace{\ii^{2}}_{-1}\sin\varphi_{1}\sin\varphi_{2}\Bigr)
-\]
-\[
-=r_{1}r_{2}\Bigl(
+\begin{align*}
+z_{1}z_{2}&=r_{1}(\cos\varphi_{1}+\ii\sin\varphi_{1})\,r_{2}(\cos\varphi_{2}+\ii\sin\varphi_{2})\\
+&=r_{1}r_{2}\Bigl(\cos\varphi_{1}\cos\varphi_{2}+\ii\sin\varphi_{1}\cos\varphi_{2}
++\ii\sin\varphi_{2}\cos\varphi_{1}+\underbrace{\ii^{2}}_{-1}\sin\varphi_{1}\sin\varphi_{2}\Bigr)\\
+&=r_{1}r_{2}\Bigl(
 \underbrace{\cos\varphi_{1}\cos\varphi_{2}-\sin\varphi_{1}\sin\varphi_{2}}_{\cos(\varphi_{1}+\varphi_{2})}
-+\ii\bigl(\underbrace{\sin\varphi_{1}\cos\varphi_{2}+\sin\varphi_{2}\cos\varphi_{1}}_{\sin(\varphi_{1}+\varphi_{2})}\bigr)\Bigr)
-\]
-\[
-=r_{1}r_{2}\bigl(\cos(\varphi_{1}+\varphi_{2})+\ii\sin(\varphi_{1}+\varphi_{2})\bigr).
-\]
++\ii\bigl(\underbrace{\sin\varphi_{1}\cos\varphi_{2}+\sin\varphi_{2}\cos\varphi_{1}}_{\sin(\varphi_{1}+\varphi_{2})}\bigr)\Bigr)\\
+&=r_{1}r_{2}\bigl(\cos(\varphi_{1}+\varphi_{2})+\ii\sin(\varphi_{1}+\varphi_{2})\bigr). \qedhere
+\end{align*}
 \end{proof}
 
 Így $z=r(\cos\varphi+\ii\sin\varphi)$ esetén
@@ -332,9 +349,9 @@ z^{3}=z^{2}\cdot z=r^{2}(\cos 2\varphi+\ii\sin 2\varphi)\,r(\cos\varphi+\ii\sin\
 \begin{thmbox}
 \begin{theorem}[Hatványozás pozitív egész kitevőre]
 Ha $z=r(\cos\varphi+\ii\sin\varphi)$ és $n\in\Z^{+}$, akkor
-\begin{equation}\label{eq:hatvany}
+\[
 z^{n}=r^{n}(\cos n\varphi+\ii\sin n\varphi).
-\end{equation}
+\]
 \end{theorem}
 \end{thmbox}
 
@@ -342,27 +359,25 @@ z^{n}=r^{n}(\cos n\varphi+\ii\sin n\varphi).
 \begin{thmbox}
 \begin{proposition}[Hányados, reciprok, negatív kitevő]
 Megmutatható, hogy
-\begin{align}
+\begin{align*}
 \frac{z_{1}}{z_{2}}&=\frac{r_{1}(\cos\varphi_{1}+\ii\sin\varphi_{1})}{r_{2}(\cos\varphi_{2}+\ii\sin\varphi_{2})}
-=\frac{r_{1}}{r_{2}}\bigl(\cos(\varphi_{1}-\varphi_{2})+\ii\sin(\varphi_{1}-\varphi_{2})\bigr),
-\label{eq:polhanyados}\\
+=\frac{r_{1}}{r_{2}}\bigl(\cos(\varphi_{1}-\varphi_{2})+\ii\sin(\varphi_{1}-\varphi_{2})\bigr),\\
 \frac{1}{z}&=\frac{1(\cos 0+\ii\sin 0)}{r(\cos\varphi+\ii\sin\varphi)}
 =\frac{1}{r}\bigl(\cos(-\varphi)+\ii\sin(-\varphi)\bigr),
-\label{eq:reciprok}
-\end{align}
+\end{align*}
 és általában $z=r(\cos\varphi+\ii\sin\varphi)$ esetén
-\begin{equation}\label{eq:negativkitevo}
+\[
 z^{-n}=r^{-n}\bigl(\cos(-n\varphi)+\ii\sin(-n\varphi)\bigr).
-\end{equation}
+\]
 \end{proposition}
 \end{thmbox}
 
 \begin{thmbox}
 \begin{theorem}[Hatványozás egész kitevőre]
 Összefoglalva $z=r(\cos\varphi+\ii\sin\varphi)$ esetén, ha $m\in\Z$, akkor
-\begin{equation}\label{eq:egeszhatvany}
+\[
 z^{m}=r^{m}(\cos m\varphi+\ii\sin m\varphi).
-\end{equation}
+\]
 \end{theorem}
 \end{thmbox}
 
@@ -384,7 +399,7 @@ w^{n}=z .
 A $z\neq 0$ komplex számnak $n$ db.\ $n$-edik gyöke van, és
 \begin{equation}\label{eq:gyok}
 z^{1/n}=r^{1/n}\left(\cos\frac{\varphi+k2\pi}{n}+\ii\sin\frac{\varphi+k2\pi}{n}\right),
-\qquad k=0, 1, \dots, n-1 .
+\qquad k=0, 1, \ldots, n-1 .
 \end{equation}
 \end{theorem}
 \end{thmbox}
@@ -404,7 +419,7 @@ r=\rho^{n}\ \Longrightarrow\ \rho=r^{1/n},
 \[
 n\alpha=\varphi+k\cdot 2\pi\ \Longrightarrow\ \alpha=\frac{\varphi+k2\pi}{n},\qquad k\in\Z .
 \]
-Csak $k=0, 1, \dots, n-1$ esetén kapunk különböző komplex számokat, így a $z\neq 0$ komplex számnak $n$ db.\ $n$-edik gyöke van.
+Csak $k=0, 1, \ldots, n-1$ esetén kapunk különböző komplex számokat, így a $z\neq 0$ komplex számnak $n$ db.\ $n$-edik gyöke van.
 \end{proof}
 
 % [p5]
@@ -451,7 +466,7 @@ k=1:\quad z_{2}&=256^{1/4}\left(\cos\frac{5\pi}{6}+\ii\sin\frac{5\pi}{6}\right)
 k=2:\quad z_{3}&=256^{1/4}\left(\cos\frac{4\pi}{3}+\ii\sin\frac{4\pi}{3}\right)
 =4\left(-\frac{1}{2}+\ii\left(-\frac{\sqrt{3}}{2}\right)\right)=-2-2\sqrt{3}\,\ii,\\
 k=3:\quad z_{4}&=256^{1/4}\left(\cos\frac{11\pi}{6}+\ii\sin\frac{11\pi}{6}\right)
-=4\left(\frac{\sqrt{3}}{2}+\ii\left(-\frac{1}{2}\right)\right)=2\sqrt{3}-2\ii .
+=4\left(\frac{\sqrt{3}}{2}+\ii\left(-\frac{1}{2}\right)\right)=2\sqrt{3}-2\ii . \qedhere
 \end{align*}
 \end{solution}
 
@@ -503,7 +518,7 @@ z_{1,2}=\frac{-4\pm(\pm 6\ii)}{2}=\frac{-4\pm 6\ii}{2}=
 \begin{cases}
 -2+3\ii,\\
 -2-3\ii .
-\end{cases}
+\end{cases} \qedhere
 \]
 \end{solution}
 

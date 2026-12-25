@@ -27,6 +27,16 @@
 %   [p1-p17] a "Pl." rövidítések feladatmondattá alakítva; matematikai
 %        tartalom nem változott
 %
+%  FORMAI ELTÉRÉS
+%   A [p14] területeinél a kis háromszög, körcikk és nagy háromszög rajza
+%   helyett felirat áll. A [p16-p17] nevezetes határértékeinek 1.-3.
+%   sorszáma, a [p19] következményeinek 1.-2. és a [p8-p9] megadási módok
+%   1.-3. sorszáma elhagyva. A [p8] ellipszisének bal oldali "a" felirata
+%   "-a", a [p12] körének bal oldali "-1" és alsó "a" felirata "-a".
+%
+%  BIZONYTALAN OLVASAT
+%   [p7] arch x értékkészlete: [0, +végtelen[ (a nyitó zárójel "(" alakú)
+%
 %  JELZETT, DE NEM MÓDOSÍTOTT HIÁNYOK
 %   [p16] a lim ln(1+1/x)^x = ln lim (1+1/x)^x lépés az ln
 %        folytonosságát használja, amit a jegyzet csak a [p17]-en vezet be;
@@ -43,7 +53,7 @@
 %   [p1] a periodicitás definíciójából hiányzik a "minden x-re" és az
 %        x + l eleme D_f feltétel
 %   [p19] a bizonyítás a < b-t igényli, de nem biztosítja kifejezetten
-%   [p3,p17,p18] az f és f^(-1) grafikonjának szimmetriája, a felsorolt
+%   [p3, p17, p18] az f és f^(-1) grafikonjának szimmetriája, a felsorolt
 %        függvények folytonossága, a Weierstrass- és a Bolzano-tétel
 %        bizonyítás nélkül áll
 % =====================================================================
@@ -55,13 +65,9 @@
 \pgfplotsset{
   wideplot/.style={funcplot, width=14cm, height=4.4cm},
   thirdplot/.style={funcplot, width=4.9cm, height=4.0cm, xtick=\empty, ytick=\empty},
-  closeddot/.style={only marks, mark=*, mark size=1.5pt, accent},
-  opendot/.style={only marks, mark=*, mark size=1.5pt, accent, mark options={fill=white}},
-  asym/.style={rulec, dashed, thin},
   symline/.style={thmaccent, dashed, thin},
   restr/.style={very thick, thmaccent},
 }
-\tikzset{asym/.style={rulec, dashed, thin}}
 
 \begin{document}
 \titleblock{Függvények}
@@ -89,7 +95,7 @@ Vizsgáljuk meg a következő függvények periodicitását.
 \item $f(x)=\cos x$
 \item $f(x)=\tg x$
 \item $f(x)=\{x\}$, az $x$ törtrésze
-\item $f(x)=[x]$, az $x$ egészrésze
+\item $f(x)=\lfloor x\rfloor$, az $x$ egészrésze
 \end{enumerate}
 \end{example}
 \end{exbox}
@@ -155,9 +161,9 @@ Vizsgáljuk meg a következő függvények periodicitását.
 \end{tikzpicture}
 \end{notefig}
 
-5. Az $f(x)=[x]$ függvény az $x$ egészrésze. A függvény nem periodikus.
+5. Az $f(x)=\lfloor x\rfloor$ függvény az $x$ egészrésze. A függvény nem periodikus.
 
-\begin{notefig}{Az $f(x)=[x]$ egészrész függvény.}
+\begin{notefig}{Az $f(x)=\lfloor x\rfloor$ egészrész függvény.}
 \begin{tikzpicture}
 \begin{axis}[funcplot, width=7.5cm, height=6.2cm, axis equal image,
   xmin=-2.7, xmax=3.7, ymin=-2.7, ymax=2.9,
@@ -169,6 +175,7 @@ Vizsgáljuk meg a következő függvények periodicitását.
 \addplot[opendot] coordinates {(-1,-2) (0,-1) (1,0) (2,1) (3,2)};
 \end{axis}
 \end{tikzpicture}
+\figqed
 \end{notefig}
 \end{solution}
 
@@ -339,7 +346,7 @@ tehát $f^{-1}(x)=\sqrt{x}$.
 \section{Trigonometrikus függvények inverze}
 
 % [p5]
-Az $f(x)=\sin x$ függvény értékkészlete $\EK=[-1, 1]$. A $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ intervallumban szigorúan monoton nő, és ott minden $[-1, 1]$-beli értéket felvesz, ezért $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$-ben van inverze.
+Az $f(x)=\sin x$ függvény értékkészlete $\EK=[-1, 1]$. A $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ intervallumban szigorúan monoton nő, és ott minden $[-1, 1]$-beli értéket felvesz, ezért $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$-ben vesszük az inverzét.
 
 \begin{notefig}{A $\sin x$ függvény, kiemelve a $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ intervallumon.}
 \begin{tikzpicture}
@@ -379,7 +386,7 @@ Például
 \end{tikzpicture}
 \end{notefig}
 
-Az $f(x)=\cos x$ függvény a $[0, \pi]$ intervallumban szigorúan monoton csökken, és ott minden $[-1, 1]$-beli értéket felvesz, ezért $[0, \pi]$-ben van az inverze.
+Az $f(x)=\cos x$ függvény a $[0, \pi]$ intervallumban szigorúan monoton csökken, és ott minden $[-1, 1]$-beli értéket felvesz, ezért $[0, \pi]$-ben vesszük az inverzét.
 
 \begin{notefig}{A $\cos x$ függvény, kiemelve a $[0, \pi]$ intervallumon.}
 \begin{tikzpicture}
@@ -422,7 +429,7 @@ Például
 
 % [p6] -- a (6) oldal hiányzik a beszkennelt anyagból; a felhasználó
 % utasítására a környező definíciók stílusában pótolva.
-Az $f(x)=\tg x$ függvény a $\left]-\frac{\pi}{2}, \frac{\pi}{2}\right[$ intervallumban szigorúan monoton nő, és ott minden valós értéket felvesz, ezért $\left]-\frac{\pi}{2}, \frac{\pi}{2}\right[$-ben van inverze.
+Az $f(x)=\tg x$ függvény a $\left]-\frac{\pi}{2}, \frac{\pi}{2}\right[$ intervallumban szigorúan monoton nő, és ott minden valós értéket felvesz, ezért $\left]-\frac{\pi}{2}, \frac{\pi}{2}\right[$-ben vesszük az inverzét.
 
 \begin{notefig}{A $\tg x$ függvény, kiemelve a $\left]-\frac{\pi}{2}, \frac{\pi}{2}\right[$ intervallumon.}
 \begin{tikzpicture}
@@ -594,6 +601,7 @@ ahol $\ET=\left]-1, 1\right[$ és $\EK=\R$.
 
 \begin{thmbox}
 \begin{proposition}[Kapcsolatok]
+Kiszámolható, hogy
 \[
 \ch^{2}x-\sh^{2}x=1,\qquad
 \ch^{2}x=\frac{1+\ch 2x}{2},\qquad
@@ -701,6 +709,7 @@ $F(x, y)=0$, azaz a görbe az $\bigl\{(x, y):\ F(x, y)=0\bigr\}$ halmaz.
 \addplot[domain=-1.45:1.45, variable=t]({1.4*sinh(t)},{-1.4*cosh(t)});
 \end{axis}
 \end{tikzpicture}
+\figqed
 \end{notefig}
 \end{solution}
 
@@ -820,7 +829,7 @@ Mivel $x=a\ch t>0$, a hiperbola jobboldali ágát kapjuk.
 \end{notefig}
 
 % [p11]
-5. \emph{Ciklois.} Egy $R$ sugarú kerék egyenletesen gurul. Az eredetileg legalsó pont milyen pályát ír le, miközben a kerék gurul? A kerék középpontja egyenletes sebességgel halad előre.
+5. \emph{Ciklois.} Egy $R$ sugarú kereket elgurítunk. Az eredetileg legalsó pont milyen pályát ír le, míg újra alulra kerül? A kerék közepe egyenletes sebességgel halad előre.
 
 \begin{notefig}{Az $R$ sugarú kerék és eredetileg legalsó pontja.}
 \begin{tikzpicture}[>=Stealth]
@@ -834,7 +843,7 @@ Mivel $x=a\ch t>0$, a hiperbola jobboldali ágát kapjuk.
 \end{tikzpicture}
 \end{notefig}
 
-\noindent Ha egyet fordul, akkor $2\pi$-nyit fordult a kerék:
+\noindent Amikor a pont újra alul van, a kerék $2\pi$-nyit fordult:
 
 \begin{notefig}{A kerék egy teljes fordulat után.}
 \begin{tikzpicture}[>=Stealth]
@@ -865,12 +874,14 @@ Mivel $x=a\ch t>0$, a hiperbola jobboldali ágát kapjuk.
 \node[font=\scriptsize,above left] at ($(C)!0.5!(P)$) {$R$};
 \node[font=\scriptsize,below,fill=white,inner sep=1pt] at ($(P)!0.55!(1.1,{1-cos(63)})+(0.05,-0.05)$) {$R\sin t$};
 \node[font=\scriptsize,right] at (1.1,0.72) {$R\cos t$};
+\draw ($(C)+(0,-0.28)$) arc (270:207:0.28);
+\node[font=\scriptsize] at ($(C)+(238.5:0.42)$) {$t$};
 \end{tikzpicture}
 \end{notefig}
 
 \noindent A pont helyzete $(Rt-R\sin t,\ R-R\cos t)$, tehát
 \[
-\bigl(x(t), y(t)\bigr)=(Rt-R\sin t,\ R-R\cos t),\qquad 0\le t\le 2\pi .
+\bigl(x(t), y(t)\bigr)=(Rt-R\sin t,\ R-R\cos t),\qquad 0\le t\le 2\pi . \qedhere
 \]
 \end{solution}
 
@@ -959,6 +970,7 @@ Egy adott $\varphi$ szög esetén megmondjuk, hogy milyen távol vagyunk az orig
 \addplot[domain=0:2*pi, samples=400, variable=t]({(1+cos(deg(t)))*cos(deg(t))},{(1+cos(deg(t)))*sin(deg(t))});
 \end{axis}
 \end{tikzpicture}
+\figqed
 \end{notefig}
 \end{solution}
 
@@ -1053,7 +1065,7 @@ Ezért
 
 \noindent Ekkor $x\approx\sin x$, ha $x\approx 0$. Precízen:
 \[
-\text{ter}_{\triangle}<\text{ter}_{\text{körcikk}}<\text{ter}_{\triangle},
+\text{ter}_{\text{kis }\triangle}<\text{ter}_{\text{körcikk}}<\text{ter}_{\text{nagy }\triangle},
 \]
 azaz
 \[
@@ -1062,7 +1074,7 @@ azaz
 \]
 ahonnan
 \[
-\underset{\substack{\downarrow\\ \cos 0=1}}{\cos x}<\frac{\sin x}{x}<1 ,
+\underset{\substack{\rotatebox[origin=c]{90}{$\scriptstyle\approx$}\\ \cos 0=1}}{\cos x}<\frac{\sin x}{x}<1 ,
 \]
 tehát $\dfrac{\sin x}{x}\approx 1$, ha $x\approx 0$, $x>0$.
 
@@ -1094,7 +1106,7 @@ tehát $\dfrac{\sin x}{x}\approx 1$, ha $x\approx 0$, $x>0$.
 \]
 tehát $x<0$, $x\approx 0$ esetén is $\dfrac{\sin x}{x}\approx 1$. Így ha $x\approx 0$, akkor $\dfrac{\sin x}{x}\approx 1$, azaz
 \[
-\lim_{x\to 0}\frac{\sin x}{x}=1 .
+\lim_{x\to 0}\frac{\sin x}{x}=1 . \qedhere
 \]
 \end{solution}
 
@@ -1169,6 +1181,7 @@ Határozzuk meg a következő függvények egyoldali határértékeit a $0$ hely
 \addplot[opendot] coordinates {(-1,1) (0,1) (1,1) (2,1) (3,1)};
 \end{axis}
 \end{tikzpicture}
+\figqed
 \end{notefig}
 \end{solution}
 
@@ -1263,7 +1276,7 @@ Itt $x\to\infty\iff\frac{1}{x}\to 0+$. Legyen $y=\frac{1}{x}$. Így
 \]
 Megmutatható, hogy $\displaystyle\lim_{y\to 0-}\frac{\ln(1+y)}{y}=1$, ezért
 \[
-\lim_{y\to 0}\frac{\ln(1+y)}{y}=1 .
+\lim_{y\to 0}\frac{\ln(1+y)}{y}=1 . \qedhere
 \]
 \end{proof}
 
@@ -1276,7 +1289,7 @@ $\displaystyle\lim_{x\to 0}\frac{e^{x}-1}{x}=1 .$
 \begin{proof}
 Legyen $y=e^{x}-1$. Ha $x\approx 0$, akkor $y=e^{x}-1\approx e^{0}-1=0$. Továbbá $e^{x}=1+y\Longrightarrow x=\ln(1+y)$. Így
 \[
-\lim_{x\to 0}\frac{e^{x}-1}{x}=\lim_{y\to 0}\frac{y}{\ln(1+y)}=\lim_{y\to 0}\frac{1}{\frac{\ln(1+y)}{y}}=\frac{1}{1}=1 .
+\lim_{x\to 0}\frac{e^{x}-1}{x}=\lim_{y\to 0}\frac{y}{\ln(1+y)}=\lim_{y\to 0}\frac{1}{\frac{\ln(1+y)}{y}}=\frac{1}{1}=1 . \qedhere
 \]
 \end{proof}
 
@@ -1300,7 +1313,7 @@ y+1=(1+x)^{\mu}\ \Longrightarrow\ \ln(y+1)=\ln(1+x)^{\mu}=\mu\ln(1+x).
 =\lim_{\substack{x\to 0\\ y\to 0}}\frac{y\cdot\mu\ln(1+x)}{x\ln(1+y)}
 =\lim_{\substack{x\to 0\\ y\to 0}}\mu\cdot
 \frac{\overset{\approx 1}{\overbrace{\left(\frac{\ln(1+x)}{x}\right)}}}{\underset{\approx 1}{\underbrace{\left(\frac{\ln(1+y)}{y}\right)}}}
-=\mu .
+=\mu . \qedhere
 \]
 \end{proof}
 
@@ -1319,7 +1332,6 @@ Az $f(x)$ függvény \emph{folytonos} az $x_{0}$ helyen, ha
 \end{definition}
 \end{defbox}
 
-\needspace{5\baselineskip}
 \begin{defbox}
 \begin{definition}[Folytonos függvény]
 Az $f(x)$ függvény \emph{folytonos}, ha az értelmezési tartománya minden pontjában folytonos.
@@ -1425,23 +1437,23 @@ Ha $f(a)$ és $f(b)$ előjele különböző, akkor a folytonos $f(x)$-nek van gy
 
 \begin{thmbox}
 \begin{corollary}
-Ha $f(x)=a_{2n+1}x^{2n+1}+a_{2n}x^{2n}+\dots+a_{1}x+a_{0}$, $a_{2n+1}>0$, akkor $f(x)$-nek van gyöke.
+Ha $f(x)=a_{2n+1}x^{2n+1}+a_{2n}x^{2n}+\ldots+a_{1}x+a_{0}$, $a_{2n+1}>0$, akkor $f(x)$-nek van gyöke.
 \end{corollary}
 \end{thmbox}
 \begin{proof}
 Egyrészt
 \[
-\lim_{x\to\infty}\bigl(a_{2n+1}x^{2n+1}+a_{2n}x^{2n}+\dots+a_{0}\bigr)
+\lim_{x\to\infty}\bigl(a_{2n+1}x^{2n+1}+a_{2n}x^{2n}+\ldots+a_{0}\bigr)
 =\lim_{x\to\infty}\underset{\substack{\downarrow\\ +\infty}}{x^{2n+1}}
 \Bigl(\underset{>0}{a_{2n+1}}+\underset{\substack{\downarrow\\ 0}}{\frac{a_{2n}}{x}}
-+\underset{\substack{\downarrow\\ 0}}{\frac{a_{2n-1}}{x^{2}}}+\dots
++\underset{\substack{\downarrow\\ 0}}{\frac{a_{2n-1}}{x^{2}}}+\ldots
 +\underset{\substack{\downarrow\\ 0}}{\frac{a_{0}}{x^{2n+1}}}\Bigr)=+\infty,
 \]
 tehát létezik $b$, hogy $f(b)>0$. Másrészt
 \[
 \lim_{x\to-\infty}\underset{\substack{\downarrow\\ -\infty}}{x^{2n+1}}
 \Bigl(\underset{>0}{a_{2n+1}}+\underset{\substack{\downarrow\\ 0}}{\frac{a_{2n}}{x}}
-+\underset{\substack{\downarrow\\ 0}}{\frac{a_{2n-1}}{x^{2}}}+\dots
++\underset{\substack{\downarrow\\ 0}}{\frac{a_{2n-1}}{x^{2}}}+\ldots
 +\underset{\substack{\downarrow\\ 0}}{\frac{a_{0}}{x^{2n+1}}}\Bigr)=-\infty,
 \]
 tehát létezik $a$, hogy $f(a)<0$. Mivel $f(a)<0$, $f(b)>0$ és $f(x)$ folytonos, létezik $x_{0}$, hogy $f(x_{0})=0$.
